@@ -219,7 +219,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         for phrase in ("private data and experience", "knowledge bases, memory, and tools", "use and manage"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)
-        self.assertIn("data systems", intro_text)
+        self.assertIn("GES", intro_text)
         self.assertNotIn("AutoIA", intro_text)
 
         focus = visible_text(homepage_section(html, "current-focus"))

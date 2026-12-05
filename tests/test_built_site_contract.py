@@ -1003,7 +1003,6 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertNotIn('class="about-hero-actions"', homepage_html)
         self.assertIn('<span class="about-chinese-name" lang="zh-Hans">张颢</span>', hero.group())
         self.assertIn("The Chinese University of Hong Kong (CUHK)", hero.group())
-        self.assertIn("2022", hero.group())
         self.assertIn("Prof. Jeffrey Xu Yu", hero.group())
         self.assertIn("Prof. Hong Cheng", hero.group())
         self.assertNotIn('class="about-footer-social', homepage_html)

@@ -82,7 +82,7 @@ The GES research and system line combines three connected pillars to sustain hig
 
 ## My role
 
-Architect & Research Scientist. I designed the current GES architecture and built its **new factorized query engine from scratch**—the engine behind both LDBC #1 results—and led the team from exploratory R&D through production deployment.
+Architect & Research Scientist. I designed the current GES architecture and built its **new factorized query engine from scratch**—the engine behind both LDBC #1 results—and led several research and engineering teams from exploratory R&D through production deployment.
 
 ## Evidence
 

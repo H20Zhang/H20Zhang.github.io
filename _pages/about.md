@@ -12,12 +12,12 @@ hero_title: Making Intelligence Cumulative.
 hero_intro: |
   Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it gathers where it works. My research focuses on **context and memory for long-horizon agents**: systems that automatically build the knowledge bases, memory, and tools each setting needs, and models that learn to use and manage them.
 
-  My background is in data systems, which shapes how I approach agent context. At Huawei, I architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, and built its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
+  My background is in data systems, which shapes how I approach agent context. At Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 
   I received my **Ph.D. from The Chinese University of Hong Kong (CUHK)** in **2022**, advised by [**Prof. Jeffrey Xu Yu**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [**Prof. Hong Cheng**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
-  **Connect & Internships** — Happy to discuss research and collaborations on **agent memory and retrieval, RL for tool use and context management, and AI-powered data systems**. For **research internships at ByteDance (Shenzhen)**, email **zhanghaowuda12 [at] gmail [dot] com** with subject `[Intern]`.
+  **Connect & Internships** — Happy to discuss research and collaborations on **agent memory and retrieval, RL for tool use and context management, and AI-powered data systems**. **Research interns at ByteDance (Shenzhen)** work on these problems end to end, from building and evaluating systems to publishing at top venues. Email **zhanghaowuda12 [at] gmail [dot] com** with subject `[Intern]`.
 
 profile:
   align: right
@@ -45,11 +45,11 @@ latest_posts:
 
 <h3 class="about-item-title">AutoIA @ ByteDance — Context Engine for Agents</h3>
 
-I started and lead **AutoIA**, a system that automatically builds and improves what agents need to work with private data—knowledge bases, memory, and retrieval tools—by learning from how agents perform on real tasks. It drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search), and in early internal evaluations matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
+I started and lead **AutoIA**, a system that automatically builds and improves what agents need to work with private data—knowledge bases, memory, and retrieval tools—by learning from how agents perform on real tasks. It drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search) (ByteDance's cloud context-search service). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
 Next, I am training models with reinforcement learning to make better use of the tools AutoIA builds, and to manage their own context.
 
-[Explore AutoIA →](/projects/1_autoia/)
+[Explore AutoIA →](/projects/1_autoia/) · [Essay: Making Intelligence Cumulative →](/blog/2026/cumulative-intelligence-codec/)
 </div>
 </section>
 
@@ -65,6 +65,7 @@ Next, I am training models with reinforcement learning to make better use of the
 <h2 class="about-section-label" id="selected-systems">Selected Systems</h2>
 <div class="about-section-content" markdown="1">
 
+<p class="about-research-lead">Systems I designed or led—the engineering foundation for my work on agent context.</p>
 <ul class="about-systems-list">
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database · Architecture &amp; query engine</span></h3>

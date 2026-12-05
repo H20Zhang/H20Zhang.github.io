@@ -216,18 +216,18 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIsNotNone(intro)
         intro_text = visible_text(intro.group(1))
         self.assertIn("context and memory for long-horizon agents", intro_text)
-        for verb in ("organized", "retrieved", "evolved", "internalized"):
-            with self.subTest(verb=verb):
-                self.assertIn(verb, intro_text)
+        for phrase in ("private data and experience", "knowledge bases, memory, and tools", "use and manage"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, intro_text)
         self.assertIn("data systems", intro_text)
         self.assertNotIn("AutoIA", intro_text)
 
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
             "AutoIA",
-            "IR-first context engine",
-            "queryable context layers",
-            "evaluation evidence and execution experience",
+            "knowledge bases, memory, and retrieval tools",
+            "Volcano Engine ContextSearch",
+            "reinforcement learning",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, focus)
@@ -707,19 +707,25 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(self.homepage.selected_systems_items, 3)
         self.assertNotIn("Independent Research", self.homepage.selected_systems_text)
         self.assertIn("Selected Systems", self.homepage.selected_systems_text)
-        for name in ("AutoIA @ ByteDance", "GES @ Huawei", "SEMA"):
+        for name in ("GES @ Huawei", "SEMA", "TQEX @ Huawei"):
             self.assertIn(name, self.homepage.selected_systems_text)
+        self.assertNotIn("AutoIA", self.homepage.selected_systems_text)
         self.assertNotIn("Huawei-era systems", self.homepage.selected_systems_text)
         self.assertNotIn("UBASE", self.homepage.selected_systems_text)
-        # Selected systems lead with the current flagship, then outcome-led evidence.
+        # AutoIA leads as Current Focus; the selected systems carry outcome-led evidence and roles.
         highlights = self.homepage.selected_systems_text
         for claim in (
-            "queryable context layers",
+            "Architecture",
+            "Project lead",
             "LLM reasoning into databases",
             "2–10× speedups",
             "evaluated semantic-query workloads",
             "hundreds of billions of edges",
             "#1 LDBC SNB Interactive results on both tracks",
+            "NVIDIA and AMD GPUs and Apple chips",
+            "12.2× speedup over DuckDB",
+            "22.7× over HeavyDB",
+            "supported TPC-H SF100 queries",
         ):
             with self.subTest(claim=claim):
                 self.assertIn(claim, highlights)

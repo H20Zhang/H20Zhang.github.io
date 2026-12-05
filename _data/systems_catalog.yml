@@ -11,7 +11,7 @@
       badge: Started & lead
       url: /projects/1_autoia/
       action: Explore
-      description: A context engine for long-horizon agents that organizes data, documents, and memory into a queryable Context IR and improves both context and agent harnesses from experience. Drives self-evolution in Volcano Engine ContextSearch; early internal evaluations match or exceed the best published results on more than ten benchmarks.
+      description: A self-evolving context engine that builds the knowledge bases, memory, and retrieval tools agents need to work with private data. Drives self-evolution in Volcano Engine ContextSearch; early internal evaluations match or exceed the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
       links:
         - label: Overview
           url: /projects/1_autoia/

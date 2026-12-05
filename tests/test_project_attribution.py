@@ -38,29 +38,30 @@ class ProjectAttributionContractTest(unittest.TestCase):
         systems = page.split('aria-labelledby="selected-systems"', 1)[1].split("</section>", 1)[0]
         self.assertIn("AutoIA", focus)
         self.assertIn("/projects/1_autoia/", focus)
-        for name in ("AutoIA @ ByteDance", "GES @ Huawei", "SEMA"):
+        for name in ("GES @ Huawei", "SEMA", "TQEX @ Huawei"):
             self.assertIn(name, systems)
+        self.assertNotIn("AutoIA", systems)
         self.assertNotIn("UBASE", systems)
         self.assertIn('href="/projects/sema/"', systems)
         self.assertNotIn(INDEPENDENT_URL, page)
         self.assertNotIn("is the platform for this work", page)
 
-    def test_autoia_is_presented_as_a_context_engine_for_long_horizon_agents(self):
+    def test_autoia_is_presented_as_a_context_engine_for_agents(self):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
         self.assertIn("context and memory for long-horizon agents", homepage)
-        self.assertIn("Context Engine for Long-Horizon Agents", homepage)
+        self.assertIn("Context Engine for Agents", homepage)
         for mechanism in (
             "**Context IR**", "**Agent-team construction**",
             "**Harness–environment co-evolution**", "**Experience-driven construction**",
         ):
             with self.subTest(mechanism=mechanism):
                 self.assertIn(mechanism, detail)
-        self.assertIn("## Open challenges", detail)
+        self.assertIn("## Roadmap", detail)
         self.assertNotIn("Harness evolution (longer term)", detail)
         self.assertNotIn("not a claim", detail)
-        self.assertIn("context engine for long-horizon agents", catalog)
+        self.assertIn("self-evolving context engine", catalog)
 
     def test_catalog_selection_is_explicit_not_inferred_from_affiliation(self):
         page = read("_pages/projects.md")

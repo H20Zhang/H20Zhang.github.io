@@ -4,9 +4,9 @@
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: agentic-systems
   title: Agent Context & Memory
-  description: How long-horizon agents organize, retrieve, evolve, and internalize knowledge and experience.
-  question: What should a long-horizon agent remember, and how should that context be organized so the agent keeps improving?
-  keywords: Context representation · Agentic retrieval · Experience-driven evolution · RL for context management
+  description: How agents turn private data and experience into knowledge bases, memory, and tools they can use—and how models learn to manage them.
+  question: How can an agent turn private data and experience into knowledge it can use—and learn to manage it?
+  keywords: Knowledge bases · Agent memory · Retrieval · RL for context management
   highlights:
     - key: Arxiv-26-3
       label: AdaMM

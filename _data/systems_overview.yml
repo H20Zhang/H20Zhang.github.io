@@ -31,7 +31,7 @@
 
 "AutoIA @ ByteDance":
   story: >-
-    AutoIA is a context engine for long-horizon agents that I started and lead. It uses a composable Context IR to organize data from files, databases, and apps into queryable context, builds reusable memory, tools, and skills, and improves both that context and agent harnesses from task feedback and previous projects. It drives self-evolution in Volcano Engine ContextSearch.
+    AutoIA is a self-evolving context engine that I started and lead. It automatically builds and improves the knowledge bases, memory, and retrieval tools agents need to work with private data, organizing data from files, databases, and apps in a composable Context IR and learning from how agents perform on real tasks. It drives self-evolution in Volcano Engine ContextSearch.
   core_idea: >-
     Context IR, agent-team construction, and experience-driven co-evolution of agent harnesses and a persistent external working environment.
   research:

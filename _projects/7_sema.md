@@ -35,7 +35,7 @@ research_support:
         role: Evaluates the broader design space of hybrid semantic-relational queries over text-rich tables.
 ---
 
-**SEMA** is a high-performance semantic query engine built on **DuckDB** that brings LLM reasoning directly into relational query processing, allowing SQL queries to filter, join, aggregate, and extract insights across structured columns and natural-language text together.
+**SEMA** is a high-performance semantic query engine built on **DuckDB** that brings LLM reasoning directly into relational query processing, allowing SQL queries to filter, join, aggregate, and extract insights across structured columns and natural-language text together. It addresses one piece of agent context: making mixed structured and unstructured knowledge queryable, with full query optimization.
 
 ## Problem
 
@@ -53,7 +53,7 @@ SEMA makes semantic operators **first-class citizens** across parsing, logical o
 
 ## My role
 
-**Project lead** of SEMA, initiating the research problem and leading the overall system architecture, `SemaSQL` language formulation, LLM-assisted logical optimization, and runtime adaptive execution design.
+**Project lead** of SEMA, initiating the research problem and leading the overall system architecture, `SemaSQL` language formulation, LLM-assisted logical optimization, and runtime adaptive execution design. SEMA is an academic collaboration.
 
 ## Impact
 
@@ -64,6 +64,4 @@ Across 26 semantic queries spanning classification, summarization, text extracti
 - [Sema: A High-Performance System for LLM-Based Semantic Query Processing (PVLDB 2026)](https://doi.org/10.14778/3836663.3836685)
 - [CoreSemDB: Benchmarking Hybrid Semantic-Relational Query Processing over Text-Rich Databases (COLM 2026)](/publications/#COLM-26)
 
-## System boundary
 
-SEMA and CoreSemDB are independent academic research collaborations and are presented separately from ByteDance's AutoIA system.

@@ -27,7 +27,7 @@ research_support:
         venue: SIGMOD 2025
         url: /publications/#SIGMOD-25-1
         summary: Introduces a production graph service architecture with composable components and factorized execution for high-concurrency interactive workloads.
-        role: Provides the core service architecture and factorized executor behind the production system.
+        role: Defines the core service architecture and the new factorized query engine.
   - area: Dynamic storage
     papers:
       - name: RapidStore
@@ -53,17 +53,17 @@ research_support:
         venue: ICDE 2024
         url: /publications/#ICDE-24-1
         summary: Studies reachability under ordered label and time-dependent constraints, with indexing strategies that balance construction cost and query efficiency.
-        role: Extends the Huawei-affiliated graph research portfolio toward indexed graph reachability queries.
+        role: Related Huawei research on indexed graph reachability queries.
       - name: SANE
         venue: ICDE 2024
         url: /publications/#ICDE-24-2
         summary: Updates attributed-network embeddings in a streaming style while retaining information from previously observed attributes.
-        role: Represents adjacent work on evolving attributed graphs rather than a component of GES.
+        role: Related Huawei research on evolving attributed graphs.
       - name: Unsupervised graph-classification attack
         venue: DASFAA 2025
         url: /publications/#DASFAA-25
         summary: Develops a label-free adversarial attack for graph classification using contrastive representations and learned edge perturbations.
-        role: Represents adjacent graph-learning research and is not presented as part of the GES implementation.
+        role: Related Huawei research on graph learning.
 ---
 
 Huawei GES is a production graph database service supporting **graphs with hundreds of billions of edges** and high-performance, real-time graph queries. It earned audited **#1 LDBC SNB Interactive results** on the declarative (2024) and imperative (2025) tracks.
@@ -76,13 +76,13 @@ Interactive graph services need to serve complex graph queries with high concurr
 
 The GES research and system line combines three connected pillars to sustain high concurrency on evolving graphs:
 
-- **Composable service architecture & factorized execution (`GES`, SIGMOD 2025):** Decouples cloud service components while using compact factorized intermediate representations (`f-Block` / `f-Tree`) in the query executor to eliminate multi-hop Cartesian blowups under high concurrency.
+- **Composable service architecture & factorized execution (`GES`, SIGMOD 2025):** Decouples cloud service components while using compact factorized intermediate representations (`f-Block` / `f-Tree`) in the query executor to eliminate multi-hop Cartesian blowups under high concurrency. This is the new query engine behind both LDBC #1 results.
 - **Read/write-decoupled dynamic graph storage (`RapidStore`, VLDB 2025; `DGS Study`, SIGMOD 2025):** Separates read-optimized topology access from concurrent versioned updates so heavy update streams do not stall interactive queries.
 - **High-concurrency incremental graph queries (`Aquila`, VLDB 2026):** Maintains incremental query results efficiently under concurrent graph updates.
 
 ## My role
 
-Architect & Research Scientist — led the team from exploratory R&D through production deployment across the GES graph database infrastructure line, spanning storage/execution architecture and benchmark-facing system engineering.
+Architect & Research Scientist. I designed the current GES architecture and built its **new factorized query engine from scratch**—the engine behind both LDBC #1 results—and led the team from exploratory R&D through production deployment.
 
 ## Evidence
 
@@ -93,7 +93,3 @@ Architect & Research Scientist — led the team from exploratory R&D through pro
 ## Impact
 
 GES reached **#1** on the LDBC SNB Interactive declarative track (SF300, 2024) with audited **40,347.04 throughput**—exceeding the previous #2 result by **over 3,000×**—and subsequently reached **#1** on the imperative track (SF300, 2025) with **139,411.14 throughput** on Graph Engine Service 3.1.0.
-
-## System boundary
-
-`GES`, `RapidStore`, `DGS Study`, and `Aquila` address the core service, dynamic storage, and incremental execution design space; the Huawei-affiliated papers on indexed reachability (`ICDE 2024`), streaming attributed network embedding (`SANE`, `ICDE 2024`), and graph learning (`DASFAA 2025`) represent adjacent graph research rather than modules of the deployed GES kernel.

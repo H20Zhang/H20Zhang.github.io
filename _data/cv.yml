@@ -6,8 +6,9 @@ cv:
         location: Shenzhen, China
         start_date: 2025
         highlights:
-          - "Leading research and system architecture of [**AutoIA**](/projects/1_autoia/), an IR-first framework for self-evolving agent harnesses, shared context environments, and experience-driven construction."
-          - "Core contributor and corresponding author on [**UBASE**](/projects/ubase/) ([ATC 2026](/publications/#ATC-26)), ByteDance's production AI search engine spanning **7,000+ clusters, 300+ PB, and nearly one trillion vectors**, alongside multimodal agent memory ([**AdaMM**](/publications/#Arxiv-26-3), [**IGMem**](/publications/#Submitted-26-IGMem))."
+          - "Started and lead research and system architecture of [**AutoIA**](/projects/1_autoia/), a context engine for long-horizon agents that drives self-evolution in Volcano Engine ContextSearch."
+          - "Corresponding author on [**UBASE**](/projects/ubase/) ([ATC 2026](/publications/#ATC-26)), ByteDance's production AI search engine spanning **7,000+ clusters, 300+ PB, and nearly one trillion vectors**, working on its external-memory ANN search and caching layer."
+          - "Research on multimodal agent memory ([**AdaMM**](/publications/#Arxiv-26-3), [**IGMem**](/publications/#Submitted-26-IGMem))."
 
       - company: Huawei
         position: Architect & Research Scientist
@@ -15,7 +16,7 @@ cv:
         start_date: 2022
         end_date: 2025
         highlights:
-          - "Led a team from exploratory R&D through production deployment of graph database infrastructure for [**Huawei GES**](/projects/3_ges/) ([SIGMOD 2025](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26)), supporting graphs with **hundreds of billions of edges** and achieving audited **#1 results on both LDBC SNB Interactive tracks** ([Declarative 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/), [Imperative 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/))."
+          - "Designed the current architecture of [**Huawei GES**](/projects/3_ges/) and built its new factorized query engine from scratch; led a team from exploratory R&D through production deployment of its graph database infrastructure ([SIGMOD 2025](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26)), supporting graphs with **hundreds of billions of edges** and achieving audited **#1 results on both LDBC SNB Interactive tracks** ([Declarative 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/), [Imperative 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/))."
           - "Led team-wide exploratory research on hardware-portable tensor-centric query and graph execution across NVIDIA GPUs, AMD GPUs, Huawei Ascend NPUs, and Apple silicon, including [**TQEX**](/projects/2_tqex/) ([SIGMOD 2026](/publications/#SIGMOD-26-2)), [**TGraph**](/publications/#SIGMOD-25-2) (SIGMOD 2025), and [**TenGraph**](/publications/#VLDB-24) (PVLDB 2024)."
 
     Honors and Awards:

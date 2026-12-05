@@ -7,17 +7,17 @@ first_name: Hao
 middle_name:
 last_name: Zhang
 contact_note: >
-  Open to collaboration on self-evolving agentic systems, agent harnesses, agent memory,
-  context infrastructure, agentic retrieval, and AI-powered data systems. I am recruiting
+  Open to collaboration on agent context and memory, long-horizon agents, RL for context
+  management, and AI-powered data systems. I am recruiting
   research interns at ByteDance in Shenzhen. Email is the fastest way to reach me.
 description: >
-  Personal website of Hao Zhang, a Research Scientist studying self-evolving agentic
-  systems, agent harnesses, agent memory, context infrastructure, agentic retrieval,
-  and AI-powered data systems.
+  Personal website of Hao Zhang, a Research Scientist studying context and memory for
+  long-horizon agents—how knowledge is organized, retrieved, evolved through experience,
+  and internalized into models—and AI-powered data systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with
   <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
-keywords: Hao Zhang, self-improving agents, self-evolving agentic systems, evolving agent harnesses, shared environments, environment evolution, agent harnesses, experience-driven construction, context infrastructure, Context IR, agent memory, agent skills, agent teams, vector search, graph systems, semantic query processing, hardware-accelerated data systems
+keywords: Hao Zhang, long-horizon agents, agent context, agent memory, context management, agentic retrieval, self-evolving agents, agent harnesses, experience-driven evolution, reinforcement learning for context management, Context IR, vector search, graph systems, semantic query processing, hardware-accelerated data systems
 lang: en
 icon: ⚙️
 

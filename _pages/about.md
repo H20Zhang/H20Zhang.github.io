@@ -1,23 +1,23 @@
 ---
 layout: about
 title: About
-seo_title: Hao Zhang — Research Scientist at ByteDance | Self-Evolving Agentic Systems
+seo_title: Hao Zhang — Research Scientist at ByteDance | Context & Memory for Long-Horizon Agents
 permalink: /
-subtitle: Research Scientist at ByteDance
+subtitle: Research Scientist at ByteDance · Agent Context & Memory
 chinese_name: 张颢
-description: Hao Zhang researches self-evolving agentic systems, agent harnesses, agent memory, context infrastructure, and agentic retrieval, alongside AI-powered data systems, retrieval, and hardware acceleration.
-keywords: Hao Zhang, ByteDance, AI agents, self-evolving agentic systems, agent harnesses, agent memory, context infrastructure, agentic retrieval, knowledge retrieval, Context IR, experience-driven evolution, AI-powered data systems, vector databases, graph databases, semantic query processing, hardware-accelerated data systems
-last_modified_at: 2026-11-27
+description: Hao Zhang researches context and memory for long-horizon agents—how knowledge is organized, retrieved, evolved through experience, and internalized into models—alongside AI-powered data systems, large-scale retrieval, and accelerator-native query engines.
+keywords: Hao Zhang, ByteDance, long-horizon agents, agent context, agent memory, context management, context engineering, agentic retrieval, self-evolving agents, reinforcement learning for context management, Context IR, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
+last_modified_at: 2026-12-05
 hero_title: Making Intelligence Cumulative.
 hero_intro: |
-  My current research focuses on **self-evolving agentic systems**—spanning **agent harnesses**, **agent memory**, **context infrastructure**, and **agentic retrieval** that continuously improve from experience.
+  My current research focuses on **context and memory for long-horizon agents**—how knowledge is **organized**, **retrieved**, **evolved** through experience, and **internalized** into models.
 
-  More broadly, I work on **AI-powered data systems**, **large-scale retrieval**, and **accelerator-native query engines**. At ByteDance and Huawei, I have architected and led production systems spanning [**trillion-scale vector search**](/publications/#ATC-26) and [**hundred-billion-edge graph databases**](/projects/3_ges/) (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
+  My background is in data systems, which shapes how I approach agent context. At Huawei, I architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, and built its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 
   I received my **Ph.D. from The Chinese University of Hong Kong (CUHK)** in **2022**, advised by [**Prof. Jeffrey Xu Yu**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [**Prof. Hong Cheng**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
-  **Connect & Internships** — Always happy to exchange ideas, discuss research, and explore collaborations on **self-evolving agents, agent memory & context, and AI-powered data systems**. For **research internships at ByteDance (Shenzhen)**, please reach out at **zhanghaowuda12 [at] gmail [dot] com** (subject: `[Intern]`).
+  **Connect & Internships** — Happy to discuss research and collaborations on **agent context & memory, RL for context management, and AI-powered data systems**. For **research internships at ByteDance (Shenzhen)**, email **zhanghaowuda12 [at] gmail [dot] com** with subject `[Intern]`.
 
 profile:
   align: right
@@ -39,37 +39,23 @@ latest_posts:
   limit: 3
 ---
 
-<section class="about-section" aria-labelledby="research-directions">
-<h2 class="about-section-label" id="research-directions">Research Directions</h2>
-<div class="about-section-content">
-{% include research_directions.liquid %}
-</div>
-</section>
-
 <section class="about-section" aria-labelledby="current-focus">
 <h2 class="about-section-label" id="current-focus">Current Focus</h2>
 <div class="about-section-content" markdown="1">
 
-<h3 class="about-item-title">AutoIA @ ByteDance — Self-Evolving Agentic Systems</h3>
+<h3 class="about-item-title">AutoIA @ ByteDance — Context Engine for Long-Horizon Agents</h3>
 
-I'm leading the research and architecture of **AutoIA**, an **IR-first context and agentic engine** that unifies structured data, unstructured documents, and agent memory into queryable context layers—and uses evaluation evidence and execution experience to co-evolve both context representations and agent harnesses.
+I started and lead the research and architecture of **AutoIA**, an **IR-first context engine** that unifies structured data, documents, and agent memory into queryable context layers, and uses evaluation evidence and execution experience to co-evolve both context and agent harnesses. AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on **more than ten benchmarks** spanning data agents, agent memory, and RAG.
 
 [Explore AutoIA →](/projects/1_autoia/)
 </div>
 </section>
 
-<section class="about-section" aria-labelledby="recent-news">
-<h2 class="about-section-label" id="recent-news">News</h2>
+<section class="about-section" aria-labelledby="research-directions">
+<h2 class="about-section-label" id="research-directions">Research Directions</h2>
 <div class="about-section-content">
-{% include news.liquid limit=true %}
-</div>
-</section>
-
-<section class="about-section" aria-labelledby="selected-publications">
-<h2 class="about-section-label" id="selected-publications">Selected Publications</h2>
-<div class="about-section-content">
-{% include selected_publications.liquid %}
-<p class="about-section-more"><a href="/publications/">All publications →</a></p>
+<p class="about-research-lead">My research spans four directions that share one long-term goal: agents that can work, and keep improving, over long horizons.</p>
+{% include research_directions.liquid %}
 </div>
 </section>
 
@@ -79,16 +65,16 @@ I'm leading the research and architecture of **AutoIA**, an **IR-first context a
 
 <ul class="about-systems-list">
   <li>
-    <h3 class="about-item-title"><a href="/projects/sema/">SEMA</a> <span class="about-item-subtitle">— LLM-Powered Databases</span></h3>
-    <p>Brings <strong>LLM reasoning into databases</strong>, enabling SQL to analyze structured data alongside natural-language content. Achieves <strong>2–10× speedups</strong> on evaluated semantic-query workloads.</p>
+    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">— Context Engine for Long-Horizon Agents · Started &amp; lead</span></h3>
+    <p>Organizes data, documents, and agent memory into <strong>queryable context layers</strong> that evolve with agent harnesses from experience. Drives self-evolution in Volcano Engine ContextSearch; early internal evaluations match or exceed the best published results on <strong>more than ten benchmarks</strong>.</p>
   </li>
   <li>
-    <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database</span></h3>
+    <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database · Architecture &amp; query engine</span></h3>
     <p>A production graph database supporting <strong>hundreds of billions of edges</strong> and high-performance, real-time graph queries. Achieved audited <strong>#1 LDBC SNB Interactive results on both tracks</strong>.</p>
   </li>
   <li>
-    <h3 class="about-item-title"><a href="/projects/2_tqex/">TQEX @ Huawei</a> <span class="about-item-subtitle">— Hardware-Portable Database Acceleration</span></h3>
-    <p>Accelerates SQL analytics across <strong>NVIDIA and AMD GPUs and Apple chips</strong> through portable tensor execution. Achieves <strong>12.2× speedup over DuckDB and 22.7× over HeavyDB</strong> on supported TPC-H SF100 queries.</p>
+    <h3 class="about-item-title"><a href="/projects/sema/">SEMA</a> <span class="about-item-subtitle">— LLM-Powered Databases · Project lead</span></h3>
+    <p>Brings <strong>LLM reasoning into databases</strong>, enabling SQL to analyze structured data alongside natural-language content. Achieves <strong>2–10× speedups</strong> on evaluated semantic-query workloads.</p>
   </li>
 </ul>
 
@@ -106,5 +92,20 @@ I'm leading the research and architecture of **AutoIA**, an **IR-first context a
 - **Huawei TopMinds Talent Program (First Class · 天才少年最高档)** &amp; **Gold Individual Award (Top 1% · 个人金牌)**
 
 [Full experience &amp; honors →](/experience/)
+</div>
+</section>
+
+<section class="about-section" aria-labelledby="selected-publications">
+<h2 class="about-section-label" id="selected-publications">Selected Publications</h2>
+<div class="about-section-content">
+{% include selected_publications.liquid %}
+<p class="about-section-more"><a href="/publications/">All publications →</a></p>
+</div>
+</section>
+
+<section class="about-section" aria-labelledby="recent-news">
+<h2 class="about-section-label" id="recent-news">News</h2>
+<div class="about-section-content">
+{% include news.liquid limit=true %}
 </div>
 </section>

@@ -3,10 +3,10 @@
 # Topic membership does not imply institutional or project affiliation.
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: agentic-systems
-  title: Agentic Systems & Context Infrastructure
-  description: Self-evolving agent harnesses, agent memory, context infrastructure, and agentic retrieval.
-  question: How can agents organize external knowledge, memory, and harnesses that keep improving from experience?
-  keywords: Self-evolving agents · Agent harnesses · Agent memory · Agentic retrieval
+  title: Agent Context & Memory
+  description: How long-horizon agents organize, retrieve, evolve, and internalize knowledge and experience.
+  question: What should a long-horizon agent remember, and how should that context be organized so the agent keeps improving?
+  keywords: Context representation · Agentic retrieval · Experience-driven evolution · RL for context management
   highlights:
     - key: Arxiv-26-3
       label: AdaMM
@@ -26,7 +26,7 @@
 - id: ai-data-systems
   title: AI-Powered Data Systems
   description: LLM-powered semantic queries and learned components for query processing.
-  question: How can a database query text and other unstructured content as efficiently as relational data?
+  question: How can agents query text and other unstructured knowledge as reliably and efficiently as relational data?
   keywords: Semantic operators · LLM-assisted optimization · Learned query estimation
   highlights:
     - key: VLDB-26-2
@@ -45,7 +45,7 @@
 - id: scalable-systems
   title: Scalable Data & Retrieval Systems
   description: Vector search, graph databases and storage, graph learning, and distributed query processing.
-  question: How do we keep trillion-vector indexes and hundred-billion-edge graphs fast as they grow?
+  question: How do we keep the knowledge agents depend on—trillion-vector indexes, hundred-billion-edge graphs—fast as it grows?
   keywords: Vector search · Graph databases · Dynamic graph storage · Distributed query processing
   highlights:
     - key: ATC-26

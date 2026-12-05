@@ -185,7 +185,7 @@ class BuiltSiteContractTest(unittest.TestCase):
     def test_homepage_schema_identifies_hao_zhang(self):
         self.assertEqual(
             self.homepage.title,
-            "Hao Zhang — Research Scientist at ByteDance | Self-Evolving Agentic Systems",
+            "Hao Zhang — Research Scientist at ByteDance | Context & Memory for Long-Horizon Agents",
         )
         self.assertEqual(len(self.homepage.json_ld), 1)
 
@@ -215,18 +215,17 @@ class BuiltSiteContractTest(unittest.TestCase):
         intro = re.search(r'<div class="about-intro">(.*?)</div>', html, re.DOTALL)
         self.assertIsNotNone(intro)
         intro_text = visible_text(intro.group(1))
-        self.assertIn("self-evolving agentic systems", intro_text)
-        self.assertIn("agent harnesses", intro_text)
-        self.assertIn("agent memory", intro_text)
-        self.assertIn("context infrastructure", intro_text)
-        self.assertIn("agentic retrieval", intro_text)
-        self.assertIn("AI-powered data systems", intro_text)
+        self.assertIn("context and memory for long-horizon agents", intro_text)
+        for verb in ("organized", "retrieved", "evolved", "internalized"):
+            with self.subTest(verb=verb):
+                self.assertIn(verb, intro_text)
+        self.assertIn("data systems", intro_text)
         self.assertNotIn("AutoIA", intro_text)
 
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
             "AutoIA",
-            "IR-first context and agentic engine",
+            "IR-first context engine",
             "queryable context layers",
             "evaluation evidence and execution experience",
         ):
@@ -708,23 +707,19 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(self.homepage.selected_systems_items, 3)
         self.assertNotIn("Independent Research", self.homepage.selected_systems_text)
         self.assertIn("Selected Systems", self.homepage.selected_systems_text)
-        for name in ("SEMA", "GES @ Huawei", "TQEX @ Huawei"):
+        for name in ("AutoIA @ ByteDance", "GES @ Huawei", "SEMA"):
             self.assertIn(name, self.homepage.selected_systems_text)
-        self.assertNotIn("AutoIA", self.homepage.selected_systems_text)
         self.assertNotIn("Huawei-era systems", self.homepage.selected_systems_text)
         self.assertNotIn("UBASE", self.homepage.selected_systems_text)
-        # AutoIA is Current Focus; the selected systems retain outcome-led evidence.
+        # Selected systems lead with the current flagship, then outcome-led evidence.
         highlights = self.homepage.selected_systems_text
         for claim in (
+            "queryable context layers",
             "LLM reasoning into databases",
             "2–10× speedups",
             "evaluated semantic-query workloads",
             "hundreds of billions of edges",
             "#1 LDBC SNB Interactive results on both tracks",
-            "NVIDIA and AMD GPUs and Apple chips",
-            "12.2× speedup over DuckDB",
-            "22.7× over HeavyDB",
-            "supported TPC-H SF100 queries",
         ):
             with self.subTest(claim=claim):
                 self.assertIn(claim, highlights)
@@ -885,7 +880,7 @@ class BuiltSiteContractTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("<title>Systems | Hao Zhang</title>", systems_html)
-        for label in ("Agents &amp; retrieval", "Query &amp; graph engines", "Distributed analytics"):
+        for label in ("Agent context &amp; retrieval", "Query &amp; graph engines", "Distributed analytics"):
             self.assertIn(f">{label}<", systems_html)
         for system in (
             "AutoIA @ ByteDance", "UBASE @ ByteDance", "SEMA", "Vora", "GES @ Huawei", "TQEX @ Huawei", "TGraph @ Huawei",

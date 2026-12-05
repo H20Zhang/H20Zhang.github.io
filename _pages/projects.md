@@ -2,12 +2,12 @@
 layout: page
 title: Systems
 permalink: /projects/
-description: Systems for self-evolving AI agents, shared environments, semantic queries, graph databases, and accelerator-native execution.
+description: Systems I have started, led, or contributed to—from context engines for long-horizon agents to the data and retrieval systems they build on.
 nav: true
 nav_order: 2
 ---
 
-My systems research spans **self-evolving agentic systems and shared environments**, semantic query processing, graph databases, and accelerator-native execution. These are distinct systems and research lines, not components of one deployed stack.
+Systems I have started, led, or contributed to—from **context engines for long-horizon agents** to the data and retrieval systems they build on.
 
 [Papers by research area →](/publications/)
 

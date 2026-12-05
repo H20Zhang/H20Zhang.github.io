@@ -3,15 +3,15 @@
 # affiliation makes no institutional claim. Related research is not a claim that
 # separate implementations are components of a single deployed system.
 - id: agents-retrieval
-  label: Agents & retrieval
+  label: Agent context & retrieval
   systems:
     - id: autoia
       name: AutoIA
       affiliation: ByteDance
-      badge: Ongoing R&D
+      badge: Started & lead
       url: /projects/1_autoia/
       action: Explore
-      description: AutoIA is a self-evolving agentic system that improves agent tools, skills, memory, and shared environments through structured, reusable IR-first evolution.
+      description: A context engine for long-horizon agents that organizes data, documents, and memory into a queryable Context IR and improves both context and agent harnesses from experience. Drives self-evolution in Volcano Engine ContextSearch; early internal evaluations match or exceed the best published results on more than ten benchmarks.
       links:
         - label: Overview
           url: /projects/1_autoia/
@@ -21,7 +21,7 @@
     - id: ubase
       name: UBASE
       affiliation: ByteDance
-      badge: ATC 2026
+      badge: ATC 2026 · Corresponding author
       url: /projects/ubase/
       action: Explore
       description: Production AI search engine spanning 7,000+ clusters and 300+ PB up to nearly one trillion vectors, combining SymRaBitQ quantization-aware graph indexing with hybrid memory/SSD storage for up to 3× higher throughput and 80% less indexing memory.
@@ -38,7 +38,7 @@
   systems:
     - id: sema
       name: SEMA
-      badge: PVLDB 2026 · Project Lead
+      badge: PVLDB 2026 · Project lead
       url: /projects/sema/
       action: Explore
       description: Brings LLM reasoning into DuckDB as first-class semantic operators via SemaSQL, LLM-assisted logical optimization, and adaptive execution, achieving 2–10× faster semantic queries than three evaluated baselines.
@@ -53,7 +53,7 @@
     - id: ges
       name: GES
       affiliation: Huawei
-      badge: "SIGMOD 2025 · LDBC #1"
+      badge: "SIGMOD 2025 · LDBC #1 · Architecture & query engine"
       url: /projects/3_ges/
       action: Explore
       description: "A production graph database supporting hundreds of billions of edges and real-time queries, with audited #1 LDBC SNB Interactive results on both benchmark tracks (2024–2025)."
@@ -70,7 +70,7 @@
     - id: tqex
       name: TQEX
       affiliation: Huawei
-      badge: SIGMOD 2026
+      badge: SIGMOD 2026 · Led research line
       url: /projects/2_tqex/
       action: Explore
       description: Accelerates SQL analytics using portable tensor execution across NVIDIA and AMD GPUs and Apple chips, with 12.2× and 22.7× speedups over DuckDB and HeavyDB on supported TPC-H SF100 queries.
@@ -123,7 +123,7 @@
     - id: seccosql
       name: SeccoSQL
       affiliation: CUHK
-      badge: SIGMOD 2022
+      badge: SIGMOD 2022 · Lead author
       url: /projects/4_database_graph_systems/#seccosql
       action: Explore
       description: A distributed SQL engine that separates communication from local computation to expose a larger query-optimization space.
@@ -138,7 +138,7 @@
     - id: disc
       name: DISC
       affiliation: CUHK
-      badge: VLDB 2020
+      badge: VLDB 2020 · Lead author
       url: /projects/4_database_graph_systems/#disc
       action: Explore
       description: A distributed graph analytics system that expresses subgraph counting as relational queries, reusing query optimization and execution techniques.
@@ -153,7 +153,7 @@
     - id: crystal
       name: Crystal
       affiliation: CUHK
-      badge: VLDB 2018
+      badge: VLDB 2018 · Lead author
       url: /projects/4_database_graph_systems/#crystal
       action: Explore
       description: A compressed subgraph-matching system that computes compressed results directly to reduce intermediate and output materialization.

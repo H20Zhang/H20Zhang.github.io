@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEPENDENT_URL = "/projects/5_independent_research/"
 INDEPENDENT_PAPERS = {"Arxiv-26-4", "VLDB-26-2", "SIGMOD-26-1"}
 PROJECTS = {
-    "1_autoia": ("AutoIA @ ByteDance", "bytedance", {"Arxiv-26-3"}),
+    "1_autoia": ("AutoIA @ ByteDance", "bytedance", {"Arxiv-26-3", "Submitted-26-IGMem", "Submitted-26-GATOR"}),
     "2_tqex": ("TQEX @ Huawei", "huawei", {"SIGMOD-26-2", "VLDB-24", "SIGMOD-25-2"}),
     "3_ges": ("GES @ Huawei", "huawei", {
         "SIGMOD-25-1", "VLDB-25", "SIGMOD-25-3", "VLDB-26",
@@ -32,31 +32,35 @@ def paper_ids(text):
 
 
 class ProjectAttributionContractTest(unittest.TestCase):
-    def test_homepage_distinguishes_current_focus_from_named_systems(self):
+    def test_homepage_leads_with_current_focus_and_named_systems(self):
         page = read("_pages/about.md")
         focus = page.split('aria-labelledby="current-focus"', 1)[1].split("</section>", 1)[0]
         systems = page.split('aria-labelledby="selected-systems"', 1)[1].split("</section>", 1)[0]
         self.assertIn("AutoIA", focus)
         self.assertIn("/projects/1_autoia/", focus)
-        self.assertNotIn("AutoIA", systems)
-        for name in ("SEMA", "GES @ Huawei", "TQEX @ Huawei"):
+        for name in ("AutoIA @ ByteDance", "GES @ Huawei", "SEMA"):
             self.assertIn(name, systems)
+        self.assertNotIn("UBASE", systems)
         self.assertIn('href="/projects/sema/"', systems)
         self.assertNotIn(INDEPENDENT_URL, page)
         self.assertNotIn("is the platform for this work", page)
 
-    def test_autoia_scope_includes_harness_environment_and_builder_evolution(self):
+    def test_autoia_is_presented_as_a_context_engine_for_long_horizon_agents(self):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
-        self.assertIn("self-evolving agentic system", homepage)
-        self.assertIn("Harness–environment co-evolution", detail)
-        self.assertIn("Experience-driven self-improvement", detail)
-        for section in ("**Harness evolution.**", "**Environment evolution.**", "**Construction-strategy evolution.**"):
-            with self.subTest(section=section):
-                self.assertIn(section, detail)
+        self.assertIn("context and memory for long-horizon agents", homepage)
+        self.assertIn("Context Engine for Long-Horizon Agents", homepage)
+        for mechanism in (
+            "**Context IR**", "**Agent-team construction**",
+            "**Harness–environment co-evolution**", "**Experience-driven construction**",
+        ):
+            with self.subTest(mechanism=mechanism):
+                self.assertIn(mechanism, detail)
+        self.assertIn("## Open challenges", detail)
         self.assertNotIn("Harness evolution (longer term)", detail)
-        self.assertIn("self-evolving agentic system", catalog)
+        self.assertNotIn("not a claim", detail)
+        self.assertIn("context engine for long-horizon agents", catalog)
 
     def test_catalog_selection_is_explicit_not_inferred_from_affiliation(self):
         page = read("_pages/projects.md")

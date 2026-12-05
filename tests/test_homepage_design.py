@@ -53,12 +53,12 @@ class HomepageDesignContractTest(unittest.TestCase):
         self.assertIn("hero_connect: |", page)
 
         section_ids = (
-            "research-directions",
             "current-focus",
-            "recent-news",
-            "selected-publications",
+            "research-directions",
             "selected-systems",
             "highlights",
+            "selected-publications",
+            "recent-news",
         )
         actual_ids = re.findall(r'<section class="about-section" aria-labelledby="([^"]+)"', page)
         self.assertEqual(tuple(actual_ids), section_ids)

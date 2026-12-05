@@ -10,10 +10,10 @@ related_publications: false
 highlights:
   - label: Production Footprint
     value: 7,000+ clusters · 300+ PB · ~1T vectors
-  - label: Core Mechanisms
-    value: SymRaBitQ quantization & hybrid memory/SSD storage
   - label: Benchmark Gains
     value: Up to 3× throughput · 80% less memory · 99.4% lower $/QPS
+  - label: My Focus
+    value: External-memory ANN search & caching
 figure:
   path: /assets/img/publication_preview/ubase.webp
   alt: UBASE architecture showing the control plane, coordinate service, hybrid query engine, adaptive storage engine, ML services, and quantization-aware vector kernel.
@@ -35,7 +35,7 @@ research_support:
         role: Deepens the storage and I/O execution layer for large-scale SSD-backed vector retrieval.
 ---
 
-Since 2016, **UBASE** has served as core search infrastructure at ByteDance, scaling to **more than 7,000 clusters and 300+ PB of indexed data**. Driven by AI retrieval workloads, UBASE evolved from a text search engine into a unified AI search platform supporting vector similarity search, lexical matching, and structured predicate filtering—with its largest deployment indexing **nearly one trillion high-dimensional vectors**.
+Since 2016, **UBASE** has served as core search infrastructure at ByteDance, built and operated by the search infrastructure team and scaling to **more than 7,000 clusters and 300+ PB of indexed data**. Driven by AI retrieval workloads, UBASE evolved from a text search engine into a unified AI search platform supporting vector similarity search, lexical matching, and structured predicate filtering—with its largest deployment indexing **nearly one trillion high-dimensional vectors**.
 
 ## Problem
 
@@ -48,12 +48,14 @@ Operating vector search at trillion-vector scale under sustained real-time inges
 UBASE addresses both bottlenecks within an OpenSearch-compatible distributed search engine:
 
 - **Quantization-aware vector kernel (`SymRaBitQ`):** Introduces a symmetric quantization scheme with theoretical error bounds that enables proximity-graph construction and segment merging directly in the quantized space, eliminating the need to retain full-precision vectors in memory during indexing.
-- **Adaptive hybrid storage engine:** Supports memory-resident, hybrid, and NVMe SSD-resident deployments under one storage abstraction, using fine-grained record-level caching and asynchronous I/O to trade memory for latency under operational control.
+- **Adaptive hybrid storage engine:** Supports memory-resident, hybrid, and NVMe SSD-resident deployments under one storage abstraction, using fine-grained record-level caching and asynchronous I/O to trade memory for latency under operational control *(my focus)*.
 - **Unified hybrid query engine:** Executes vector search, filtered search, radial search, and Apache Lucene lexical retrieval in a coordinated pipeline.
 
 ## My role
 
-Research Scientist and **corresponding author** on the UBASE research paper (ATC 2026), contributing to the system formulation, quantization-aware vector indexing, and hybrid memory/SSD retrieval architecture.
+Corresponding author of the UBASE paper (ATC 2026). I worked on its **external-memory ANN search**—the SSD-resident index path and the caching layer that let UBASE serve trillion-scale vector indexes without keeping them in DRAM—and co-led the follow-up work on [SSD-resident graph indexing](https://arxiv.org/abs/2602.22805) (arXiv 2026).
+
+The same question runs through my work on agent context: what stays in fast memory, and what is fetched on demand.
 
 ## Impact
 

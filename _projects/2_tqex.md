@@ -40,7 +40,7 @@ research_support:
 
 ---
 
-TQEX anchors a broader **tensor-centric execution line** that maps irregular SQL and graph workloads onto portable tensor runtimes and heterogeneous accelerators. The individual systems are related research threads, not components of a single codebase.
+TQEX anchors a broader **tensor-centric execution line** that maps irregular SQL and graph workloads onto portable tensor runtimes and heterogeneous accelerators.
 
 ## Problem
 
@@ -70,7 +70,7 @@ Architect & Research Scientist — led team-wide exploratory research across thi
 
 ## Impact
 
-On supported TPC-H SF100 queries across **NVIDIA GPUs, AMD GPUs, and Apple silicon**, **TQEX** achieves **12.2× speedup over DuckDB**, **22.7× speedup over HeavyDB**, and **up to 41.9× speedup over the prior tensor query processor (TQP)**—demonstrating that a single portable tensor-runtime engine can outperform both CPU analytical engines and specialized GPU databases.
+On supported TPC-H SF100 queries across **NVIDIA GPUs, AMD GPUs, and Apple silicon**, **TQEX** achieves **12.2× speedup over DuckDB**, **22.7× speedup over HeavyDB**, and **up to 41.9× speedup over the prior tensor query processor (TQP)**.
 
 ## Evidence
 
@@ -78,6 +78,4 @@ On supported TPC-H SF100 queries across **NVIDIA GPUs, AMD GPUs, and Apple silic
 - [TenGraph, PVLDB 2024](https://doi.org/10.14778/3704965.3704967)
 - [TGraph, SIGMOD 2025](https://doi.org/10.1145/3709731)
 
-## System boundary
 
-**TQEX** is the named tensor-based SQL engine. TenGraph and TGraph are adjacent systems that share the tensor-runtime thesis; they are not presented here as modules of TQEX.

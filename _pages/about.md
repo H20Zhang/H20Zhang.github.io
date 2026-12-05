@@ -10,7 +10,7 @@ keywords: Hao Zhang, ByteDance, long-horizon agents, agent context, agent memory
 last_modified_at: 2026-12-05
 hero_title: Making Intelligence Cumulative.
 hero_intro: |
-  Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it gathers where it works—and those settings vary widely. My research focuses on **context and memory for long-horizon agents**: how to automatically evolve the representations and tools that organize an agent's context, knowledge, and memory in each setting, and how models can learn to use them.
+  Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it gathers where it works—and those settings vary widely. My research focuses on **context and memory for long-horizon agents**: how an agent's context, knowledge, and memory should be represented and managed in each setting, how that design can evolve automatically, and how models can learn to use it.
 
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 

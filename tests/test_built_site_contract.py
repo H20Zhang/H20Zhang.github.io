@@ -266,8 +266,8 @@ class BuiltSiteContractTest(unittest.TestCase):
 
         ids = re.findall(r'<h2 class="about-section-label" id="([^"]+)"', html)
         self.assertEqual(ids, [
-            "research-directions", "current-focus", "recent-news",
-            "selected-publications", "selected-systems", "highlights",
+            "current-focus", "research-directions", "selected-systems",
+            "highlights", "selected-publications", "recent-news",
         ])
 
     def test_research_direction_grid_has_desktop_and_mobile_layouts(self):

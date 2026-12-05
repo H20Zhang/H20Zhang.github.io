@@ -216,7 +216,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIsNotNone(intro)
         intro_text = visible_text(intro.group(1))
         self.assertIn("context and memory for long-horizon agents", intro_text)
-        for phrase in ("private data and experience", "knowledge bases, memory, and tools", "use and manage"):
+        for phrase in ("private data and experience", "representations and tools", "how models can learn to use them"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)
         self.assertIn("GES", intro_text)

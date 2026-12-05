@@ -12,7 +12,7 @@ hero_title: Making Intelligence Cumulative.
 hero_intro: |
   Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it gathers where it works. Settings vary widely. My research focuses on **context and memory for long-horizon agents**: systems that automatically build the knowledge bases, memory, and tools each setting needs, and models that learn to use and manage them.
 
-  My background is in data systems, which shapes how I approach agent context. At Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
+  Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 
   I received my **Ph.D. from The Chinese University of Hong Kong (CUHK)** in **2022**, advised by [**Prof. Jeffrey Xu Yu**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [**Prof. Hong Cheng**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 

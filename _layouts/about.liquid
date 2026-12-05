@@ -17,7 +17,13 @@ layout: default
             {% endif %}
             {%- if page.chinese_name %} <span class="about-chinese-name" lang="zh-Hans">{{ page.chinese_name }}</span>{% endif -%}
           </h1>
-          <p class="desc">{{ page.subtitle }}</p>
+          <p class="desc">
+            {%- assign desc_parts = page.subtitle | split: ' · ' -%}
+            {%- for part in desc_parts -%}
+              {%- unless forloop.first %}<span class="desc-sep" aria-hidden="true"> · </span>{% endunless -%}
+              <span class="desc-part">{{ part }}</span>
+            {%- endfor -%}
+          </p>
         </header>
 
         <h2 class="about-tagline">{{ page.hero_title }}</h2>

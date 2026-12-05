@@ -58,8 +58,8 @@ layout: default
         <nav class="system-page-toc">{% toc %}</nav>
         <div class="system-page-sidebar-links">
           {% if page.research_support %}<a href="#research-threads">Research threads</a>{% endif %}
-          {% if page.external_url %}<a href="{{ page.external_url }}">{{ page.external_label | default: 'Project site' }} ↗</a>{% endif %}
-          {% for link in page.secondary_links %}<a href="{{ link.url }}">{{ link.label }} ↗</a>{% endfor %}
+          {% if page.external_url %}<a href="{{ page.external_url }}">{{ page.external_label | default: 'Project site' }}&nbsp;↗</a>{% endif %}
+          {% for link in page.secondary_links %}<a href="{{ link.url }}">{{ link.label }}&nbsp;↗</a>{% endfor %}
           <a href="{{ '/projects/' | relative_url }}">← All systems</a>
         </div>
       </aside>

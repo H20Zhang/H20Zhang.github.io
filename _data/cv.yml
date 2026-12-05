@@ -6,9 +6,9 @@ cv:
         location: Shenzhen, China
         start_date: 2025
         highlights:
-          - "Started and lead research and system architecture of [**AutoIA**](/projects/1_autoia/), a context engine for long-horizon agents that drives self-evolution in Volcano Engine ContextSearch."
-          - "Corresponding author on [**UBASE**](/projects/ubase/) ([ATC 2026](/publications/#ATC-26)), ByteDance's production AI search engine spanning **7,000+ clusters, 300+ PB, and nearly one trillion vectors**, working on its external-memory ANN search and caching layer."
-          - "Research on multimodal agent memory ([**AdaMM**](/publications/#Arxiv-26-3), [**IGMem**](/publications/#Submitted-26-IGMem))."
+          - "Started and lead [**AutoIA**](/projects/1_autoia/), a self-evolving context engine that automatically evolves the representations and tools organizing an agent's context, knowledge, and memory for each setting. It drives self-evolution in Volcano Engine ContextSearch and, in early internal evaluations, matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents."
+          - "Research on agent memory and retrieval ([**AdaMM**](/publications/#Arxiv-26-3), [**IGMem**](/publications/#Submitted-26-IGMem), [**GATOR**](/publications/#Submitted-26-GATOR))."
+          - "Corresponding author on [**UBASE**](/projects/ubase/) ([ATC 2026](/publications/#ATC-26)), ByteDance's production AI search engine (**7,000+ clusters, 300+ PB, nearly one trillion vectors**); worked on its external-memory ANN search and caching layer and co-led follow-up work on SSD-resident graph indexing."
 
       - company: Huawei
         position: Architect & Research Scientist
@@ -16,8 +16,9 @@ cv:
         start_date: 2022
         end_date: 2025
         highlights:
-          - "Designed the current architecture of [**Huawei GES**](/projects/3_ges/) and built its new factorized query engine from scratch; led several research and engineering teams from exploratory R&D through production deployment of its graph database infrastructure ([SIGMOD 2025](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26)), supporting graphs with **hundreds of billions of edges** and achieving audited **#1 results on both LDBC SNB Interactive tracks** ([Declarative 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/), [Imperative 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/))."
-          - "Led team-wide exploratory research on hardware-portable tensor-centric query and graph execution across NVIDIA GPUs, AMD GPUs, Huawei Ascend NPUs, and Apple silicon, including [**TQEX**](/projects/2_tqex/) ([SIGMOD 2026](/publications/#SIGMOD-26-2)), [**TGraph**](/publications/#SIGMOD-25-2) (SIGMOD 2025), and [**TenGraph**](/publications/#VLDB-24) (PVLDB 2024)."
+          - "Designed the current architecture of [**Huawei GES**](/projects/3_ges/) and built its new factorized query engine from scratch, reaching audited **#1 on both LDBC SNB Interactive tracks** ([Declarative 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/), [Imperative 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/)) on graphs with **hundreds of billions of edges**."
+          - "Led several research and engineering teams from exploratory R&D through production deployment, spanning dynamic graph storage and incremental query processing ([SIGMOD 2025](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26))."
+          - "Led exploratory research on hardware-portable, tensor-based query and graph execution across NVIDIA and AMD GPUs, Huawei Ascend NPUs, and Apple silicon ([**TQEX**](/projects/2_tqex/), [**TGraph**](/publications/#SIGMOD-25-2), [**TenGraph**](/publications/#VLDB-24))."
 
     Honors and Awards:
       - title: ByteDance Soaring Star Talent Program（筋斗云人才计划）
@@ -44,11 +45,6 @@ cv:
       - title: Huawei TopMinds Talent Program — First Class（天才少年计划 · 最高档）
         date: 2022-01-01
         awarder: Huawei
-
-      - title: Meritorious Winner, International Mathematical Contest in Modeling (MCM)
-        date: 2016-01-01
-        awarder: COMAP
-        summary: Top 6% distinction.
 
     Academic Service:
       - bullet: "**Benchmark Governance:** Member, Linked Data Benchmark Council (LDBC) Management and Planning Committee (MPC)."

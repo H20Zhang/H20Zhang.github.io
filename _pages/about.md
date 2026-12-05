@@ -14,7 +14,7 @@ hero_intro: |
 
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 
-  I received my **Ph.D. from The Chinese University of Hong Kong (CUHK)** in **2022**, advised by [**Prof. Jeffrey Xu Yu**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [**Prof. Hong Cheng**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
+  I received my **Ph.D. from The Chinese University of Hong Kong (CUHK)**, advised by [**Prof. Jeffrey Xu Yu**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [**Prof. Hong Cheng**](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
   **Connect & Internships** — Happy to discuss research and collaborations on **agent memory and retrieval, RL for tool use and context management, and AI-powered data systems**. **Research interns at ByteDance (Shenzhen)** work on these problems end to end, from building and evaluating systems to publishing at top venues. Email **zhanghaowuda12 [at] gmail [dot] com** with subject `[Intern]`.

@@ -704,16 +704,20 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIn("audited #1 LDBC SNB Interactive results on both benchmark tracks", html)
 
     def test_homepage_presents_named_systems(self):
-        self.assertEqual(self.homepage.selected_systems_items, 3)
-        self.assertNotIn("Independent Research", self.homepage.selected_systems_text)
-        self.assertIn("Selected Systems", self.homepage.selected_systems_text)
-        for name in ("GES @ Huawei", "SEMA", "TQEX @ Huawei"):
-            self.assertIn(name, self.homepage.selected_systems_text)
-        self.assertNotIn("AutoIA", self.homepage.selected_systems_text)
-        self.assertNotIn("Huawei-era systems", self.homepage.selected_systems_text)
-        self.assertNotIn("UBASE", self.homepage.selected_systems_text)
-        # AutoIA leads as Current Focus; the selected systems carry outcome-led evidence and roles.
+        self.assertEqual(self.homepage.selected_systems_items, 4)
         highlights = self.homepage.selected_systems_text
+        self.assertNotIn("Independent Research", highlights)
+        self.assertIn("Selected Systems", highlights)
+        names = ("AutoIA @ ByteDance", "GES @ Huawei", "SEMA", "TQEX @ Huawei")
+        for name in names:
+            self.assertIn(name, highlights)
+        positions = [highlights.index(name) for name in names]
+        self.assertEqual(positions, sorted(positions))
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        systems = homepage_section(html, "selected-systems")
+        self.assertIn('href="/projects/1_autoia/">AutoIA @ ByteDance</a>', systems)
+        self.assertNotIn("Huawei-era systems", highlights)
+        self.assertNotIn("UBASE", highlights)
         for claim in (
             "Architecture",
             "Project lead",

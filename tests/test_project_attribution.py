@@ -40,7 +40,8 @@ class ProjectAttributionContractTest(unittest.TestCase):
         self.assertIn("/projects/1_autoia/", focus)
         for name in ("GES @ Huawei", "SEMA", "TQEX @ Huawei"):
             self.assertIn(name, systems)
-        self.assertNotIn("AutoIA", systems)
+        self.assertIn('href="/projects/1_autoia/">AutoIA @ ByteDance</a>', systems)
+        self.assertLess(systems.index("AutoIA @ ByteDance"), systems.index("GES @ Huawei"))
         self.assertNotIn("UBASE", systems)
         self.assertIn('href="/projects/sema/"', systems)
         self.assertNotIn(INDEPENDENT_URL, page)

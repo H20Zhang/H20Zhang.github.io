@@ -65,8 +65,12 @@ Next, I am training models with reinforcement learning to make better use of the
 <h2 class="about-section-label" id="selected-systems">Selected Systems</h2>
 <div class="about-section-content" markdown="1">
 
-<p class="about-research-lead">Systems I designed or led—the engineering foundation for my work on agent context.</p>
+<p class="about-research-lead">Systems I designed or led, from agent context and memory to databases and query engines.</p>
 <ul class="about-systems-list">
+  <li>
+    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">— Context Engine for Agents · Started &amp; lead</span></h3>
+    <p>Builds knowledge bases, memory, and retrieval tools for agents working with private data, then improves how it organizes and retrieves that context using feedback from real tasks.</p>
+  </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database · Architecture &amp; query engine</span></h3>
     <p>A production graph database supporting hundreds of billions of edges and high-performance, real-time graph queries. Achieved audited <strong>#1 LDBC SNB Interactive results on both tracks</strong>.</p>

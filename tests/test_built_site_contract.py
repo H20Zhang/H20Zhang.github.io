@@ -226,7 +226,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertTrue(visible_text(items[1]).startswith("Context & Memory for Long-Horizon Agents."))
         for phrase in (
             "designing and optimizing data systems",
-            "become better researchers through experience",
+            "apply what they learn from one task to new problems",
             "organize, accumulate, and reuse knowledge and experience",
             "autonomously conduct research on data systems",
         ):

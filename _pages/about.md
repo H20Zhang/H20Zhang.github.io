@@ -20,7 +20,7 @@ hero_intro: |
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
-  **Connect & Internships** — I welcome collaborations and am recruiting research interns at ByteDance in Shenzhen. Email zhanghaowuda12 [at] gmail [dot] com. For internships, include `[Intern]` in the subject line.
+  **Connect & Internships** I welcome collaborations and am recruiting research interns at ByteDance in Shenzhen. Email zhanghaowuda12 [at] gmail [dot] com. For internships, include `[Intern]` in the subject line.
 
 profile:
   align: right

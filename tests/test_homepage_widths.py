@@ -24,7 +24,7 @@ class HomepageWidths(unittest.TestCase):
         page = """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>""" + css + "</style>" + body
-        widths = (320, 390, 430, 768, 1024, 1366)
+        widths = (320, 390, 430, 768, 1024, 1160, 1366, 1600)
         frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
                          for w in widths)
         check = """
@@ -38,10 +38,18 @@ class HomepageWidths(unittest.TestCase):
             const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
                                      a => Math.round(a.getBoundingClientRect().top));
             const errors = [];
-            for (const sel of ['.about-hero-connect','.about-research-grid','.featured-papers','.news']) {
-              const r = rect(sel);
-              if (Math.abs(r.left - hero.left)>1 || Math.abs(r.right - hero.right)>1) errors.push(sel);
+            const contact = rect('.about-hero-connect');
+            const mobile = Number(frame.width) < 768;
+            const left = Number(frame.width) >= 1160 ? hero.left + hero.width * .25 : hero.left;
+            for (const el of doc.querySelectorAll('.about-section-content,.about-research-grid,.featured-papers,.news')) {
+              const r = el.getBoundingClientRect();
+              if (Math.abs(r.left - left)>1 || Math.abs(r.right - hero.right)>1) errors.push(el.className);
             }
+            for (const el of doc.querySelectorAll('.about-section-label')) {
+              if (Math.abs(el.getBoundingClientRect().left - hero.left)>1) errors.push('heading');
+            }
+            if (Math.abs(contact.left - (mobile ? hero.left : photo.left))>1 ||
+                Math.abs(contact.right - hero.right)>1 || contact.top < photo.bottom) errors.push('contact');
             if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
             const linkRows = new Set(links).size;
             if (links.length !== 4 || !(linkRows === 1 || (links[0] === links[1] && links[2] === links[3])))

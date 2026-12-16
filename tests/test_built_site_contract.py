@@ -781,7 +781,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         hero = compiled_css_rule(self.css, ".about-hero")
         self.assertEqual(
             re.sub(r"\s+", "", hero.get("grid-template-columns", "")),
-            "minmax(0,1.5fr)minmax(300px,1fr)",
+            "minmax(0,1fr)minmax(16rem,32%)",
         )
 
     def test_homepage_full_bleed_sections_do_not_use_scrollbar_width(self):

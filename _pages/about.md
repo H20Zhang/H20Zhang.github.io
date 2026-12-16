@@ -45,9 +45,13 @@ latest_posts:
 <h2 class="about-section-label" id="current-focus">Current Focus</h2>
 <div class="about-section-content" markdown="1">
 
-<h3 class="about-item-title">AutoIA @ ByteDance — Context Engine for Agents</h3>
+<h3 class="about-item-title">AutoIA @ ByteDance — Autonomous Research for Agent Context Systems</h3>
 
-I started and lead **AutoIA**, a system that automatically builds and improves what agents need to work with private data—knowledge bases, memory, and retrieval tools—by learning from how agents perform on real tasks. It drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search) (ByteDance's cloud context-search service). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
+I started and lead **AutoIA**, a system that enables AI agents to autonomously design, evaluate, and improve the context systems they rely on, including knowledge bases, memory, and retrieval tools.
+
+AutoIA combines a programmable data engine with infrastructure for profiling, verification, and autonomous experimentation. Agents analyze execution traces, identify failure modes, propose and test new designs, and accumulate research experience across iterations.
+
+AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
 [Explore AutoIA →](/projects/1_autoia/) · [Essay: Making Intelligence Cumulative →](/blog/2026/cumulative-intelligence-codec/)
 </div>
@@ -68,8 +72,8 @@ I started and lead **AutoIA**, a system that automatically builds and improves w
 <p class="about-research-lead">Systems I designed or led, from agent context and memory to databases and query engines.</p>
 <ul class="about-systems-list">
   <li>
-    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">— Context Engine for Agents · Started &amp; lead</span></h3>
-    <p>Builds knowledge bases, memory, and retrieval tools for agents working with private data, then improves how it organizes and retrieves that context using feedback from real tasks.</p>
+    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">— Autonomous Research · Started &amp; lead</span></h3>
+    <p>Agents use AutoIA to diagnose failures, test changes to memory and retrieval, and reuse the results in later experiments.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database · Architecture &amp; query engine</span></h3>

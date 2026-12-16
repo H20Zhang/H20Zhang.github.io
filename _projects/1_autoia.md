@@ -1,7 +1,7 @@
 ---
 layout: page
 title: AutoIA @ ByteDance
-description: A self-evolving context engine that builds the knowledge bases, memory, and retrieval tools agents need to work with private data—for agent memory, RAG, and data agents.
+description: Autonomous Research for Agent Context Systems
 importance: 1
 category: systems
 project_group: bytedance
@@ -37,29 +37,32 @@ research_support:
         role: Retrieving context at the right granularity for its token cost.
 ---
 
-AutoIA is a system I started and lead at ByteDance. It automatically builds and improves the knowledge bases, memory, and retrieval tools that agents need to work with private data, learning from how agents perform on real tasks. AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks across agent memory, RAG, and data agents.
+**Can AI agents autonomously improve the data systems that support their own intelligence?**
 
-## Why
+I started and lead AutoIA at ByteDance to investigate this question. AutoIA provides the engine and experimental tools. Research agents use them to build and test different versions of a *context layer*, the knowledge bases, memory, indexes, and tools that an agent uses to complete tasks.
 
-Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it accumulates in its own setting. Turning that data into knowledge bases, memory, and skills is still largely hand-engineered for each workload, and what one agent learns rarely carries over to the next task or to other agents. AutoIA makes this construction something the system itself learns to do.
+Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? AutoIA lets research agents test both designs against the same tasks.
 
-## Approach: IR-First
+## A programmable design space
 
-Database systems taught a durable lesson: explicit intermediate representations make complex systems easier to reason about, optimize, and control. AutoIA applies this lesson to agent context. Instead of evolving arbitrary generated code, it represents source data and derived context—summaries, entities, views, memory—in a composable **Context IR**, a shared, queryable representation. LLM agents explore and propose changes; the IR gives those changes a common foundation for validation, reuse, and optimization.
+AutoIA’s **Context IR** combines relational operations such as joins and aggregation with retrieval, fusion, and reranking. Builder agents can change how a system represents data, which indexes it builds, and which tools it exposes. Each version of the context layer can be evaluated against a fixed data snapshot.
 
-## How It Works
+## Profiling and verification
 
-| Mechanism | What it does |
-| --- | --- |
-| **Context IR** | One queryable representation for source data (documents, tables, app records) and derived context. Schemas and ontologies evolve; memory is modeled as derived relations; indexes and caches serve as access paths. |
-| **Agent-team construction** | Builder agents discover unfamiliar sources and construct context views, ingestion workflows, memory, tools, and skills, reusing prior solutions. |
-| **Harness–environment co-evolution** | Task feedback improves both how each agent works—its harness of tools, skills, and strategies—and what all agents share: data, memory, and capabilities. |
-| **Experience-driven construction** | Successful projects, failures, and evaluation lessons become reusable experience, so AutoIA adapts to new workloads instead of starting from scratch. |
+An aggregate score tells us how often an agent succeeds. To understand why it failed, researchers can trace a benchmark result down to a single attempt, inspect the tool calls, and see which records came back. In the receipt example, that evidence helps distinguish a missing record from an arithmetic error.
 
-Before an improvement is shared across agents, provenance, versioning, and task-level evaluation check that it is durable rather than a one-off win.
+AutoIA’s **profiler and verifier** run deterministic checks on execution traces without calling a language model. Agents can also replay workloads to measure latency and throughput, so they can compare a candidate with the baseline on both task quality and serving cost.
+
+## Autonomous experimentation
+
+Research agents use the evidence to propose changes and run controlled experiments in parallel. AutoIA records the hypotheses, designs, and outcomes in a **research ledger**. It tracks the Pareto frontier so that agents can retain alternatives with different quality and performance tradeoffs. Later experiments can draw on failed attempts as well as successful ones.
+
+## Deployment and early results
+
+AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
 ## Roadmap
 
-1. **Evolve the tools.** AutoIA self-evolves context-management tools and architectures for agent memory, RAG, and data agents. *(Current; early results on more than ten benchmarks.)*
-2. **Learn to use them.** Agent RL to train models that use AutoIA-evolved tools more effectively; these tools also serve as the training environment.
-3. **Learn to manage context.** Agent RL to train models that manage both their immediate context and broader stores—knowledge bases, memory, and skills.
+The next question is whether experience improves the research process itself. On an unseen workload, can an agent with access to earlier experiments find a better design than the same agent starting fresh, given the same experimental budget?
+
+A related goal is to use these environments for reinforcement learning, training agents to choose tools and manage both their immediate context and long-term memory.

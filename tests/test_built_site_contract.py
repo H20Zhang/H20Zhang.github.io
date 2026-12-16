@@ -185,7 +185,7 @@ class BuiltSiteContractTest(unittest.TestCase):
     def test_homepage_schema_identifies_hao_zhang(self):
         self.assertEqual(
             self.homepage.title,
-            "Hao Zhang — Research Scientist at ByteDance | Context & Memory for Long-Horizon Agents",
+            "Hao Zhang — RSI for Data Systems | Context & Memory for Long-Horizon Agents",
         )
         self.assertEqual(len(self.homepage.json_ld), 1)
 
@@ -200,6 +200,8 @@ class BuiltSiteContractTest(unittest.TestCase):
         person = nodes_by_type["Person"]
         self.assertEqual(person["@id"], PERSON_ID)
         self.assertEqual(set(person["alternateName"]), {"张颢", "H20Zhang"})
+        self.assertIn("Recursive self-improvement for data systems", person["knowsAbout"])
+        self.assertIn("Context and memory for long-horizon agents", person["knowsAbout"])
         self.assertEqual(person["worksFor"]["name"], "ByteDance")
         self.assertEqual(set(person["sameAs"]), IDENTITY_URLS)
 
@@ -216,7 +218,12 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIsNotNone(intro)
         intro_text = visible_text(intro.group(1))
         self.assertIn("context and memory for long-horizon agents", intro_text)
-        for phrase in ("private data and experience", "represented and managed", "evolve automatically", "how models can learn to use it"):
+        for phrase in (
+            "recursive self-improvement for data systems",
+            "autonomously design and improve data systems",
+            "accumulate and reuse knowledge and experience",
+            "better at solving problems through their own experience",
+        ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)
         self.assertIn("GES", intro_text)

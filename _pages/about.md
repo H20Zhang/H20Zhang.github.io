@@ -1,23 +1,25 @@
 ---
 layout: about
 title: About
-seo_title: Hao Zhang — Research Scientist at ByteDance | Context & Memory for Long-Horizon Agents
+seo_title: Hao Zhang — RSI for Data Systems | Context & Memory for Long-Horizon Agents
 permalink: /
-subtitle: Research Scientist at ByteDance · Agent Context & Memory
+subtitle: Research Scientist at ByteDance · RSI for Data Systems · Agent Context & Memory
 chinese_name: 张颢
-description: Hao Zhang researches context and memory for long-horizon agents—how private data and experience become knowledge bases, memory, and tools that agents use, and how models learn to use and manage them—alongside AI-powered data systems, large-scale retrieval, and GPU-accelerated query engines.
-keywords: Hao Zhang, ByteDance, long-horizon agents, agent context, agent memory, context management, knowledge bases, retrieval, RAG, data agents, self-evolving agents, agent RL, reinforcement learning for tool use and context management, AI-powered data systems, vector search, graph databases, semantic query processing, GPU-accelerated query engines
-last_modified_at: 2026-12-05
+description: Hao Zhang is a Research Scientist at ByteDance studying recursive self-improvement for data systems and context and memory for long-horizon agents.
+keywords: Hao Zhang, ByteDance, recursive self-improvement, RSI for data systems, long-horizon agents, agent context, agent memory, context management, knowledge bases, retrieval, RAG, data agents, self-evolving agents, agent RL, reinforcement learning for tool use and context management, AI-powered data systems, vector search, graph databases, semantic query processing, GPU-accelerated query engines
+last_modified_at: 2026-12-16
 hero_title: Making Intelligence Cumulative.
 hero_intro: |
-  Public knowledge is becoming part of every model; what sets an agent apart is the private data and experience it gathers where it works—and those settings vary widely. My research focuses on **context and memory for long-horizon agents**: how an agent's context, knowledge, and memory should be represented and managed in each setting, how that design can evolve automatically, and how models can learn to use it.
+  My research focuses on **recursive self-improvement for data systems** and **context and memory for long-horizon agents**. I study how AI agents can autonomously design and improve data systems, and how they can accumulate and reuse knowledge and experience across tasks and over time.
+
+  My long-term goal is to build AI systems that become better at solving problems through their own experience.
 
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a hundred-billion-edge graph database, building its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
 
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
-  **Connect & Internships** — Happy to discuss research and collaborations on agent memory and retrieval, RL for tool use and context management, and AI-powered data systems. Research interns at ByteDance (Shenzhen) work on these problems end to end, from building and evaluating systems to publishing at top venues. Email zhanghaowuda12 [at] gmail [dot] com with subject `[Intern]`.
+  **Connect & Internships** — Happy to discuss research and collaborations on RSI for data systems, agent context and memory, RL for tool use and context management, and AI-powered data systems. Research interns at ByteDance (Shenzhen) work on these problems end to end, from building and evaluating systems to publishing at top venues. Email zhanghaowuda12 [at] gmail [dot] com with subject `[Intern]`.
 
 profile:
   align: right
@@ -54,7 +56,7 @@ I started and lead **AutoIA**, a system that automatically builds and improves w
 <section class="about-section" aria-labelledby="research-directions">
 <h2 class="about-section-label" id="research-directions">Research Directions</h2>
 <div class="about-section-content">
-<p class="about-research-lead">My research spans six directions, from how agents build and use memory to how the data systems behind them scale and improve with experience.</p>
+<p class="about-research-lead">Across these six directions, I study how agents improve data systems, how they use memory, and how to make both efficient at scale.</p>
 {% include research_directions.liquid %}
 </div>
 </section>

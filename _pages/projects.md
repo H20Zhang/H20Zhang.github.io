@@ -2,12 +2,12 @@
 layout: page
 title: Systems
 permalink: /projects/
-description: Systems I have started, led, or contributed to—from context engines for long-horizon agents to the data and retrieval systems they build on.
+description: My work on recursive self-improvement for data systems and context and memory for long-horizon agents builds on these projects in retrieval, databases, and query processing.
 nav: true
 nav_order: 2
 ---
 
-Systems I have started, led, or contributed to—from **context engines for long-horizon agents** to the data and retrieval systems they build on.
+My work on recursive self-improvement for data systems and context and memory for long-horizon agents builds on these projects in retrieval, databases, and query processing.
 
 [Papers by research area →](/publications/)
 

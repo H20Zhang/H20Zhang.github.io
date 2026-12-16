@@ -5,11 +5,14 @@
       <p>{{ area.question }}</p>
       <p class="about-research-keywords">{{ area.keywords }}</p>
       <ul class="about-research-papers" aria-label="Selected work in {{ area.title | escape }}">
+        {% if area.project %}
+          <li><a href="{{ area.project.url }}">{{ area.project.label | escape }}</a></li>
+        {% endif %}
         {% for paper in area.highlights %}
           <li><a href="/publications/#{{ paper.key }}">{{ paper.label }}</a></li>
         {% endfor %}
       </ul>
-      <p class="about-research-all"><a href="/publications/#{{ area.id }}">All {{ area.papers.size }} papers →</a></p>
+      <p class="about-research-all"><a href="/publications/#{{ area.id }}">{% if area.papers.size == 1 %}View 1 paper{% else %}All {{ area.papers.size }} papers{% endif %} →</a></p>
     </div>
   {% endfor %}
 </div>

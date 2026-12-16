@@ -1,6 +1,6 @@
 # Research navigation
 
-`_bibliography/*.bib` remains the source of bibliographic facts. `_data/research_areas.yml` assigns each paper one primary research direction; this is not a statement of project affiliation. The same four directions render the homepage Research Directions cards (title, question, keywords, `highlights`, and an "All N papers" link) and the /publications/ groups, so titles and counts always agree. Project attribution remains in `_projects/`.
+`_bibliography/*.bib` remains the source of bibliographic facts. `_data/research_areas.yml` assigns each paper one primary research direction; this is not a statement of project affiliation. The same six directions render the homepage Research Directions cards (title, question, keywords, `highlights`, optional project link, and paper count) and the /publications/ groups, so titles and counts always agree. Project attribution remains in `_projects/`.
 
 The `research_bibliography` Liquid block organizes the existing Jekyll-Scholar HTML during the build. Missing, duplicate, and unknown paper assignments fail the build with an actionable message. Every paper appears once, with its original ID, authorship, status, resource links, and BibTeX.
 

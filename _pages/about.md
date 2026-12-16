@@ -54,7 +54,7 @@ I started and lead **AutoIA**, a system that automatically builds and improves w
 <section class="about-section" aria-labelledby="research-directions">
 <h2 class="about-section-label" id="research-directions">Research Directions</h2>
 <div class="about-section-content">
-<p class="about-research-lead">My research spans four directions that share one long-term goal: agents that get better the longer they work in a setting.</p>
+<p class="about-research-lead">My research spans six directions, from how agents build and use memory to how the data systems behind them scale and improve with experience.</p>
 {% include research_directions.liquid %}
 </div>
 </section>

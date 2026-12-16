@@ -78,7 +78,7 @@ class HomepageDesignContractTest(unittest.TestCase):
 
         # Research directions render from the data shared with /publications/.
         directions = read("_data/research_areas.yml")
-        self.assertEqual(len(re.findall(r"(?m)^- id: \S+$", directions)), 4)
+        self.assertEqual(len(re.findall(r"(?m)^- id: \S+$", directions)), 6)
         self.assertIn("{% include research_directions.liquid %}", page)
         for block in re.split(r"(?m)^- id: ", directions)[1:]:
             highlights = re.findall(r"(?m)^    - key: (\S+)$", block)

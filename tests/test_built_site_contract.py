@@ -227,10 +227,10 @@ class BuiltSiteContractTest(unittest.TestCase):
             "AutoIA",
             "knowledge bases, memory, and retrieval tools",
             "Volcano Engine ContextSearch",
-            "reinforcement learning",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, focus)
+        self.assertNotIn("Next, I am training models", focus)
         self.assertIn("/projects/1_autoia/", homepage_section(html, "current-focus"))
 
     def test_homepage_research_directions_render_in_source_order(self):
@@ -243,14 +243,15 @@ class BuiltSiteContractTest(unittest.TestCase):
         data = (ROOT / "_data" / "research_areas.yml").read_text(encoding="utf-8")
         blocks = re.split(r"(?m)^- id: ", data)[1:]
         expected_headings = [re.search(r"(?m)^  title: (.+)$", b).group(1) for b in blocks]
-        self.assertEqual(len(expected_headings), 4)
+        self.assertEqual(len(expected_headings), 6)
         self.assertEqual(headings, expected_headings)
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()
             count = len(re.findall(r"(?m)^    - (\S+)$", block))
             with self.subTest(area=area_id):
-                self.assertIn(f'href="/publications/#{area_id}">All {count} papers', directions)
+                label = "View 1 paper" if count == 1 else f"All {count} papers"
+                self.assertIn(f'href="/publications/#{area_id}">{label}', directions)
                 self.assertIn(f'id="{area_id}"', publications)
                 self.assertRegex(
                     publications,
@@ -258,11 +259,13 @@ class BuiltSiteContractTest(unittest.TestCase):
                 )
 
         areas = re.findall(r'<div class="about-research-area">(.*?)</div>', directions, re.DOTALL)
-        self.assertEqual(len(areas), 4)
+        self.assertEqual(len(areas), 6)
         for area in areas:
             with self.subTest(area=visible_text(area)[:40]):
                 self.assertTrue(re.search(r"<p>.+?</p>", area, re.DOTALL))
-        self.assertNotIn("AutoIA", visible_text(directions))
+        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) in Data Systems")]
+        self.assertIn('href="/projects/1_autoia/">AutoIA</a>', rsi)
+        self.assertIn('href="/publications/#Arxiv-26-3">AdaMM</a>', rsi)
 
         ids = re.findall(r'<h2 class="about-section-label" id="([^"]+)"', html)
         self.assertEqual(ids, [

@@ -8,8 +8,6 @@
   question: How can an agent turn private data and experience into knowledge it can use—and learn to manage it?
   keywords: Knowledge bases · Agent memory · Retrieval · RL for context management
   highlights:
-    - key: Arxiv-26-3
-      label: AdaMM
     - key: Submitted-26-IGMem
       label: IGMem
     - key: Arxiv-26-4
@@ -18,11 +16,23 @@
       label: GATOR
   papers:
     - Submitted-26-IGMem
-    - Arxiv-26-3
     - Submitted-26-GATOR
     - Arxiv-26-4
     - Submitted-26-SSW
     - Arxiv-26-5
+- id: data-systems-rsi
+  title: Recursive Self-Improvement (RSI) in Data Systems
+  description: How data systems discover useful structures and use feedback from past tasks to improve how they adapt to new workloads.
+  question: How can a data system use each experiment to get better at designing and testing its next change?
+  keywords: Schema discovery · Tool evolution · Workload feedback
+  project:
+    label: AutoIA
+    url: /projects/1_autoia/
+  highlights:
+    - key: Arxiv-26-3
+      label: AdaMM
+  papers:
+    - Arxiv-26-3
 - id: ai-data-systems
   title: AI-Powered Data Systems
   description: LLM-powered semantic queries and learned components for query processing.
@@ -42,28 +52,35 @@
     - ICDE-22
     - SIGMOD-22-2
     - SIGMOD-21
-- id: scalable-systems
-  title: Scalable Data & Retrieval Systems
-  description: Vector search, graph databases and storage, graph learning, and distributed query processing.
-  question: How do we keep the knowledge agents depend on—trillion-vector indexes, hundred-billion-edge graphs—fast as it grows?
-  keywords: Vector search · Graph databases · Dynamic graph storage · Distributed query processing
+- id: scalable-retrieval
+  title: Scalable Retrieval Systems
+  description: Vector search, SSD-resident indexes, and retrieval over structured data.
+  question: How can we search trillions of vectors with high recall and low latency as data changes?
+  keywords: Vector search · SSD indexing · Hybrid queries
   highlights:
     - key: ATC-26
       label: UBASE
+    - key: ICDE-26
+      label: SQLVec
+  papers:
+    - ATC-26
+    - Arxiv-26-2
+    - ICDE-26
+- id: scalable-systems
+  title: Scalable Data Systems
+  description: Graph databases, dynamic graph storage, graph learning, and distributed query processing.
+  question: How can we query graphs with hundreds of billions of edges while updates keep arriving?
+  keywords: Graph databases · Dynamic storage · Distributed query processing
+  highlights:
     - key: SIGMOD-25-1
       label: GES
     - key: VLDB-26
       label: Aquila
     - key: VLDB-25
       label: RapidStore
-    - key: ICDE-26
-      label: SQLVec
     - key: VLDB-20
       label: DISC
   papers:
-    - ATC-26
-    - Arxiv-26-2
-    - ICDE-26
     - ICDE-27-1
     - VLDB-26
     - SIGMOD-25-1

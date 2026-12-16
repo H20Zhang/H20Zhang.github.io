@@ -820,6 +820,25 @@
   }
 }
 
+@media (min-width: 768px) {
+  .about-hero-copy {
+    container-type: inline-size;
+  }
+}
+
+@container (max-width: 30rem) {
+  .about-hero-links {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 0.6rem 1.5rem;
+
+    i {
+      width: 1.1rem;
+      text-align: center;
+    }
+  }
+}
+
 @media (max-width: 575px) {
   .about-hero {
     grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 23vw, 7rem);

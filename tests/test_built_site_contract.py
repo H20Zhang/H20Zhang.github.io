@@ -220,9 +220,9 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIn("context and memory for long-horizon agents", intro_text)
         for phrase in (
             "recursive self-improvement for data systems",
-            "autonomously design and improve data systems",
-            "accumulate and reuse knowledge and experience",
-            "better at solving problems through their own experience",
+            "discover new knowledge and build on past experience",
+            "organize, accumulate, and reuse knowledge and experience",
+            "autonomous experimentation, evaluation, and system optimization",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

@@ -62,7 +62,9 @@ class ProjectAttributionContractTest(unittest.TestCase):
         self.assertIn("## Roadmap", detail)
         self.assertNotIn("Harness evolution (longer term)", detail)
         self.assertNotIn("not a claim", detail)
-        self.assertIn("Agents use AutoIA to diagnose failures", catalog)
+        for page in (homepage, catalog):
+            self.assertIn("memory and retrieval systems", page)
+            self.assertIn("controlled experiments", page)
 
     def test_catalog_selection_is_explicit_not_inferred_from_affiliation(self):
         page = read("_pages/projects.md")

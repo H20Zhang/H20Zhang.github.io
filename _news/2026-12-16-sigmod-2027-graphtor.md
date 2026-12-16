@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-[**Graphtor**](/publications/#SIGMOD-27-1), our work on building billion-scale proximity graphs on GPUs for CPU serving, was accepted at **SIGMOD 2027**. I am a corresponding author.
+[**Graphtor**](/publications/#SIGMOD-27-1), our work on building billion-scale proximity graphs on GPUs for CPU serving, was accepted at **SIGMOD 2027**.

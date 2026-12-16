@@ -73,7 +73,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <ul class="about-systems-list">
   <li>
     <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">— Autonomous Research for Agent Context Systems · Project founder &amp; lead</span></h3>
-    <p>Agents use AutoIA to diagnose failures, test changes to memory and retrieval, and reuse the results in later experiments.</p>
+    <p>AutoIA lets agents build their own memory and retrieval systems and improve them through controlled experiments.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">— Large-Scale Graph Database · Architecture &amp; query engine</span></h3>
@@ -97,7 +97,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <h2 class="about-section-label" id="highlights">Highlights &amp; Honors</h2>
 <div class="about-section-content" markdown="1">
 
-- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI, including preprints and submissions. Publication venues include SIGMOD, PVLDB, ICDE, ATC, COLM, EMNLP, TKDE, and *The VLDB Journal*.
+- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI. Publication venues include SIGMOD, PVLDB, ICDE, ATC, COLM, EMNLP, TKDE, and *The VLDB Journal*.
 - **2× #1 World Records on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/)** — [**Declarative**, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) (over **3,000×** the previous #2) and [**Imperative**, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
 - **ByteDance Soaring Star Talent Program** <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
 - **Huawei TopMinds Talent Program (First Class)** <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span> and **Huawei Gold Award for Individual Excellence (Top 1%)** <span class="about-zh" lang="zh-Hans">个人金牌</span>

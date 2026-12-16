@@ -4,9 +4,9 @@
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: data-systems-rsi
   title: Recursive Self-Improvement (RSI) for Data Systems
-  description: I study how agents design and test changes to data systems. This includes discovering schemas from data, as in AdaMM, and using past experiments to guide the next design.
-  question: Can agents use past experiments to find better designs for new workloads under the same budget?
-  keywords: Autonomous experimentation · Profiling · Verification
+  description: I build experimental environments and tools for agents to profile data systems, test hypotheses, and verify improvements. I also study how agents divide research tasks, coordinate parallel experiments, and decide what to investigate next.
+  question: What experimental environments, tools, and workflows enable agents to conduct autonomous research on data systems?
+  keywords: Autonomous experimentation · Profiling · Verification · Multi-agent coordination
   project:
     label: AutoIA
     url: /projects/1_autoia/

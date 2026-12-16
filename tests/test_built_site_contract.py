@@ -225,8 +225,8 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertTrue(visible_text(items[0]).startswith("Recursive Self-Improvement for Data Systems."))
         self.assertTrue(visible_text(items[1]).startswith("Context & Memory for Long-Horizon Agents."))
         for phrase in (
-            "Building databases and search engines at scale",
-            "how AI agents can develop that kind of judgment through experience",
+            "Building large-scale databases and search engines",
+            "how AI agents can discover what works and apply those lessons to new problems",
             "run experiments, diagnose bottlenecks, and verify improvements",
             "organize and reuse knowledge across tasks",
         ):

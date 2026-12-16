@@ -745,13 +745,22 @@
   .about-intro p,
   .about-hero-connect p,
   .about-section-content p,
-  .about-section[aria-labelledby="highlights"] .about-section-content > ul li,
-  .about-section-content .about-research-area h3 {
+  .about-section[aria-labelledby="highlights"] .about-section-content > ul li {
     text-wrap: wrap;
     overflow-wrap: break-word;
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 8 4 3;
+  }
+
+  // Justify prose only. Keep headings, actions and the last line flush left.
+  .about-intro p,
+  .about-hero-connect p,
+  .about-section[aria-labelledby="current-focus"] .about-section-content > p:not(:last-child),
+  .about-systems-list p,
+  .featured-paper-summary p {
+    text-align: justify;
+    text-align-last: left;
   }
 
   .about-hero-links {
@@ -870,7 +879,7 @@
   }
 
   .about-tagline {
-    text-wrap: wrap;
+    text-wrap: balance;
   }
 }
 

@@ -52,6 +52,22 @@ class HomepageWidths(unittest.TestCase):
                 Math.abs(contact.right - hero.right)>1 || contact.top < photo.bottom) errors.push('contact');
             if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
             if (mobile) {
+              // Measure actual line endings, including inline links and emphasis.
+              for (const p of doc.querySelectorAll('.about-intro p, .about-systems-list p, .featured-paper-summary p, #current-focus + div > p:not(:last-child)')) {
+                const range = doc.createRange();
+                range.selectNodeContents(p);
+                const lines = [];
+                for (const r of range.getClientRects()) {
+                  if (r.width < 1) continue;
+                  const y = (r.top + r.bottom) / 2;
+                  const line = lines.find(l => Math.abs(l.y - y) < 6);
+                  if (line) line.end = Math.max(line.end, r.right);
+                  else lines.push({y, end: r.right});
+                }
+                const right = p.getBoundingClientRect().right;
+                if (lines.slice(0, -1).some(l => right - l.end > 3))
+                  errors.push('short line: ' + p.textContent.slice(0, 25));
+              }
               for (const node of doc.querySelectorAll('.about-intro, .about-intro p, .about-hero-links, .about-hero-connect p, .about-section-content > p, .featured-paper-summary')) {
                 const r = node.getBoundingClientRect();
                 if (Math.abs(r.left - hero.left) > 1 || Math.abs(r.right - hero.right) > 1)

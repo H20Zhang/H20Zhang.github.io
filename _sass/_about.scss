@@ -150,7 +150,7 @@
   color: var(--global-text-color-light);
   font-size: 0.88rem;
   line-height: 1.6;
-  max-width: 50rem;
+  width: 100%;
 
   p {
     margin: 0;
@@ -175,7 +175,7 @@
   max-width: 340px;
   justify-self: end;
   align-self: center;
-  padding: 0 0.6rem 0.6rem 0;
+  padding: 0 0 0.6rem 0.6rem;
 
   .profile {
     width: 100%;
@@ -184,7 +184,7 @@
   figure {
     margin: 0;
     border-radius: 0.55rem;
-    box-shadow: 0.6rem 0.6rem var(--about-tint);
+    box-shadow: -0.6rem 0.6rem var(--about-tint);
   }
 
   .profile-image {
@@ -264,7 +264,8 @@
   > p,
   > ul:not(.featured-papers),
   > .news {
-    max-width: 50rem;
+    width: 100%;
+    text-wrap: pretty;
   }
 
   ul {
@@ -699,10 +700,10 @@
   .about-hero-profile {
     grid-area: 1 / 2;
     max-width: 320px;
-    padding: 0 0.35rem 0.35rem 0;
+    padding: 0 0 0.35rem 0.35rem;
 
     figure {
-      box-shadow: 0.35rem 0.35rem var(--about-tint);
+      box-shadow: -0.35rem 0.35rem var(--about-tint);
     }
 
     .profile-image {

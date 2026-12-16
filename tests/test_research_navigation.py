@@ -61,6 +61,7 @@ class ResearchNavigationTest(unittest.TestCase):
         areas = re.findall(r'^- id: (\S+)$', data, re.M)
         page = parse('publications/index.html')
         self.assertEqual(page.areas, areas)
+        self.assertNotIn('publication-group-description', (SITE / 'publications/index.html').read_text())
         self.assertEqual(len(areas), 6)
         self.assertEqual(len(keys), 37)
         self.assertNotIn('short_title:', data)

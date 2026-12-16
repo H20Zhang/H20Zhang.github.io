@@ -49,8 +49,7 @@ module HaoPresentation
           %(<h2 class="bibliography">#{h(year)}</h2><ol class="bibliography">#{papers.map(&:to_html).join}</ol>)
         end.join
         %(<section class="publication-group" data-area="#{h(area.fetch('id'))}" aria-labelledby="#{h(area.fetch('id'))}">) +
-          %(<header class="publication-group-header"><h2 class="publication-group-title" id="#{h(area.fetch('id'))}">#{h(area.fetch('title'))}</h2>) +
-          %(<p class="publication-group-description">#{h(area.fetch('description'))}</p></header>) +
+          %(<header class="publication-group-header"><h2 class="publication-group-title" id="#{h(area.fetch('id'))}">#{h(area.fetch('title'))}</h2></header>) +
           %(<div class="publications">#{lists}</div></section>)
       end.join("\n")
     end

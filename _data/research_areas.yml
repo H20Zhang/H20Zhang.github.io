@@ -4,7 +4,6 @@
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: data-systems-rsi
   title: Recursive Self-Improvement (RSI) for Data Systems
-  description: I build experimental environments and tools for agents to profile data systems, test hypotheses, and verify improvements. I also study how agents divide research tasks, coordinate parallel experiments, and decide what to investigate next.
   question: What experimental environments, tools, and workflows enable agents to conduct autonomous research on data systems?
   keywords: Autonomous experimentation · Profiling · Verification · Multi-agent coordination
   project:
@@ -17,7 +16,6 @@
     - Arxiv-26-3
 - id: agentic-systems
   title: Context & Memory for Long-Horizon Agents
-  description: How agents organize observations, retrieve evidence, and reuse knowledge across tasks and over time.
   question: What should agents remember from one task, and how can they retrieve and reuse it on the next?
   keywords: Agent memory · Evidence retrieval · Context management
   highlights:
@@ -35,7 +33,6 @@
     - Arxiv-26-5
 - id: scalable-retrieval
   title: Scalable Retrieval Systems
-  description: Vector search, GPU construction of proximity graphs, SSD-resident indexes, and retrieval over structured data.
   question: How can we build and update billion-scale vector indexes while keeping search fast and accurate?
   keywords: Vector search · GPU index construction · SSD indexing · Hybrid queries
   highlights:
@@ -52,7 +49,6 @@
     - ICDE-26
 - id: ai-data-systems
   title: AI-Powered Data Systems
-  description: LLM-powered semantic queries and learned components for query processing.
   question: How can agents query text and other unstructured knowledge as reliably and efficiently as relational data?
   keywords: Semantic operators · LLM-assisted optimization · Learned query estimation
   highlights:
@@ -71,7 +67,6 @@
     - SIGMOD-21
 - id: scalable-systems
   title: Scalable Data Systems
-  description: Graph databases, dynamic graph storage, graph learning, and distributed query processing.
   question: How can we query graphs with hundreds of billions of edges while updates keep arriving?
   keywords: Graph databases · Dynamic storage · Distributed query processing
   highlights:
@@ -102,7 +97,6 @@
     - BigData-16
 - id: hardware-acceleration
   title: Hardware-Accelerated Data Systems
-  description: Tensor-based and GPU-accelerated execution of SQL, graph queries, and graph analytics.
   question: How can one query engine run SQL and graph workloads efficiently across GPUs and other accelerators?
   keywords: Tensor query execution · GPU subgraph matching · Heterogeneous accelerators
   highlights:

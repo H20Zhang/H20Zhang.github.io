@@ -672,6 +672,11 @@
 }
 
 @media (max-width: 767px) {
+  body.is-home .site-shell-main > .container {
+    max-width: none;
+    padding-inline: clamp(14px, 4vw, 22px);
+  }
+
   .about-page {
     margin-top: -0.75rem;
   }
@@ -729,6 +734,24 @@
   .about-hero-links,
   .about-hero-connect {
     grid-column: 1 / -1;
+  }
+
+  // The portrait shares only the name row. Prose uses the full mobile column.
+  .about-intro, .about-hero-connect, .about-hero-links {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .about-intro p,
+  .about-hero-connect p,
+  .about-section-content p,
+  .about-section[aria-labelledby="highlights"] .about-section-content > ul li,
+  .about-section-content .about-research-area h3 {
+    text-wrap: wrap;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 3;
   }
 
   .about-hero-links {
@@ -847,7 +870,7 @@
   }
 
   .about-tagline {
-    text-wrap: balance;
+    text-wrap: wrap;
   }
 }
 

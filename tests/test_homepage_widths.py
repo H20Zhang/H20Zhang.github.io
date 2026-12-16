@@ -24,7 +24,7 @@ class HomepageWidths(unittest.TestCase):
         page = """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>""" + css + "</style>" + body
-        widths = (320, 390, 430, 768, 1024, 1160, 1366, 1600)
+        widths = (320, 375, 390, 430, 600, 768, 1024, 1160, 1366, 1600)
         frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
                          for w in widths)
         check = """
@@ -51,6 +51,13 @@ class HomepageWidths(unittest.TestCase):
             if (Math.abs(contact.left - (mobile ? hero.left : photo.left))>1 ||
                 Math.abs(contact.right - hero.right)>1 || contact.top < photo.bottom) errors.push('contact');
             if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
+            if (mobile) {
+              for (const node of doc.querySelectorAll('.about-intro, .about-intro p, .about-hero-links, .about-hero-connect p, .about-section-content > p, .featured-paper-summary')) {
+                const r = node.getBoundingClientRect();
+                if (Math.abs(r.left - hero.left) > 1 || Math.abs(r.right - hero.right) > 1)
+                  errors.push('narrow ' + (node.className || node.parentElement.className));
+              }
+            }
             const linkRows = new Set(links).size;
             if (links.length !== 4 || !(linkRows === 1 || (links[0] === links[1] && links[2] === links[3])))
               errors.push('uneven link rows');

@@ -33,7 +33,7 @@
   story: >-
     I started and now lead AutoIA at ByteDance. Research agents use it to design, evaluate, and improve the knowledge bases, memory, and retrieval tools they rely on. AutoIA drives self-evolution in Volcano Engine ContextSearch.
   core_idea: >-
-    Context IR lets agents change a context layer. Profiling and verification help them diagnose failures and test alternatives. A research ledger preserves evidence for later experiments.
+    Agents use Context IR to turn data from files, databases, and apps into a versioned context layer. They can then change the indexes and tools in this external working environment and compare versions on the same tasks. Profiling and verification help them diagnose failures and test alternatives. A research ledger preserves evidence for later experiments.
   research:
     - name: AdaMM
       url: /publications/#Arxiv-26-3

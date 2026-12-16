@@ -47,8 +47,6 @@ latest_posts:
 
 I started and lead **AutoIA**, a system that automatically builds and improves what agents need to work with private data—knowledge bases, memory, and retrieval tools—by learning from how agents perform on real tasks. It drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search) (ByteDance's cloud context-search service). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
-Next, I am training models with reinforcement learning to make better use of the tools AutoIA builds, and to manage their own context.
-
 [Explore AutoIA →](/projects/1_autoia/) · [Essay: Making Intelligence Cumulative →](/blog/2026/cumulative-intelligence-codec/)
 </div>
 </section>

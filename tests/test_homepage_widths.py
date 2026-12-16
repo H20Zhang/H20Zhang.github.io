@@ -1,0 +1,64 @@
+"""Check the built homepage at phone, tablet and desktop widths in Chrome."""
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+SITE = Path(__file__).resolve().parents[1] / "_site"
+CHROME = shutil.which("google-chrome") or shutil.which("chromium")
+
+
+@unittest.skipUnless(CHROME, "Chrome is needed to measure layout")
+class HomepageWidths(unittest.TestCase):
+    def test_alignment(self):
+        source = (SITE / "index.html").read_text()
+        # Use the compiled local styles, without running site scripts or fetching remote assets.
+        css = "\n".join((SITE / path).read_text() for path in
+                        re.findall(r'href="/(assets/[^"?]+\.css)', source) if (SITE / path).is_file())
+        body = re.search(r'<body\b.*?</body>', source, re.S).group()
+        body = re.sub(r'<script\b.*?</script>', '', body, flags=re.S)
+        page = """<!doctype html><meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+        <style>""" + css + "</style>" + body
+        widths = (320, 390, 430, 768, 1024, 1366)
+        frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
+                         for w in widths)
+        check = """
+        <script>
+        window.onload = () => {
+          const results = Array.from(document.querySelectorAll('iframe'), frame => {
+            const doc = frame.contentDocument;
+            const rect = s => doc.querySelector(s).getBoundingClientRect();
+            const hero = rect('.about-hero');
+            const photo = rect('.about-hero-profile img');
+            const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
+                                     a => Math.round(a.getBoundingClientRect().top));
+            const errors = [];
+            for (const sel of ['.about-hero-connect','.about-research-grid','.featured-papers','.news']) {
+              const r = rect(sel);
+              if (Math.abs(r.left - hero.left)>1 || Math.abs(r.right - hero.right)>1) errors.push(sel);
+            }
+            if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
+            if (frame.width <= 575 && new Set(links).size !== 2) errors.push('link rows');
+            if (frame.width <= 575 && rect('.about-tagline').top < photo.bottom) errors.push('overlap');
+            if (doc.documentElement.scrollWidth > doc.documentElement.clientWidth) errors.push('overflow');
+            return [frame.width, Math.round(hero.left), Math.round(hero.right), links, errors];
+          });
+          document.body.textContent = JSON.stringify(results);
+        };
+        </script>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "layout.html"
+            path.write_text("<!doctype html><body>" + frames + check)
+            dom = subprocess.check_output([CHROME, "--headless", "--disable-gpu", "--dump-dom",
+                                           f"--user-data-dir={tmp}/profile", path.as_uri()],
+                                          text=True, timeout=45, stderr=subprocess.PIPE)
+        rows = json.loads(re.search(r'<body>(\[.*?\])</body>', dom, re.S).group(1))
+        print("Homepage viewport checks:", rows)
+        self.assertEqual(len(rows), len(widths))
+        for width, left, right, links, errors in rows:
+            self.assertFalse(errors, (width, errors))

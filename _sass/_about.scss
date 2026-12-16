@@ -86,30 +86,11 @@
 
   p {
     margin: 0;
-  }
-
-  p, li {
     text-wrap: pretty;
   }
 
   p + p {
     margin-top: 0.8rem;
-  }
-  ul {
-    margin: 0.9rem 0;
-    list-style: none;
-    padding: 0;
-  }
-
-  li > strong:first-child {
-    display: block;
-    line-height: 1.4;
-    margin-bottom: 0.15rem;
-    text-wrap: balance;
-  }
-
-  li + li {
-    margin-top: 0.75rem;
   }
 }
 

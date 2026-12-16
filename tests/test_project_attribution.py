@@ -51,7 +51,7 @@ class ProjectAttributionContractTest(unittest.TestCase):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
-        self.assertIn("**Context & Memory for Long-Horizon Agents.**", homepage)
+        self.assertIn("**context and memory for long-horizon agents**", homepage)
         for page in (homepage, detail):
             self.assertIn("Autonomous Research for Agent Context Systems", page)
         for mechanism in (

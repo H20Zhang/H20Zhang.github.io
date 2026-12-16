@@ -220,14 +220,17 @@ class BuiltSiteContractTest(unittest.TestCase):
         subtitle = re.search(r'<p class="desc">(.*?)</p>', html, re.DOTALL)
         self.assertIsNotNone(subtitle)
         self.assertEqual(visible_text(subtitle.group(1)), "Research Scientist at ByteDance")
-        items = re.findall(r'<li>(.*?)</li>', intro.group(1), re.DOTALL)
-        self.assertEqual(len(items), 2)
-        self.assertTrue(visible_text(items[0]).startswith("Recursive Self-Improvement for Data Systems."))
-        self.assertTrue(visible_text(items[1]).startswith("Context & Memory for Long-Horizon Agents."))
+        paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
+        self.assertNotIn("<li>", intro.group(1))
+        self.assertIn("two complementary directions", visible_text(paragraphs[0]))
+        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1]), [
+            "recursive self-improvement for data systems",
+            "context and memory for long-horizon agents",
+        ])
         for phrase in (
             "I study how AI agents discover, organize, and reuse knowledge.",
-            "run experiments, diagnose bottlenecks, and verify improvements",
-            "decide what to remember and when to retrieve it",
+            "autonomous experimentation, profiling, and verification",
+            "accumulate and reuse knowledge across tasks and over time",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

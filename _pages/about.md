@@ -60,7 +60,6 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <section class="about-section" aria-labelledby="research-directions">
 <h2 class="about-section-label" id="research-directions">Research Areas</h2>
 <div class="about-section-content">
-<p class="about-research-lead">My two current research directions build on earlier work in retrieval, query processing, distributed systems, and hardware acceleration.</p>
 {% include research_directions.liquid %}
 </div>
 </section>

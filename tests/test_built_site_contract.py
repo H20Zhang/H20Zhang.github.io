@@ -217,12 +217,18 @@ class BuiltSiteContractTest(unittest.TestCase):
         intro = re.search(r'<div class="about-intro">(.*?)</div>', html, re.DOTALL)
         self.assertIsNotNone(intro)
         intro_text = visible_text(intro.group(1))
-        self.assertIn("context and memory for long-horizon agents", intro_text)
+        subtitle = re.search(r'<p class="desc">(.*?)</p>', html, re.DOTALL)
+        self.assertIsNotNone(subtitle)
+        self.assertEqual(visible_text(subtitle.group(1)), "Research Scientist at ByteDance")
+        items = re.findall(r'<li>(.*?)</li>', intro.group(1), re.DOTALL)
+        self.assertEqual(len(items), 2)
+        self.assertTrue(visible_text(items[0]).startswith("Recursive Self-Improvement for Data Systems."))
+        self.assertTrue(visible_text(items[1]).startswith("Context & Memory for Long-Horizon Agents."))
         for phrase in (
-            "recursive self-improvement for data systems",
-            "discover new knowledge and build on past experience",
+            "designing and optimizing data systems",
+            "become better researchers through experience",
             "organize, accumulate, and reuse knowledge and experience",
-            "autonomous experimentation, evaluation, and system optimization",
+            "autonomously conduct research on data systems",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

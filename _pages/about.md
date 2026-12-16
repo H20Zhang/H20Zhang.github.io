@@ -3,18 +3,21 @@ layout: about
 title: About
 seo_title: Hao Zhang — RSI for Data Systems | Context & Memory for Long-Horizon Agents
 permalink: /
-subtitle: Research Scientist at ByteDance · RSI for Data Systems · Context & Memory for Long-Horizon Agents
+subtitle: Research Scientist at ByteDance
 chinese_name: 张颢
 description: Hao Zhang is a Research Scientist at ByteDance studying how AI agents improve data systems through experiments and reuse knowledge across long-horizon tasks.
 keywords: Hao Zhang, ByteDance, recursive self-improvement, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
 last_modified_at: 2026-12-16
 hero_title: Making Intelligence Cumulative.
 hero_intro: |
-  I study how AI agents discover new knowledge and build on past experience to improve their capabilities over time.
+  I have spent much of my career designing and optimizing data systems. Today, I am interested in how AI agents can carry out that research themselves—and become better researchers through experience.
 
-  My research focuses on two complementary directions: **recursive self-improvement for data systems**, where I develop methods and infrastructure for autonomous experimentation, evaluation, and system optimization; and **context and memory for long-horizon agents**, where I study how agents organize, accumulate, and reuse knowledge and experience.
+  My research focuses on two complementary directions:
 
-  Previously at Huawei, I led several research and engineering teams. I designed the architecture of [**GES**](/projects/3_ges/), a graph database supporting hundreds of billions of edges, and built its new query engine from scratch (**#1** on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks).
+  - **Recursive Self-Improvement for Data Systems.** I develop environments, tools, and methods that enable AI agents to autonomously conduct research on data systems.
+  - **Context & Memory for Long-Horizon Agents.** I study how agents organize, accumulate, and reuse knowledge and experience across tasks and over time.
+
+  Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.
 
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 

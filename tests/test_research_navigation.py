@@ -62,7 +62,7 @@ class ResearchNavigationTest(unittest.TestCase):
         page = parse('publications/index.html')
         self.assertEqual(page.areas, areas)
         self.assertEqual(len(areas), 6)
-        self.assertEqual(len(keys), 36)
+        self.assertEqual(len(keys), 37)
         self.assertNotIn('short_title:', data)
         template = (ROOT / '_pages/publications.md').read_text()
         self.assertIn('{{ area.title }}', template)
@@ -82,6 +82,15 @@ class ResearchNavigationTest(unittest.TestCase):
         self.assertIn('Submitted to ICLR 2027, September 2026', html)
         self.assertIn('Hao Zhang is a corresponding author.', html)
         self.assertIn('data-publication-view="year"', html)
+
+    def test_graphtor_acceptance_and_authorship(self):
+        html = (SITE / 'publications/index.html').read_text()
+        entry = re.search(r'<li\b[^>]*data-paper-id="SIGMOD-27-1"[^>]*>.*?</li>', html, re.DOTALL)
+        self.assertIsNotNone(entry)
+        for text in ('Graphtor', 'data-year="2027"', 'data-area="scalable-retrieval"',
+                     'Hao Zhang is a corresponding author.', 'To appear'):
+            self.assertIn(text, entry.group())
+        self.assertTrue(any('Graphtor' in row and 'SIGMOD 2027' in row for row in parse('index.html').rows))
 
     def test_iclr_submissions_hide_openreview_and_bibtex(self):
         html = (SITE / 'publications/index.html').read_text()

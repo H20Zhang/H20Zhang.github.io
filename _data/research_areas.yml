@@ -35,15 +35,18 @@
     - Arxiv-26-5
 - id: scalable-retrieval
   title: Scalable Retrieval Systems
-  description: Vector search, SSD-resident indexes, and retrieval over structured data.
-  question: How can we search trillions of vectors with high recall and low latency as data changes?
-  keywords: Vector search · SSD indexing · Hybrid queries
+  description: Vector search, GPU construction of proximity graphs, SSD-resident indexes, and retrieval over structured data.
+  question: How can we build and update billion-scale vector indexes while keeping search fast and accurate?
+  keywords: Vector search · GPU index construction · SSD indexing · Hybrid queries
   highlights:
+    - key: SIGMOD-27-1
+      label: Graphtor
     - key: ATC-26
       label: UBASE
     - key: ICDE-26
       label: SQLVec
   papers:
+    - SIGMOD-27-1
     - ATC-26
     - Arxiv-26-2
     - ICDE-26

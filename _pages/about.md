@@ -22,7 +22,7 @@ hero_intro: |
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
-  **Connect & Internships** — I welcome collaborations on autonomous experimentation for data systems and on context and memory for long-horizon agents. Related topics include AI-powered databases and reinforcement learning for tool use. Research interns at ByteDance (Shenzhen) work on these problems end to end, from building and evaluating systems to publishing at top venues. Email zhanghaowuda12 [at] gmail [dot] com with subject `[Intern]`.
+  **Connect & Internships** — I welcome collaborations and am recruiting research interns at ByteDance in Shenzhen. Email zhanghaowuda12 [at] gmail [dot] com. For internships, include `[Intern]` in the subject line.
 
 profile:
   align: right

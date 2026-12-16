@@ -8,10 +8,10 @@
     - id: autoia
       name: AutoIA
       affiliation: ByteDance
-      badge: Started & lead
+      badge: Project founder & lead
       url: /projects/1_autoia/
       action: Explore
-      description: Agents use AutoIA to diagnose failures, test changes to memory and retrieval, and reuse the results in later experiments. It drives self-evolution in Volcano Engine ContextSearch; early internal evaluations match or exceed the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
+      description: Agents use AutoIA to diagnose failures, test changes to memory and retrieval, and reuse the results in later experiments. AutoIA drives self-evolution in Volcano Engine ContextSearch. In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
       links:
         - label: Overview
           url: /projects/1_autoia/
@@ -24,7 +24,7 @@
       badge: ATC 2026 · Corresponding author
       url: /projects/ubase/
       action: Explore
-      description: Production AI search engine spanning 7,000+ clusters and 300+ PB up to nearly one trillion vectors, combining SymRaBitQ quantization-aware graph indexing with hybrid memory/SSD storage for up to 3× higher throughput and 80% less indexing memory.
+      description: Production AI search engine with 7,000+ clusters and 300 PB of indexed data. Its largest deployment indexes nearly one trillion vectors. UBASE combines SymRaBitQ quantization-aware graph indexing with hybrid memory/SSD storage for up to 3× higher throughput and 80% less indexing memory.
       links:
         - label: Overview
           url: /projects/ubase/

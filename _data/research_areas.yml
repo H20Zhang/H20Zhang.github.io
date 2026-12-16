@@ -3,10 +3,10 @@
 # Topic membership does not imply institutional or project affiliation.
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: data-systems-rsi
-  title: Recursive Self-Improvement (RSI) in Data Systems
-  description: How data systems discover useful structures and use feedback from past tasks to improve how they adapt to new workloads.
-  question: How can a data system use each experiment to get better at designing and testing its next change?
-  keywords: Schema discovery · Tool evolution · Workload feedback
+  title: Recursive Self-Improvement (RSI) for Data Systems
+  description: I study how agents design and test changes to data systems. This includes discovering schemas from data, as in AdaMM, and using past experiments to guide the next design.
+  question: Can agents use past experiments to find better designs for new workloads under the same budget?
+  keywords: Autonomous experimentation · Profiling · Verification
   project:
     label: AutoIA
     url: /projects/1_autoia/
@@ -16,10 +16,10 @@
   papers:
     - Arxiv-26-3
 - id: agentic-systems
-  title: Agent Context & Memory
-  description: How agents turn private data and experience into knowledge bases, memory, and tools they can use—and how models learn to manage them.
-  question: How can an agent turn private data and experience into knowledge it can use—and learn to manage it?
-  keywords: Knowledge bases · Agent memory · Retrieval · RL for context management
+  title: Context & Memory for Long-Horizon Agents
+  description: How agents organize observations, retrieve evidence, and reuse knowledge across tasks and over time.
+  question: What should agents remember from one task, and how can they retrieve and reuse it on the next?
+  keywords: Agent memory · Evidence retrieval · Context management
   highlights:
     - key: Submitted-26-IGMem
       label: IGMem

@@ -2,16 +2,16 @@
 layout: page
 title: UBASE @ ByteDance
 permalink: /projects/ubase/
-description: Production AI search engine unifying trillion-scale vector retrieval, lexical matching, and predicate filtering across 7,000+ clusters and 300+ PB of indexed data.
+description: Production AI search engine unifying trillion-scale vector retrieval, lexical matching, and predicate filtering across 7,000+ clusters and 300 PB of indexed data.
 importance: 2
 category: systems
 project_group: bytedance
 related_publications: false
 highlights:
   - label: Production Footprint
-    value: 7,000+ clusters · 300+ PB · ~1T vectors
+    value: 7,000+ clusters · 300 PB · Nearly 1T vectors in the largest deployment
   - label: Benchmark Gains
-    value: Up to 3× throughput · 80% less memory · 99.4% lower $/QPS
+    value: Up to 3× throughput · 80% less indexing memory · Up to 99.4% lower $/QPS
   - label: My Focus
     value: External-memory ANN search & caching
 figure:
@@ -35,7 +35,7 @@ research_support:
         role: Deepens the storage and I/O execution layer for large-scale SSD-backed vector retrieval.
 ---
 
-Since 2016, **UBASE** has served as core search infrastructure at ByteDance, built and operated by the search infrastructure team and scaling to **more than 7,000 clusters and 300+ PB of indexed data**. Driven by AI retrieval workloads, UBASE evolved from a text search engine into a unified AI search platform supporting vector similarity search, lexical matching, and structured predicate filtering—with its largest deployment indexing **nearly one trillion high-dimensional vectors**.
+Since 2016, **UBASE** has served as core search infrastructure at ByteDance, built and operated by the search infrastructure team and scaling to **more than 7,000 clusters and 300 PB of indexed data**. Driven by AI retrieval workloads, UBASE evolved from a text search engine into a unified AI search platform supporting vector similarity search, lexical matching, and structured predicate filtering—with its largest deployment indexing **nearly one trillion high-dimensional vectors**.
 
 ## Problem
 
@@ -59,7 +59,7 @@ The same question runs through my work on agent context: what stays in fast memo
 
 ## Impact
 
-UBASE powers retrieval across major ByteDance workloads—including conversational assistants, RAG, agentic workflows, recommendation, and semantic analysis—managing **300+ PB** across **7,000+ clusters**. On large-scale benchmarks, UBASE delivers **up to 3× higher query throughput**, reduces peak indexing memory by **80%**, and lowers serving cost (`$/QPS`) by **up to 99.4%** compared with prior systems.
+UBASE powers retrieval across major ByteDance workloads—including conversational assistants, RAG, agentic workflows, recommendation, and semantic analysis—managing **300 PB** across **7,000+ clusters**. On large-scale benchmarks, UBASE delivers **up to 3× higher query throughput**, reduces peak indexing memory by **80%**, and lowers serving cost (`$/QPS`) by **up to 99.4%** compared with prior systems.
 
 ## Evidence
 

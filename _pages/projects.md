@@ -3,11 +3,11 @@ layout: page
 title: Systems
 permalink: /projects/
 description: My work on recursive self-improvement for data systems and context and memory for long-horizon agents builds on these projects in retrieval, databases, and query processing.
+hide_description: true
 nav: true
 nav_order: 2
 ---
-
-My work on recursive self-improvement for data systems and context and memory for long-horizon agents builds on these projects in retrieval, databases, and query processing.
+In [AutoIA](/projects/1_autoia/), agents run experiments to improve the memory and retrieval tools they use. The systems below span that work and my research on search, query engines, and distributed analytics.
 
 [Papers by research area →](/publications/)
 

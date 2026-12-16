@@ -10,9 +10,9 @@ external_label: Volcano Engine ContextSearch
 related_publications: false
 highlights:
   - label: Role
-    value: Started & lead
-  - label: Early Results
-    value: 10+ benchmarks at or above best published results
+    value: Project founder & lead
+  - label: Early Internal Evaluations
+    value: Matched or exceeded the best published results on more than ten benchmarks
   - label: Workloads
     value: Agent memory · RAG · Data agents
 research_support:
@@ -39,7 +39,7 @@ research_support:
 
 **Can AI agents autonomously improve the data systems that support their own intelligence?**
 
-I started and lead AutoIA at ByteDance to investigate this question. AutoIA provides the engine and experimental tools. Research agents use them to build and test different versions of a *context layer*, the knowledge bases, memory, indexes, and tools that an agent uses to complete tasks.
+I started and now lead AutoIA at ByteDance to investigate this question. AutoIA combines a programmable context engine with tools for profiling, verification, and autonomous experimentation. Research agents use them to build and test different versions of a *context layer*, the knowledge bases, memory, indexes, and tools that an agent uses to complete tasks.
 
 Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? AutoIA lets research agents test both designs against the same tasks.
 

@@ -251,7 +251,15 @@ class BuiltSiteContractTest(unittest.TestCase):
         blocks = re.split(r"(?m)^- id: ", data)[1:]
         expected_headings = [re.search(r"(?m)^  title: (.+)$", b).group(1) for b in blocks]
         self.assertEqual(len(expected_headings), 6)
+        paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
+        self.assertIn(f"{paper_count} research papers", visible_text(homepage_section(html, "highlights")))
         self.assertEqual(headings, expected_headings)
+        self.assertEqual(headings[:2], [
+            "Recursive Self-Improvement (RSI) for Data Systems",
+            "Context & Memory for Long-Horizon Agents",
+        ])
+        self.assertIn("Autonomous experimentation", visible_text(directions))
+        self.assertIn("Verification", visible_text(directions))
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()
@@ -270,7 +278,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         for area in areas:
             with self.subTest(area=visible_text(area)[:40]):
                 self.assertTrue(re.search(r"<p>.+?</p>", area, re.DOTALL))
-        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) in Data Systems")]
+        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) for Data Systems")]
         self.assertIn('href="/projects/1_autoia/">AutoIA</a>', rsi)
         self.assertIn('href="/publications/#Arxiv-26-3">AdaMM</a>', rsi)
 
@@ -887,6 +895,7 @@ class BuiltSiteContractTest(unittest.TestCase):
             "Beijing &amp; Shanghai, China",
             "exploratory R&amp;D through production deployment",
             "Huawei Ascend NPUs",
+            "autonomous research on agent context systems",
             "139,411.14 throughput",
             "40,347.04 throughput",
         ):

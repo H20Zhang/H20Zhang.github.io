@@ -7,16 +7,15 @@ first_name: Hao
 middle_name:
 last_name: Zhang
 contact_note: >
-  Open to collaboration on recursive self-improvement for data systems,
-  context and memory for long-horizon agents, RL for context
-  management, and AI-powered data systems. I am recruiting
-  research interns at ByteDance in Shenzhen. Email is the fastest way to reach me.
+  I welcome collaborations on autonomous experimentation for data systems and on context and memory for long-horizon agents.
+  Related topics include AI-powered databases and reinforcement learning for tool use.
+  I am recruiting research interns at ByteDance in Shenzhen. Email is the fastest way to reach me.
 description: >
-  Hao Zhang is a Research Scientist at ByteDance studying recursive self-improvement for data systems and context and memory for long-horizon agents.
+  Hao Zhang is a Research Scientist at ByteDance studying how AI agents improve data systems through experiments and reuse knowledge across long-horizon tasks.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with
   <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
-keywords: Hao Zhang, recursive self-improvement, RSI for data systems, long-horizon agents, agent context, agent memory, context management, agentic retrieval, self-evolving agents, agent harnesses, experience-driven evolution, reinforcement learning for context management, Context IR, vector search, graph systems, semantic query processing, hardware-accelerated data systems
+keywords: Hao Zhang, ByteDance, recursive self-improvement, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
 lang: en
 icon: ⚙️
 

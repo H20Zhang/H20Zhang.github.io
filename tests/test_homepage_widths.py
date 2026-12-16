@@ -43,7 +43,10 @@ class HomepageWidths(unittest.TestCase):
               if (Math.abs(r.left - hero.left)>1 || Math.abs(r.right - hero.right)>1) errors.push(sel);
             }
             if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
-            if (frame.width <= 575 && new Set(links).size !== 2) errors.push('link rows');
+            const linkRows = new Set(links).size;
+            if (links.length !== 4 || !(linkRows === 1 || (links[0] === links[1] && links[2] === links[3])))
+              errors.push('uneven link rows');
+            if (frame.width <= 575 && linkRows !== 2) errors.push('phone link rows');
             if (frame.width <= 575 && rect('.about-tagline').top < photo.bottom) errors.push('overlap');
             if (doc.documentElement.scrollWidth > doc.documentElement.clientWidth) errors.push('overflow');
             return [frame.width, Math.round(hero.left), Math.round(hero.right), links, errors];

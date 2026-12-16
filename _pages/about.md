@@ -58,6 +58,20 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 </div>
 </section>
 
+<section class="about-section" aria-labelledby="highlights">
+<h2 class="about-section-label" id="highlights">Highlights &amp; Honors</h2>
+<div class="about-section-content" markdown="1">
+
+- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI. Publication venues include SIGMOD, PVLDB, ICDE, ATC, COLM, EMNLP, TKDE, and *The VLDB Journal*.
+- **2× #1 World Records on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/)** — [**Declarative**, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) (over **3,000×** the previous #2) and [**Imperative**, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
+- **ByteDance Soaring Star Talent Program** <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
+- **Huawei TopMinds Talent Program (First Class)** <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span>
+- **Huawei Gold Award for Individual Excellence (Top 1%)** <span class="about-zh" lang="zh-Hans">个人金牌</span>
+
+[Full experience &amp; honors →](/experience/)
+</div>
+</section>
+
 <section class="about-section" aria-labelledby="research-directions">
 <h2 class="about-section-label" id="research-directions">Research Areas</h2>
 <div class="about-section-content">
@@ -89,20 +103,6 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 </ul>
 
 [Explore All Systems →](/projects/)
-</div>
-</section>
-
-<section class="about-section" aria-labelledby="highlights">
-<h2 class="about-section-label" id="highlights">Highlights &amp; Honors</h2>
-<div class="about-section-content" markdown="1">
-
-- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI. Publication venues include SIGMOD, PVLDB, ICDE, ATC, COLM, EMNLP, TKDE, and *The VLDB Journal*.
-- **2× #1 World Records on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/)** — [**Declarative**, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) (over **3,000×** the previous #2) and [**Imperative**, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
-- **ByteDance Soaring Star Talent Program** <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
-- **Huawei TopMinds Talent Program (First Class)** <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span>
-- **Huawei Gold Award for Individual Excellence (Top 1%)** <span class="about-zh" lang="zh-Hans">个人金牌</span>
-
-[Full experience &amp; honors →](/experience/)
 </div>
 </section>
 

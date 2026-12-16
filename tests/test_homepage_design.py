@@ -54,9 +54,9 @@ class HomepageDesignContractTest(unittest.TestCase):
 
         section_ids = (
             "current-focus",
+            "highlights",
             "research-directions",
             "selected-systems",
-            "highlights",
             "selected-publications",
             "recent-news",
         )

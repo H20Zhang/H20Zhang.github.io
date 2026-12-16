@@ -24,7 +24,7 @@ class HomepageWidths(unittest.TestCase):
         page = """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>""" + css + "</style>" + body
-        widths = (320, 375, 390, 430, 600, 768, 1024, 1160, 1366, 1600)
+        widths = (320, 360, 375, 390, 393, 414, 430, 600, 768, 1024, 1160, 1366, 1600)
         frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
                          for w in widths)
         check = """
@@ -65,6 +65,8 @@ class HomepageWidths(unittest.TestCase):
                   else lines.push({y, end: r.right});
                 }
                 const right = p.getBoundingClientRect().right;
+                if (lines.length && lines[lines.length - 1].end > right + 1)
+                  errors.push('end overflow: ' + p.textContent.slice(0, 25));
                 if (lines.slice(0, -1).some(l => right - l.end > 3))
                   errors.push('short line: ' + p.textContent.slice(0, 25));
               }

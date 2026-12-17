@@ -17,7 +17,7 @@ cv:
         end_date: 2025
         highlights:
           - "Designed the current architecture of [**Huawei GES**](/projects/3_ges/) and built its new factorized query engine from scratch, reaching audited **#1 on both LDBC SNB Interactive tracks** ([Declarative 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/), [Imperative 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/)) on graphs with **hundreds of billions of edges**."
-          - "Led several research and engineering teams from exploratory R&D through production deployment, spanning dynamic graph storage and incremental query processing ([SIGMOD 2025](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26))."
+          - "Led several research and engineering teams from exploratory R&D through production deployment, spanning dynamic graph storage and incremental query processing ([**GES**](/publications/#SIGMOD-25-1), [**RapidStore**](/publications/#VLDB-25), [**Aquila**](/publications/#VLDB-26))."
           - "Led exploratory research on hardware-portable, tensor-based query and graph execution across NVIDIA and AMD GPUs, Huawei Ascend NPUs, and Apple silicon ([**TQEX**](/projects/2_tqex/), [**TGraph**](/publications/#SIGMOD-25-2), [**TenGraph**](/publications/#VLDB-24))."
 
     Honors and Awards:

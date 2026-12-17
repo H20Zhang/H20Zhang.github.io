@@ -64,7 +64,7 @@ class ResearchNavigationTest(unittest.TestCase):
         self.assertNotIn('publication-group-description', (SITE / 'publications/index.html').read_text())
         self.assertEqual(len(areas), 6)
         self.assertEqual(len(keys), 37)
-        self.assertNotIn('short_title:', data)
+        self.assertIn('short_title: Recursive Self-Improvement', data)
         template = (ROOT / '_pages/publications.md').read_text()
         self.assertIn('{{ area.title }}', template)
         self.assertNotIn('area.short_title', template)

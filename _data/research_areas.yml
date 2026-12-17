@@ -4,8 +4,8 @@
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: data-systems-rsi
   title: Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems
-  question: How can multi-agent teams design, evaluate, and improve agent harnesses and data systems through autonomous experiments?
-  keywords: Autonomous experimentation · Profiling · Verification · Multi-agent coordination
+  short_title: Recursive Self-Improvement
+  question: How can agents test and improve their own harnesses and data systems?
   project:
     label: AutoIA
     url: /projects/1_autoia/
@@ -16,8 +16,7 @@
     - Arxiv-26-3
 - id: agentic-systems
   title: Context & Memory for Long-Horizon Agents
-  question: What should agents remember from one task, and how can they retrieve and reuse it on the next?
-  keywords: Agent memory · Evidence retrieval · Context management
+  question: What should agents remember and reuse across tasks?
   highlights:
     - key: Submitted-26-IGMem
       label: IGMem
@@ -33,8 +32,7 @@
     - Arxiv-26-5
 - id: scalable-retrieval
   title: Scalable Retrieval Systems
-  question: How can we keep vector search and graph queries fast as data grows and changes?
-  keywords: Vector search · Graph databases · Dynamic indexing · Subgraph matching
+  question: How can vector and graph search keep up with frequent updates?
   highlights:
     - key: SIGMOD-27-1
       label: Graphtor
@@ -62,8 +60,7 @@
     - VLDB-18
 - id: ai-data-systems
   title: AI-Powered Data Systems
-  question: How can agents query text and other unstructured knowledge as reliably and efficiently as relational data?
-  keywords: Semantic operators · LLM-assisted optimization · Learned query estimation
+  question: How can SQL queries reason over text and tables together?
   highlights:
     - key: VLDB-26-2
       label: SEMA
@@ -82,8 +79,7 @@
     - SIGMOD-21
 - id: scalable-systems
   title: Distributed Data Systems
-  question: How can we process complex joins and graph queries across machines while moving less data over the network?
-  keywords: Distributed SQL · Multiway joins · Communication costs · Parallel graph analytics
+  question: How can we run complex joins with less network traffic?
   highlights:
     - key: SIGMOD-22-1
       label: SeccoSQL
@@ -103,8 +99,7 @@
     - BigData-16
 - id: hardware-acceleration
   title: Hardware-Accelerated Data Systems
-  question: How can one query engine run SQL and graph workloads efficiently across GPUs and other accelerators?
-  keywords: Tensor query execution · GPU subgraph matching · Heterogeneous accelerators
+  question: How can one query engine run across different accelerators?
   highlights:
     - key: SIGMOD-26-2
       label: TQEX

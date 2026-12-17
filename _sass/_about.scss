@@ -325,12 +325,12 @@
   }
 }
 
-// Align each pair of cards by title, question, keywords, work and paper count.
+// Align each pair of cards by title, question and links.
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 768px) {
     .about-research-area {
       display: grid;
-      grid-row: span 5;
+      grid-row: span 3;
       grid-template-rows: subgrid;
       row-gap: 0;
     }
@@ -341,19 +341,12 @@
   }
 }
 
-.about-section-content .about-research-area .about-research-all {
-  margin: auto 0 0;
-  padding-top: 0.7rem;
-  font-size: 0.84rem;
+.about-section-content .about-research-papers .about-research-all a {
+  color: var(--global-text-color-light);
+  white-space: nowrap;
 
-  a {
-    color: var(--global-text-color-light);
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--global-theme-color);
-    }
+  &:hover, &:focus-visible {
+    color: var(--global-theme-color);
   }
 }
 
@@ -399,13 +392,8 @@
 
 .about-research-area p {
   margin: 0;
-}
-
-.about-section-content .about-research-area .about-research-keywords {
-  margin-top: 0.35rem;
-  color: var(--global-text-color-light);
-  font-size: 0.84rem;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .about-section-content .about-research-papers {

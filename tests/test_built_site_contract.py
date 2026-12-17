@@ -262,19 +262,19 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(len(expected_headings), 6)
         paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
         self.assertIn(f"{paper_count} research papers", visible_text(homepage_section(html, "highlights")))
-        self.assertEqual(headings, expected_headings)
+        self.assertEqual(headings, ["Recursive Self-Improvement", *expected_headings[1:]])
         self.assertEqual(headings[:2], [
-            "Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems",
+            "Recursive Self-Improvement",
             "Context & Memory for Long-Horizon Agents",
         ])
-        self.assertIn("Autonomous experimentation", visible_text(directions))
-        self.assertIn("Verification", visible_text(directions))
+        self.assertNotIn("about-research-keywords", directions)
+        self.assertIn("How can agents test and improve their own harnesses and data systems?", visible_text(directions))
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()
             count = len(re.findall(r"(?m)^    - (\S+)$", block))
             with self.subTest(area=area_id):
-                label = "View 1 paper" if count == 1 else f"All {count} papers"
+                label = "1 paper" if count == 1 else f"{count} papers"
                 self.assertIn(f'href="/publications/#{area_id}">{label}', directions)
                 self.assertIn(f'id="{area_id}"', publications)
                 self.assertRegex(
@@ -286,7 +286,9 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(len(areas), 6)
         for area in areas:
             with self.subTest(area=visible_text(area)[:40]):
-                self.assertTrue(re.search(r"<p>.+?</p>", area, re.DOTALL))
+                self.assertEqual(area.count("<p>"), 1)
+                self.assertLessEqual(area.count("<li>"), 3)
+                self.assertIn('<li class="about-research-all">', area)
         rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems")]
         self.assertIn('href="/projects/1_autoia/">AutoIA</a>', rsi)
         self.assertIn('href="/publications/#Arxiv-26-3">AdaMM</a>', rsi)

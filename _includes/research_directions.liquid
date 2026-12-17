@@ -1,18 +1,17 @@
 <div class="about-research-grid">
   {% for area in site.data.research_areas %}
     <div class="about-research-area">
-      <h3>{{ area.title | escape }}</h3>
+      <h3>{{ area.short_title | default: area.title | escape }}</h3>
       <p>{{ area.question }}</p>
-      <p class="about-research-keywords">{{ area.keywords }}</p>
       <ul class="about-research-papers" aria-label="Selected work in {{ area.title | escape }}">
         {% if area.project %}
           <li><a href="{{ area.project.url }}">{{ area.project.label | escape }}</a></li>
         {% endif %}
-        {% for paper in area.highlights %}
+        {% for paper in area.highlights limit: 3 %}
           <li><a href="/publications/#{{ paper.key }}">{{ paper.label }}</a></li>
         {% endfor %}
+        <li class="about-research-all"><a href="/publications/#{{ area.id }}">{{ area.papers.size }} {% if area.papers.size == 1 %}paper{% else %}papers{% endif %} →</a></li>
       </ul>
-      <p class="about-research-all"><a href="/publications/#{{ area.id }}">{% if area.papers.size == 1 %}View 1 paper{% else %}All {{ area.papers.size }} papers{% endif %} →</a></p>
     </div>
   {% endfor %}
 </div>

@@ -33,8 +33,8 @@
     - Arxiv-26-5
 - id: scalable-retrieval
   title: Scalable Retrieval Systems
-  question: How can we build and update billion-scale vector indexes while keeping search fast and accurate?
-  keywords: Vector search · GPU index construction · SSD indexing · Hybrid queries
+  question: How can we keep vector search and graph queries fast as data grows and changes?
+  keywords: Vector search · Graph databases · Dynamic indexing · Subgraph matching
   highlights:
     - key: SIGMOD-27-1
       label: Graphtor
@@ -42,11 +42,24 @@
       label: UBASE
     - key: ICDE-26
       label: SQLVec
+    - key: SIGMOD-25-1
+      label: GES
+    - key: VLDB-26
+      label: Aquila
+    - key: VLDB-25
+      label: RapidStore
   papers:
     - SIGMOD-27-1
+    - ICDE-27-1
     - ATC-26
     - Arxiv-26-2
     - ICDE-26
+    - VLDB-26
+    - SIGMOD-25-1
+    - SIGMOD-25-3
+    - VLDB-25
+    - ICDE-24-1
+    - VLDB-18
 - id: ai-data-systems
   title: AI-Powered Data Systems
   question: How can agents query text and other unstructured knowledge as reliably and efficiently as relational data?
@@ -61,37 +74,30 @@
   papers:
     - VLDB-26-2
     - COLM-26
+    - DASFAA-25
+    - ICDE-24-2
     - VLDBJ-23
     - ICDE-22
     - SIGMOD-22-2
     - SIGMOD-21
 - id: scalable-systems
-  title: Scalable Data Systems
-  question: How can we query graphs with hundreds of billions of edges while updates keep arriving?
-  keywords: Graph databases · Dynamic storage · Distributed query processing
+  title: Distributed Data Systems
+  question: How can we process complex joins and graph queries across machines while moving less data over the network?
+  keywords: Distributed SQL · Multiway joins · Communication costs · Parallel graph analytics
   highlights:
-    - key: SIGMOD-25-1
-      label: GES
-    - key: VLDB-26
-      label: Aquila
-    - key: VLDB-25
-      label: RapidStore
+    - key: SIGMOD-22-1
+      label: SeccoSQL
+    - key: ICDE-21
+      label: ADJ
     - key: VLDB-20
       label: DISC
+    - key: TKDE-19
+      label: SQL-G
   papers:
-    - ICDE-27-1
-    - VLDB-26
-    - SIGMOD-25-1
-    - SIGMOD-25-3
-    - VLDB-25
-    - DASFAA-25
-    - ICDE-24-1
-    - ICDE-24-2
     - SIGMOD-22-1
     - ICDE-21
     - VLDB-20
     - TKDE-19
-    - VLDB-18
     - DASFAA-17
     - Distributed-And-Parallel-Database-17
     - BigData-16

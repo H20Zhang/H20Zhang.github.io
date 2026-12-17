@@ -47,13 +47,13 @@ class ProjectAttributionContractTest(unittest.TestCase):
         self.assertNotIn(INDEPENDENT_URL, page)
         self.assertNotIn("is the platform for this work", page)
 
-    def test_autoia_connects_autonomous_research_to_context_systems(self):
+    def test_autoia_connects_autonomous_research_to_agent_harnesses(self):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
         self.assertIn("**context and memory for long-horizon agents**", homepage)
         for page in (homepage, detail):
-            self.assertIn("Autonomous Research for Agent Context Systems", page)
+            self.assertIn("Autonomous Research on Agent Harnesses", page)
         for mechanism in (
             "**Context IR**", "**profiler and verifier**", "**research ledger**",
         ):
@@ -63,7 +63,7 @@ class ProjectAttributionContractTest(unittest.TestCase):
         self.assertNotIn("Harness evolution (longer term)", detail)
         self.assertNotIn("not a claim", detail)
         for page in (homepage, catalog):
-            self.assertIn("memory and retrieval systems", page)
+            self.assertIn("manage context, build tools, and develop reusable skills", page)
             self.assertIn("controlled experiments", page)
 
     def test_catalog_selection_is_explicit_not_inferred_from_affiliation(self):

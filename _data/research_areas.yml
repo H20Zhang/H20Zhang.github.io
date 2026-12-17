@@ -3,8 +3,8 @@
 # Topic membership does not imply institutional or project affiliation.
 # `highlights` lists the papers linked from the homepage (a subset of `papers`).
 - id: data-systems-rsi
-  title: Recursive Self-Improvement (RSI) for Data Systems
-  question: What experimental environments, tools, and workflows enable agents to conduct autonomous research on data systems?
+  title: Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems
+  question: How can multi-agent teams design, evaluate, and improve agent harnesses and data systems through autonomous experiments?
   keywords: Autonomous experimentation · Profiling · Verification · Multi-agent coordination
   project:
     label: AutoIA

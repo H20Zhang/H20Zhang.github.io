@@ -1,7 +1,7 @@
 ---
 layout: page
 title: AutoIA @ ByteDance
-description: Autonomous Research for Agent Context Systems
+description: Autonomous Research on Agent Harnesses
 importance: 1
 category: systems
 project_group: bytedance
@@ -37,15 +37,15 @@ research_support:
         role: Retrieving context at the right granularity for its token cost.
 ---
 
-**Can AI agents autonomously improve the data systems that support their own intelligence?**
+**How can AI agents improve their own harnesses through experimentation?**
 
-I started and now lead AutoIA at ByteDance to investigate this question. AutoIA combines a programmable context engine with tools for profiling, verification, and autonomous experimentation. Research agents use them to build and test different versions of a *context layer*, the knowledge bases, memory, indexes, and tools that an agent uses to complete tasks.
+I started and now lead AutoIA at ByteDance to investigate this question. Research agents use AutoIA to improve how they acquire and manage context, use and build tools, and develop reusable skills.
 
-Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? AutoIA lets research agents test both designs against the same tasks.
+Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? An agent could also develop a reusable skill for checking that every receipt is accounted for. AutoIA lets research agents compare these approaches on the same tasks.
 
 ## A programmable design space
 
-AutoIA’s **Context IR** combines relational operations such as joins and aggregation with retrieval, fusion, and reranking. Builder agents can change how a system represents data, which indexes it builds, and which tools it exposes. Each version of the context layer can be evaluated against a fixed data snapshot.
+AutoIA’s **programmable data engine** lets agents redesign how information is represented, processed, and accessed. Its **Context IR** combines relational operations such as joins and aggregation with retrieval, fusion, and reranking. Builder agents can change how a system represents data, which indexes it builds, and which tools it exposes. Each version of the context layer can be evaluated against a fixed data snapshot.
 
 ## Profiling and verification
 

@@ -2,7 +2,7 @@
 layout: page
 title: Systems
 permalink: /projects/
-description: My work on recursive self-improvement for data systems and context and memory for long-horizon agents builds on these projects in retrieval, databases, and query processing.
+description: These projects in retrieval, databases, and query processing support my research on agent harnesses, self-improving data systems, and long-horizon agents.
 hide_description: true
 nav: true
 nav_order: 2

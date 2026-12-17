@@ -185,7 +185,7 @@ class BuiltSiteContractTest(unittest.TestCase):
     def test_homepage_schema_identifies_hao_zhang(self):
         self.assertEqual(
             self.homepage.title,
-            "Hao Zhang — RSI for Data Systems | Context & Memory for Long-Horizon Agents",
+            "Hao Zhang — RSI for Agent Harnesses and Data Systems | Context & Memory for Long-Horizon Agents",
         )
         self.assertEqual(len(self.homepage.json_ld), 1)
 
@@ -200,7 +200,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         person = nodes_by_type["Person"]
         self.assertEqual(person["@id"], PERSON_ID)
         self.assertEqual(set(person["alternateName"]), {"张颢", "H20Zhang"})
-        self.assertIn("Recursive self-improvement for data systems", person["knowsAbout"])
+        self.assertIn("Recursive self-improvement for agent harnesses and data systems", person["knowsAbout"])
         self.assertIn("Context and memory for long-horizon agents", person["knowsAbout"])
         self.assertEqual(person["worksFor"]["name"], "ByteDance")
         self.assertEqual(set(person["sameAs"]), IDENTITY_URLS)
@@ -223,13 +223,13 @@ class BuiltSiteContractTest(unittest.TestCase):
         paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
         self.assertNotIn("<li>", intro.group(1))
         self.assertIn("My current research interests span two complementary directions.", visible_text(paragraphs[0]))
-        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1]), [
-            "recursive self-improvement for data systems",
+        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1] + paragraphs[2]), [
+            "recursive self-improvement for agent harnesses and data systems",
             "context and memory for long-horizon agents",
         ])
         for phrase in (
-            "I study how AI agents discover, organize, and reuse knowledge.",
-            "multi-agent teams to run experiments, diagnose performance bottlenecks, and verify improvements",
+            "I study how AI agents accumulate knowledge and improve their own capabilities over time.",
+            "multi-agent teams to autonomously design, evaluate, and improve agent harnesses and data systems",
             "accumulate and reuse knowledge across tasks and over time",
         ):
             with self.subTest(phrase=phrase):
@@ -240,7 +240,8 @@ class BuiltSiteContractTest(unittest.TestCase):
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
             "AutoIA",
-            "knowledge bases, memory, and retrieval tools",
+            "acquire and manage context, use and build tools, and develop reusable skills",
+            "programmable data engine",
             "Volcano Engine ContextSearch",
         ):
             with self.subTest(phrase=phrase):
@@ -263,7 +264,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertIn(f"{paper_count} research papers", visible_text(homepage_section(html, "highlights")))
         self.assertEqual(headings, expected_headings)
         self.assertEqual(headings[:2], [
-            "Recursive Self-Improvement (RSI) for Data Systems",
+            "Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems",
             "Context & Memory for Long-Horizon Agents",
         ])
         self.assertIn("Autonomous experimentation", visible_text(directions))
@@ -286,7 +287,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         for area in areas:
             with self.subTest(area=visible_text(area)[:40]):
                 self.assertTrue(re.search(r"<p>.+?</p>", area, re.DOTALL))
-        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) for Data Systems")]
+        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems")]
         self.assertIn('href="/projects/1_autoia/">AutoIA</a>', rsi)
         self.assertIn('href="/publications/#Arxiv-26-3">AdaMM</a>', rsi)
 
@@ -903,7 +904,7 @@ class BuiltSiteContractTest(unittest.TestCase):
             "Beijing &amp; Shanghai, China",
             "exploratory R&amp;D through production deployment",
             "Huawei Ascend NPUs",
-            "autonomous research on agent context systems",
+            "autonomous research on agent harnesses",
             "139,411.14 throughput",
             "40,347.04 throughput",
         ):

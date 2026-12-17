@@ -24,14 +24,14 @@ research_support:
         summary: Adds queryable analytic memory alongside retrieval memory to support filtering, aggregation, ranking, and temporal comparison over multimodal histories.
         role: Memory modeled as queryable derived views over multimodal histories.
       - name: IGMem
-        venue: Submitted 2026
+        venue: ICLR 2027
         url: /publications/#Submitted-26-IGMem
         summary: Interaction-grounded memory for multimodal, multi-party conversations.
         role: Memory organized around the interactions it comes from.
   - area: Retrieval
     papers:
       - name: GATOR
-        venue: Submitted 2026
+        venue: ICLR 2027
         url: /publications/#Submitted-26-GATOR
         summary: Granularity-aware, token-optimized routing for efficient multimodal retrieval.
         role: Retrieving context at the right granularity for its token cost.

@@ -93,9 +93,18 @@ class ResearchNavigationTest(unittest.TestCase):
             self.assertIn(text, entry.group())
         self.assertTrue(any('Graphtor' in row and 'SIGMOD 2027' in row for row in parse('index.html').rows))
 
+    def test_iclr_acceptances(self):
+        html = (SITE / 'publications/index.html').read_text()
+        for name in ('IGMem', 'GATOR'):
+            entry = re.search(rf'<li\b[^>]*data-paper-id="Submitted-26-{name}"[^>]*>.*?</li>', html, re.DOTALL)
+            self.assertIsNotNone(entry, name)
+            for text in ('data-year="2027"', 'To appear', 'International Conference on Learning Representations'):
+                self.assertIn(text, entry.group())
+            self.assertNotIn('Submitted to ICLR', entry.group())
+
     def test_iclr_submissions_hide_openreview_and_bibtex(self):
         html = (SITE / 'publications/index.html').read_text()
-        for key in ('Submitted-26-IGMem', 'Submitted-26-GATOR', 'Submitted-26-SSW'):
+        for key in ('Submitted-26-SSW',):
             entry = re.search(
                 rf'<li\b[^>]*data-paper-id="{re.escape(key)}"[^>]*>(.*?)</li>',
                 html, re.DOTALL,

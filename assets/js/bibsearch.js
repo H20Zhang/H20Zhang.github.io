@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const results = document.getElementById("publication-results");
   const reset = document.getElementById("publication-reset");
   const empty = document.getElementById("publication-empty");
-  let view = "area";
+  let view = "year";
   let selectedPaper = null;
 
   function filter() {
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setView(next) {
-    view = next === "year" ? "year" : "area";
+    view = next === "area" ? "area" : "year";
     for (const paper of papers) {
       const list = view === "year" ? yearLists.get(paper.dataset.year) :
         areaLists.get(`${paper.dataset.area}:${paper.dataset.year}`);
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function saveState() {
     const url = new URL(window.location.href);
-    if (view === "year") url.searchParams.set("view", "year");
+    if (view === "area") url.searchParams.set("view", "area");
     else url.searchParams.delete("view");
     if (!selectedPaper) {
       url.searchParams.delete("paper");

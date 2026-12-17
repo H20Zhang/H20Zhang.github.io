@@ -7,9 +7,9 @@ hide_description: true
 nav: true
 nav_order: 2
 ---
-In [AutoIA](/projects/1_autoia/), agents run experiments to improve the memory and retrieval tools they use. The systems below span that work and my research on search, query engines, and distributed analytics.
+In [AutoIA](/projects/1_autoia/), agents run experiments to improve how they manage context, build tools, and develop reusable skills.
 
-[Papers by research area →](/publications/)
+[Papers by research area →](/publications/?view=area)
 
 <div class="projects">
   <div class="systems-list">

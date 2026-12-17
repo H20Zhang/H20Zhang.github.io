@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Papers grouped by research area, with a chronological view and search.
+description: Papers grouped by year, with a topic view and search.
 hide_description: true
 nav: true
 nav_order: 1
@@ -21,8 +21,8 @@ nav_order: 1
         <span class="publication-author-note"><sup>^</sup> first / corresponding author</span>
       </div>
       <div class="publication-view-controls" role="group" aria-label="Group papers by" hidden>
-        <button type="button" data-publication-view="area" aria-pressed="true">By topic</button>
-        <button type="button" data-publication-view="year" aria-pressed="false">By year</button>
+        <button type="button" data-publication-view="year" aria-pressed="true">By year</button>
+        <button type="button" data-publication-view="area" aria-pressed="false">By topic</button>
       </div>
     </div>
   </div>

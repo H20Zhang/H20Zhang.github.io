@@ -26,7 +26,6 @@ layout: default
           </p>
         </header>
 
-        <h2 class="about-tagline">{{ page.hero_title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h2>
         <div class="about-intro">{{ page.hero_intro | markdownify }}</div>
 
         {% if page.social %}
@@ -73,6 +72,7 @@ layout: default
               %}
             {% endif %}
           </div>
+          <p class="about-tagline">{{ page.hero_title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
         </aside>
       {% endif %}
 

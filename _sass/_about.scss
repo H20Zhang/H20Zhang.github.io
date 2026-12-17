@@ -68,10 +68,11 @@
 }
 
 .about-tagline {
-  margin: 0 0 0.8rem;
-  color: var(--global-text-color);
+  margin: 0.7rem 0 0;
+  text-align: center;
+  color: var(--global-text-color-light);
   font-family: var(--about-display);
-  font-size: clamp(1.15rem, 6.1cqi, 1.75rem);
+  font-size: clamp(0.98rem, 1.75vw, 1.12rem);
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -0.02em;
@@ -734,7 +735,6 @@
     font-size: clamp(1.85rem, 6.8vw, 2.4rem);
   }
 
-  .about-tagline,
   .about-intro,
   .about-hero-links,
   .about-hero-connect {
@@ -781,8 +781,11 @@
   }
 
   .about-tagline {
-    margin: 1.15rem 0 0.65rem;
-    font-size: clamp(1.05rem, 5.6vw, 1.6rem);
+    display: none;
+  }
+
+  .about-intro {
+    margin-top: 1.1rem;
   }
 
   .about-section {

@@ -415,13 +415,16 @@ class BuiltSiteContractTest(unittest.TestCase):
         tagline_rule = compiled_css_rule(self.css, ".about-tagline")
         self.assertEqual(
             re.sub(r"\s+", "", tagline_rule.get("font-size", "")),
-            "clamp(1.15rem,6.1cqi,1.75rem)",
+            "clamp(.98rem,1.75vw,1.12rem)",
         )
         self.assertEqual(tagline_rule.get("font-weight"), "400")
         self.assertEqual(tagline_rule.get("line-height"), "1.22")
         self.assertEqual(tagline_rule.get("letter-spacing"), "-0.02em")
         html = (SITE / "index.html").read_text(encoding="utf-8")
-        self.assertIn('Making Intelligence <em>Cumulative.</em>', html)
+        profile = re.search(r'<aside class="about-hero-profile".*?</aside>', html, re.S).group()
+        self.assertIn('Making Intelligence <em>Cumulative.</em>', profile)
+        self.assertLess(profile.index('<img'), profile.index('about-tagline'))
+        self.assertEqual(tagline_rule.get("text-align"), "center")
 
     def test_site_body_uses_regular_weight(self):
         body_rule = compiled_css_cascade_rule(self.css, "body")

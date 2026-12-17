@@ -80,7 +80,11 @@ class HomepageWidths(unittest.TestCase):
             if (links.length !== 4 || !(linkRows === 1 || (links[0] === links[1] && links[2] === links[3])))
               errors.push('uneven link rows');
             if (frame.width <= 575 && linkRows !== 2) errors.push('phone link rows');
-            if (frame.width <= 575 && rect('.about-tagline').top < photo.bottom) errors.push('overlap');
+            const tagline = rect('.about-tagline');
+            if (mobile ? tagline.height !== 0 :
+                (!tagline.height || tagline.top < photo.bottom || tagline.bottom > contact.top ||
+                 Math.abs(tagline.left - photo.left) > 1 || Math.abs(tagline.right - photo.right) > 1))
+              errors.push('tagline');
             if (doc.documentElement.scrollWidth > doc.documentElement.clientWidth) errors.push('overflow');
             return [frame.width, Math.round(hero.left), Math.round(hero.right), links, errors];
           });

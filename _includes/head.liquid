@@ -39,6 +39,11 @@
   href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
 >
 
+{% if page.layout == 'about' %}
+  {% capture name_text %}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{{ page.chinese_name }}{% endcapture %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&amp;family=Source+Serif+4:wght@500&amp;display=swap&amp;text={{ name_text | strip | url_encode }}">
+{% endif %}
+
 <!-- Code Syntax Highlighting -->
 <link
   defer

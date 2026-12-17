@@ -35,9 +35,14 @@ class HomepageWidths(unittest.TestCase):
             const rect = s => doc.querySelector(s).getBoundingClientRect();
             const hero = rect('.about-hero');
             const photo = rect('.about-hero-profile img');
+            const name = rect('.about-name');
+            const chinese = rect('.about-chinese-name');
             const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
                                      a => Math.round(a.getBoundingClientRect().top));
             const errors = [];
+            if (chinese.right > photo.left || chinese.bottom > name.bottom + 1 ||
+                name.height > 1.5 * parseFloat(doc.defaultView.getComputedStyle(doc.querySelector('.about-name')).fontSize))
+              errors.push('name alignment');
             const contact = rect('.about-hero-connect');
             const mobile = Number(frame.width) < 768;
             const left = Number(frame.width) >= 1160 ? hero.left + hero.width * .25 : hero.left;

@@ -49,7 +49,7 @@ latest_posts:
 
 <h3 class="about-item-title">AutoIA @ ByteDance — Autonomous Research on Agent Harnesses</h3>
 
-I started and now lead **AutoIA**, a platform that enables AI agents to autonomously design, evaluate, and improve how they acquire and manage context, use and build tools, and develop reusable skills.
+I started and now lead **AutoIA** (Automated Intelligence Architecture), a platform that enables AI agents to autonomously design, evaluate, and improve how they acquire and manage context, use and build tools, and develop reusable skills.
 
 A distinctive feature of AutoIA is its **programmable data engine**, which allows agents to systematically redesign how information is represented, processed, and accessed. AutoIA also provides infrastructure for profiling, verification, and autonomous experimentation.
 

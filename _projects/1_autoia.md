@@ -39,7 +39,7 @@ research_support:
 
 **How can AI agents improve their own harnesses through experimentation?**
 
-I started and now lead AutoIA at ByteDance to investigate this question. Research agents use AutoIA to improve how they acquire and manage context, use and build tools, and develop reusable skills.
+I started and now lead **AutoIA** (Automated Intelligence Architecture) at ByteDance to investigate this question. Research agents use AutoIA to improve how they acquire and manage context, use and build tools, and develop reusable skills.
 
 Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? An agent could also develop a reusable skill for checking that every receipt is accounted for. AutoIA lets research agents compare these approaches on the same tasks.
 

@@ -7,14 +7,12 @@ hide_description: true
 nav: true
 nav_order: 2
 ---
-[Papers by research area →](/publications/?view=area)
-
 <div class="projects">
   <div class="systems-list">
     {% for group in site.data.systems_catalog %}
       <section class="systems-group" aria-labelledby="systems-{{ group.id }}">
         <h2 class="systems-group-label" id="systems-{{ group.id }}">{{ group.label }}</h2>
-        <div class="systems-grid">
+        <div class="systems-entries">
           {% for system in group.systems %}
             {% include systems_catalog_entry.liquid system=system %}
           {% endfor %}
@@ -23,3 +21,5 @@ nav_order: 2
     {% endfor %}
   </div>
 </div>
+
+[Browse papers by research area →](/publications/?view=area)

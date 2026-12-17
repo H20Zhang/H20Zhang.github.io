@@ -1,20 +1,19 @@
 {% assign system = include.system %}
-<article class="system-entry{% if system.id == 'autoia' %} system-entry--primary{% endif %}" id="{{ system.id }}">
+<article class="system-entry" id="{{ system.id }}">
   <div class="system-entry-heading">
     <h3 class="system-entry-title">
-      <a class="system-entry-title-link" href="{{ system.url | relative_url }}">{{ system.name | escape }}{% if system.affiliation %} @ {{ system.affiliation | escape }}{% endif %}</a>
+      <a class="system-entry-title-link" href="{{ system.url | relative_url }}">{{ system.name | escape }}{% if system.affiliation %} <span class="system-affiliation">@ {{ system.affiliation | escape }}</span>{% endif %}<span aria-hidden="true" class="system-title-arrow"></span></a>
     </h3>
-    <div class="system-entry-heading-meta">
-      {% if system.badge %}
-        <span class="system-entry-badge">{{ system.badge | escape }}</span>
-      {% endif %}
-      <a class="system-entry-arrow" href="{{ system.url | relative_url }}" aria-label="{{ system.action | default: 'Read about' }} {{ system.name | escape }}">→</a>
-    </div>
+    {% if system.badge %}
+      <div class="system-entry-details">{% assign details = system.badge | split: " · " %}{% for detail in details %}{% unless forloop.first %} · {% endunless %}<span>{{ detail | escape }}</span>{% endfor %}</div>
+    {% endif %}
   </div>
-  <p class="system-entry-narrative">{{ system.description | escape }}</p>
-  <div class="system-entry-actions system-entry-paper-links">
-    {% for link in system.links %}
-      <a href="{{ link.url | relative_url }}"{% if link.primary %} class="system-entry-explore"{% endif %}>{{ link.label | escape }}</a>
-    {% endfor %}
+  <div class="system-entry-body">
+    <p class="system-entry-narrative">{{ system.description | escape }}</p>
+    <div class="system-entry-actions system-entry-paper-links">
+      {% for link in system.links %}
+        <a href="{{ link.url | relative_url }}" aria-label="{{ system.name | escape }} · {{ link.label | escape }}">{{ link.label | escape }}</a>
+      {% endfor %}
+    </div>
   </div>
 </article>

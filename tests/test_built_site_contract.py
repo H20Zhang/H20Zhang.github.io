@@ -918,13 +918,14 @@ class BuiltSiteContractTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("<title>Systems | Hao Zhang</title>", systems_html)
-        for label in ("Agent context &amp; retrieval", "Query &amp; graph engines", "Distributed analytics"):
+        for label in ("Agent harnesses &amp; retrieval", "Semantic SQL &amp; graph databases",
+                      "Hardware-accelerated engines", "Distributed analytics"):
             self.assertIn(f">{label}<", systems_html)
         for system in (
             "AutoIA @ ByteDance", "UBASE @ ByteDance", "SEMA", "Vora", "GES @ Huawei", "TQEX @ Huawei", "TGraph @ Huawei",
             "TenGraph @ Huawei", "SeccoSQL @ CUHK", "DISC @ CUHK", "Crystal @ CUHK",
         ):
-            self.assertIn(system, systems_html)
+            self.assertIn(system, visible_text(systems_html))
         for excluded in ("DocNavRAG", "VeloANN", "SQLVec", "RW-TTT"):
             self.assertNotIn(excluded, systems_html)
         self.assertNotIn("Independent Research", systems_html)

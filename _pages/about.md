@@ -10,9 +10,9 @@ keywords: Hao Zhang, ByteDance, recursive self-improvement, RSI for data systems
 last_modified_at: 2026-12-17
 hero_title: Making Intelligence Cumulative.
 hero_intro: |
-  I study how AI agents discover, organize, and reuse knowledge. My research spans two complementary directions.
+  I study how AI agents discover, organize, and reuse knowledge. My current research interests span two complementary directions.
 
-  In **recursive self-improvement for data systems**, I develop environments and tools for autonomous experimentation, profiling, and verification. In **context and memory for long-horizon agents**, I explore how agents accumulate and reuse knowledge across tasks and over time.
+  In **recursive self-improvement for data systems**, I build environments and tools that enable multi-agent teams to run experiments, diagnose performance bottlenecks, and verify improvements. In **context and memory for long-horizon agents**, I explore how agents accumulate and reuse knowledge across tasks and over time.
 
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.
 

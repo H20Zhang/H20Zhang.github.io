@@ -68,14 +68,19 @@
 }
 
 .about-tagline {
-  margin: 0 0 1rem;
-  color: var(--global-theme-color);
+  margin: 0 0 0.8rem;
+  color: var(--global-text-color);
   font-family: var(--about-display);
-  font-style: italic;
-  font-size: clamp(1.5rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.15rem, 6.1cqi, 1.75rem);
   font-weight: 400;
-  line-height: 1.14;
-  letter-spacing: -0.035em;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  em {
+    color: var(--global-section-accent-color);
+    font-style: italic;
+  }
 }
 
 .about-intro {
@@ -776,7 +781,8 @@
   }
 
   .about-tagline {
-    margin: 1.4rem 0 0.6rem;
+    margin: 1.15rem 0 0.65rem;
+    font-size: clamp(1.05rem, 5.6vw, 1.6rem);
   }
 
   .about-section {
@@ -878,9 +884,6 @@
     overflow-wrap: anywhere;
   }
 
-  .about-tagline {
-    text-wrap: balance;
-  }
 }
 
 // Paper figures keep their white canvas; soften it on the dark theme.

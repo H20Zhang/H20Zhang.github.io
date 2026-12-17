@@ -8,7 +8,7 @@ chinese_name: 张颢
 description: Hao Zhang is a Research Scientist at ByteDance studying how AI agents improve agent harnesses and data systems through experiments and reuse knowledge across tasks.
 keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
 last_modified_at: 2026-12-17
-hero_title: Making Intelligence Cumulative.
+hero_title: Making Intelligence *Cumulative.*
 hero_intro: |
   I study how AI agents accumulate knowledge and improve their own capabilities over time. My current research interests span two complementary directions.
 
@@ -87,7 +87,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <ul class="about-systems-list">
   <li>
     <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Autonomous Research on Agent Harnesses · Project founder &amp; lead</span></h3>
-    <p>AutoIA lets agents run controlled experiments to improve how they manage context, build tools, and develop reusable skills.</p>
+    <p>Agents inspect execution traces to diagnose failures, then run controlled experiments to see which changes to memory, tools, or skills improve task performance.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database · Architecture &amp; query engine</span></h3>

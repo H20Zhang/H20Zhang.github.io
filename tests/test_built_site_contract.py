@@ -422,7 +422,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(tagline_rule.get("letter-spacing"), "-0.02em")
         html = (SITE / "index.html").read_text(encoding="utf-8")
         profile = re.search(r'<aside class="about-hero-profile".*?</aside>', html, re.S).group()
-        self.assertIn('Making Intelligence <em>Cumulative.</em>', profile)
+        self.assertIn('Chasing <em>recursive self-improvement.</em>', profile)
         self.assertLess(profile.index('<img'), profile.index('about-tagline'))
         self.assertEqual(tagline_rule.get("text-align"), "center")
 

@@ -374,18 +374,18 @@ class BuiltSiteContractTest(unittest.TestCase):
 
         self.assertEqual(linked_emphasis_rule.get("color"), "inherit")
 
-    def test_about_renders_requested_emphasis(self):
+    def test_about_links_both_record_tracks_with_plain_labels(self):
         homepage_html = (SITE / "index.html").read_text(encoding="utf-8")
 
         self.assertRegex(
             homepage_html,
             r'<a href="https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/"[^>]*>'
-            r'<strong>Declarative</strong>, 2024</a>',
+            r'Declarative, 2024</a>',
         )
         self.assertRegex(
             homepage_html,
             r'<a href="https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/"[^>]*>'
-            r'<strong>Imperative</strong>, 2025</a>',
+            r'Imperative, 2025</a>',
         )
 
     def test_systems_content_links_share_about_underline_affordance(self):
@@ -537,10 +537,8 @@ class BuiltSiteContractTest(unittest.TestCase):
 
     def test_structural_labels_use_mandarin_accent(self):
         for selector in (
-            ".projects .systems-group-label",
             ".blog-index .blog-section-label",
             ".publications h2.bibliography",
-            ".cv-editorial .cv-section-title",
             ".research-thread-label",
             ".essay-page .essay-sidebar-label",
         ):
@@ -881,12 +879,20 @@ class BuiltSiteContractTest(unittest.TestCase):
         expected = {
             "html": {"font-size": "17px"},
             ".post-description": {"font-size": ".94rem"},
-            ".projects .systems-group-label": {"font-size": ".75rem"},
+            ".projects .systems-list .systems-group-label": {
+                "font-size": "1.35rem",
+                "color": "var(--global-text-color)",
+                "font-family": "var(--global-display-font)",
+            },
             ".projects .project-card-actions": {"font-size": ".84rem"},
             ".research-thread-label": {"font-size": ".75rem"},
             ".research-paper-venue": {"font-size": ".84rem"},
             ".research-paper-body": {"font-size": ".94rem"},
-            ".cv-editorial .cv-section-title": {"font-size": ".75rem"},
+            ".cv-editorial .cv-section-title": {
+                "font-size": "1.35rem",
+                "color": "var(--global-text-color)",
+                "font-family": "var(--global-display-font)",
+            },
             ".cv-editorial .cv-entry-date": {"font-size": ".84rem"},
             ".cv-editorial .cv-entry-highlights": {"font-size": ".94rem"},
             ".publications ol.bibliography li .links .btn": {

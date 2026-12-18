@@ -60,13 +60,14 @@ class HomepageDesignContractTest(unittest.TestCase):
             "selected-publications",
             "recent-news",
         )
-        actual_ids = re.findall(r'<section class="about-section" aria-labelledby="([^"]+)"', page)
+        actual_ids = re.findall(r'<section class="about-section(?: about-publications)?" aria-labelledby="([^"]+)"', page)
         self.assertEqual(tuple(actual_ids), section_ids)
         for section_id in section_ids:
             with self.subTest(section_id=section_id):
                 self.assertIn(f'id="{section_id}"', page)
 
-        self.assertEqual(page.count('class="about-section"'), len(section_ids))
+        self.assertEqual(page.count('class="about-section"'), len(section_ids) - 1)
+        self.assertIn('class="about-section about-publications" aria-labelledby="selected-publications"', page)
         self.assertEqual(page.count('class="about-section-label"'), len(section_ids))
         self.assertEqual(page.count('class="about-section-content"'), len(section_ids))
 

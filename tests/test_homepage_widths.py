@@ -48,7 +48,8 @@ class HomepageWidths(unittest.TestCase):
             const left = Number(frame.width) >= 1160 ? hero.left + hero.width * .25 : hero.left;
             for (const el of doc.querySelectorAll('.about-section-content,.about-research-grid,.featured-papers,.news')) {
               const r = el.getBoundingClientRect();
-              if (Math.abs(r.left - left)>1 || Math.abs(r.right - hero.right)>1) errors.push(el.className);
+              const expectedLeft = el.closest('.about-publications') ? hero.left : left;
+              if (Math.abs(r.left - expectedLeft)>1 || Math.abs(r.right - hero.right)>1) errors.push(el.className);
             }
             for (const el of doc.querySelectorAll('.about-section-label')) {
               if (Math.abs(el.getBoundingClientRect().left - hero.left)>1) errors.push('heading');

@@ -7,7 +7,7 @@ subtitle: Research Scientist at ByteDance
 chinese_name: 张颢
 description: Hao Zhang is a Research Scientist at ByteDance studying how AI agents improve agent harnesses and data systems through experiments and reuse knowledge across tasks.
 keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 hero_title: Chasing *recursive self-improvement.*
 hero_intro: |
   I study how AI agents accumulate knowledge and improve their own capabilities over time. My current research interests span two complementary directions.
@@ -16,6 +16,7 @@ hero_intro: |
 
   In **context and memory for long-horizon agents**, I explore how agents accumulate and reuse knowledge across tasks and over time.
 
+hero_background: |
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.
 
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
@@ -63,11 +64,11 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <h2 class="about-section-label" id="highlights">Highlights &amp; Honors</h2>
 <div class="about-section-content" markdown="1">
 
-- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI. Publication venues include SIGMOD, PVLDB, ICDE, ATC, ICLR, COLM, EMNLP, TKDE, and *The VLDB Journal*.
-- **2× #1 World Records on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/)** — [**Declarative**, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) (over **3,000×** the previous #2) and [**Imperative**, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
-- **ByteDance Soaring Star Talent Program** <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
-- **Huawei TopMinds Talent Program (First Class)** <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span>
-- **Huawei Gold Award for Individual Excellence (Top 1%)** <span class="about-zh" lang="zh-Hans">个人金牌</span>
+- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in database systems and AI.
+- **2× World Records** on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) — [Declarative, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) and [Imperative, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
+- ByteDance Soaring Star Talent Program <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
+- Huawei TopMinds Talent Program (First Class) <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span>
+- Huawei Gold Award for Individual Excellence (Top 1%) <span class="about-zh" lang="zh-Hans">个人金牌</span>
 
 [Full experience &amp; honors →](/experience/)
 </div>
@@ -107,7 +108,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 </div>
 </section>
 
-<section class="about-section" aria-labelledby="selected-publications">
+<section class="about-section about-publications" aria-labelledby="selected-publications">
 <h2 class="about-section-label" id="selected-publications">Selected Publications</h2>
 <div class="about-section-content">
 {% include selected_publications.liquid %}

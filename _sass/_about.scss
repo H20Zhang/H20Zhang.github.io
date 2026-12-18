@@ -116,6 +116,14 @@
   }
 }
 
+.about-background {
+  margin-top: 1.3rem;
+
+  p {
+    color: color-mix(in srgb, var(--global-text-color) 80%, var(--global-text-color-light));
+  }
+}
+
 .about-hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -312,6 +320,11 @@
     margin-top: 0.55rem;
   }
 
+  // Separate research milestones from the three individual honors.
+  li:nth-child(3) {
+    margin-top: 1.2rem;
+  }
+
   a[href*="/2024-"], a[href*="/2025-"] {
     white-space: nowrap;
   }
@@ -348,6 +361,15 @@
     .about-section-content .about-research-area .about-research-papers {
       align-content: start;
     }
+  }
+}
+
+.about-section-content .about-research-papers a {
+  color: color-mix(in srgb, var(--global-text-color) 60%, var(--global-text-color-light));
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
   }
 }
 
@@ -396,6 +418,7 @@
 }
 
 .about-zh {
+  display: inline-block;
   margin-left: 0.25em;
   color: var(--global-text-color-light);
   font-size: 0.92em;
@@ -546,6 +569,14 @@
 }
 
 /* Selected publications with paper figures. */
+.about-publications {
+  display: block;
+
+  .about-section-label {
+    margin: 0 0 1.35rem;
+  }
+}
+
 .about-section-content .featured-papers {
   margin: 0 0 1.4rem;
   padding: 0;
@@ -554,7 +585,8 @@
 
 .about-section-content .featured-paper {
   display: grid;
-  grid-template-columns: minmax(0, min(38%, 400px)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  grid-template-rows: auto 1fr;
   column-gap: 1.4rem;
   align-items: start;
   margin: 0;
@@ -567,10 +599,10 @@
 }
 
 .about-section-content .featured-paper-title {
-  grid-column: 1 / -1;
   margin: 0 0 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-wrap: pretty;
   line-height: 1.45;
 
   a {
@@ -591,6 +623,7 @@
 
 .featured-paper-venue {
   display: inline-block;
+  font-family: var(--about-body);
   margin-right: 0.4rem;
   padding: 0.05rem 0.45rem;
   border-radius: 0.3rem;
@@ -604,6 +637,11 @@
 }
 
 .featured-paper-figure {
+  @media (min-width: 768px) {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+  }
+
   width: 100%;
   margin: 0.25rem 0 0;
 
@@ -816,6 +854,7 @@
 
   .about-section-content .featured-paper {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
   }
 
   .featured-paper-figure {

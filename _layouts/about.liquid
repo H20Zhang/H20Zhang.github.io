@@ -26,7 +26,12 @@ layout: default
           </p>
         </header>
 
-        <div class="about-intro">{{ page.hero_intro | markdownify }}</div>
+        <div class="about-intro">
+          {{ page.hero_intro | markdownify }}
+          {% if page.hero_background %}
+            <div class="about-background">{{ page.hero_background | markdownify }}</div>
+          {% endif %}
+        </div>
 
         {% if page.social %}
           <nav class="about-hero-links" aria-label="Academic and contact links">

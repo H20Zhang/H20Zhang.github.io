@@ -1,5 +1,7 @@
 ---
 ---
+{% assign venue_name = entry.booktitle | default: entry.journal | default: entry.school | strip_html | strip %}
+{% capture venue_hint %}{% if venue_name != blank %} title="{{ venue_name | escape }}"{% unless site.data.venues[entry.abbr].url %} tabindex="0"{% endunless %}{% endif %}{% endcapture %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -10,7 +12,7 @@
             {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
           <abbr
-            class="badge rounded w-100"
+            class="badge rounded w-100"{{ venue_hint }}
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}
@@ -22,7 +24,7 @@
             {% endif %}
           </abbr>
         {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
+          <abbr class="badge rounded w-100"{{ venue_hint }}>{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
     </div>
@@ -186,7 +188,12 @@
       {% capture periodical %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     {% endif %}
     <div class="periodical">
-      {{ periodical | strip }}{% if entry.project_role %}<span class="publication-role-badge">{{ entry.project_role }}</span>{% endif %}
+      {% if site.enable_publication_thumbnails and entry.abbr != blank and venue_name != blank and entrytype_text != '' and entry.location == nil and entry.additional_info == nil %}
+        <span class="venue-line">{{ entrytype | strip }}{% if entryyear != '' %},{{ entrymonth }}{{ entryyear }}{% endif %}{% if note_text != '' %} · {% endif %}</span>{{ note_text }}
+      {% else %}
+        {{ periodical | strip }}
+      {% endif %}
+      {% if entry.project_role %}<span class="publication-role-badge">{{ entry.project_role }}</span>{% endif %}
     </div>
 
     <!-- Links/Buttons -->

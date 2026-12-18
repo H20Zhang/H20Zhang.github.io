@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     yearLists.set(year, list);
   }
   const searchable = new Map(papers.map((paper) => [paper,
-    Array.from(paper.querySelectorAll(".title, .author, .periodical, .abstract"))
+    Array.from(paper.querySelectorAll(".abbr, .title, .author, .periodical, .abstract"))
       .map((node) => node.textContent).join(" ").replace(/\s+/g, " ").toLowerCase()
   ]));
   const controls = explorer.querySelector(".publication-view-controls");
@@ -92,7 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = byId.get(id) || document.getElementById(id);
     if (!target) return;
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const offset = document.getElementById("navbar")?.getBoundingClientRect().height || 72;
+      // The desktop sidebar does not cover the top of the reading column.
+      const offset = window.matchMedia("(min-width: 992px)").matches
+        ? 0
+        : document.getElementById("navbar")?.getBoundingClientRect().height || 72;
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset - 20, behavior: "auto" });
     }));
   }

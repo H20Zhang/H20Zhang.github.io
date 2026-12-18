@@ -17,15 +17,17 @@
       <div class="cv-entry-grid">
         <div class="cv-entry-date">
           {% if start_year %}<span>{{ start_year }} — {{ end_year }}</span>{% endif %}
-          {% if entry.location %}<span class="cv-entry-location">{{ entry.location }}</span>{% endif %}
         </div>
         <div class="cv-entry-content">
-          {% if entry.url %}
-            <p class="cv-entry-title"><a href="{{ entry.url }}">{{ position_title }}</a></p>
-          {% elsif position_title %}
-            <p class="cv-entry-title">{{ position_title }}</p>
+          {% assign heading = company_name | default: position_title %}
+          {% if heading %}
+            <p class="cv-entry-title">{% if entry.url %}<a href="{{ entry.url }}">{{ heading }}</a>{% else %}{{ heading }}{% endif %}</p>
           {% endif %}
-          {% if company_name %}<p class="cv-entry-subtitle">{{ company_name }}</p>{% endif %}
+          {% if entry.location or company_name and position_title %}
+            <p class="cv-entry-subtitle">
+              {% if company_name and position_title %}{{ position_title }}{% if entry.location %} · {% endif %}{% endif %}{{ entry.location }}
+            </p>
+          {% endif %}
           {% if entry.summary %}
             <p class="cv-entry-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
           {% endif %}

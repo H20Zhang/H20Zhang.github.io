@@ -32,7 +32,7 @@ layout: default
         </a>
       {% endif %}
     </h1>
-    {% if page.description %}
+    {% if page.description and page.hide_description != true %}
       <p class="post-description">{{ page.description }}</p>
     {% endif %}
   </header>
@@ -83,7 +83,7 @@ layout: default
         {% assign combined_experience = exp | concat: vol %}
         {% if combined_experience.size > 0 %}
           <section class="cv-section" aria-labelledby="experience">
-            <h2 class="cv-section-title" id="experience">Experience</h2>
+            <h2 class="{% if page.title == 'Experience' %}sr-only{% else %}cv-section-title{% endif %}" id="experience">Experience</h2>
             {% assign entries = combined_experience %}
             {% include cv/experience.liquid %}
           </section>

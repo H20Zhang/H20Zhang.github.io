@@ -279,22 +279,6 @@
       padding-bottom: 0;
     }
 
-    // Keep the full venue searchable and readable by assistive technology.
-    .venue-line {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .abbr:focus-within + .col-sm-10 .venue-line {
-      width: auto;
-      height: auto;
-      position: static;
-      clip-path: none;
-    }
-
     .links {
       gap: 0.15rem 0.9rem;
       margin-top: 0.18rem;

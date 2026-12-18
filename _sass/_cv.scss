@@ -254,7 +254,7 @@ ul.timeline li::before {
     margin: 0 0 1.1rem;
     color: var(--global-text-color);
     font-family: var(--global-display-font);
-    font-size: 1.35rem;
+    font-size: var(--section-title-size);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.3;
@@ -292,6 +292,10 @@ ul.timeline li::before {
     display: block;
     margin-top: 0.28rem;
     font-weight: 400;
+  }
+
+  .cv-section[aria-labelledby="experience"] .cv-entry-title {
+    font-size: 1.118rem;
   }
 
   .cv-entry-title {

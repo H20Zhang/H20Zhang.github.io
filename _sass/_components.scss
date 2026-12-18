@@ -275,7 +275,7 @@ ul.task-list input[type="checkbox"] {
 .research-thread-label {
   margin-bottom: 0.35rem;
   color: var(--global-section-accent-color);
-  font-size: 0.75rem;
+  font-size: var(--meta-size);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;

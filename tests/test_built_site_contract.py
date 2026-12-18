@@ -579,7 +579,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         )
         self.assertEqual(year_rule.get("grid-column"), "1")
         self.assertEqual(list_rule.get("grid-column"), "2")
-        self.assertEqual(year_rule.get("font-size"), ".75rem")
+        self.assertEqual(year_rule.get("font-size"), ".882rem")
         self.assertEqual(year_rule.get("letter-spacing"), ".015em")
         self.assertEqual(year_rule.get("line-height"), "1.45")
         self.assertEqual(year_rule.get("margin"), "2.35rem 0 0")
@@ -880,19 +880,22 @@ class BuiltSiteContractTest(unittest.TestCase):
             "html": {"font-size": "17px"},
             ".post-description": {"font-size": ".94rem"},
             ".projects .systems-list .systems-group-label": {
-                "font-size": "1.35rem",
+                "font-size": "var(--section-title-size)",
                 "color": "var(--global-text-color)",
                 "font-family": "var(--global-display-font)",
             },
             ".projects .project-card-actions": {"font-size": ".84rem"},
-            ".research-thread-label": {"font-size": ".75rem"},
+            ".research-thread-label": {"font-size": "var(--meta-size)"},
             ".research-paper-venue": {"font-size": ".84rem"},
             ".research-paper-body": {"font-size": ".94rem"},
             ".cv-editorial .cv-section-title": {
-                "font-size": "1.35rem",
+                "font-size": "var(--section-title-size)",
                 "color": "var(--global-text-color)",
                 "font-family": "var(--global-display-font)",
             },
+            ".publications ol.bibliography li .abbr abbr": {"font-size": ".765rem"},
+            ".publications ol.bibliography li .title": {"font-size": "1rem"},
+            ".publications ol.bibliography li .author": {"font-size": ".912rem"},
             ".cv-editorial .cv-entry-date": {"font-size": ".84rem"},
             ".cv-editorial .cv-entry-highlights": {"font-size": ".94rem"},
             ".publications ol.bibliography li .links .btn": {

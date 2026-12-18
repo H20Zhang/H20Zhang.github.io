@@ -6,6 +6,12 @@
 
 :root {
   color-scheme: light;
+  // Responsive type scale for page titles, section headings and supporting text.
+  --page-title-size: clamp(2rem, 4vw, 2.47rem);
+  --section-title-size: clamp(1.295rem, 2.4vw, 1.412rem);
+  --article-title-size: clamp(2rem, 4vw, 2.824rem);
+  --article-section-size: clamp(1.295rem, 2.7vw, 1.647rem);
+  --meta-size: 0.825rem;
   --global-body-font: "Inter", Roboto, system-ui, sans-serif;
   --global-display-font: "Source Serif 4", Georgia, "Times New Roman", serif;
   --global-bg-color: #{v.$paper-cream-light};

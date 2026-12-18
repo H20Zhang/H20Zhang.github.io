@@ -24,6 +24,7 @@
 
 .post-header .post-title,
 .blog-index .blog-header-bar h1 {
+  font-size: var(--page-title-size);
   color: var(--global-text-color);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -31,12 +32,12 @@
 
 .post article > h2,
 .post .system-research > h2 {
+  font-size: var(--article-section-size);
   font-weight: 400;
   letter-spacing: -0.02em;
 }
 
 .essay-page .essay-title {
-  font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -116,7 +117,7 @@
     padding-bottom: 0.55rem;
     border-bottom: 1.5px solid var(--global-divider-color);
     color: var(--global-section-accent-color);
-    font-size: 0.76rem;
+    font-size: var(--meta-size);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -149,7 +150,7 @@
     font-family: var(--global-display-font);
     text-transform: none;
     letter-spacing: -0.025em;
-    font-size: 1.35rem;
+    font-size: var(--section-title-size);
     font-weight: 600;
     line-height: 1.4;
     padding-bottom: 0.6rem;
@@ -171,7 +172,7 @@
 
   .system-entry-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: clamp(1.176rem, 2.2vw, 1.295rem);
     line-height: 1.24;
     font-weight: 500;
   }
@@ -324,7 +325,7 @@
     align-items: baseline;
     gap: 0.42rem;
     color: var(--global-text-color-light);
-    font-size: 0.82rem;
+    font-size: var(--meta-size);
     white-space: nowrap;
 
     #publication-results {
@@ -381,7 +382,7 @@
       border: 0;
       background: transparent;
       color: var(--global-theme-color);
-      font-size: 0.78rem;
+      font-size: var(--meta-size);
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
@@ -409,7 +410,7 @@
       border-radius: 0.32rem;
       background: transparent;
       color: var(--global-text-color-light);
-      font-size: 0.81rem;
+      font-size: var(--meta-size);
       font-weight: 500;
       line-height: 1.35;
       transition: background-color 0.15s ease, color 0.15s ease;
@@ -460,7 +461,7 @@
   .research-area-count {
     margin-left: 0;
     color: var(--global-theme-color);
-    font-size: 0.76rem;
+    font-size: var(--meta-size);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -477,6 +478,15 @@
     .publication-search {
       flex-basis: auto;
       max-width: none;
+
+      #bibsearch.bibsearch-form-input {
+        font-size: 16px;
+        padding-right: 0.7rem;
+
+        &:not(:placeholder-shown) {
+          padding-right: 3.6rem;
+        }
+      }
     }
 
     .publication-toolbar-right {
@@ -563,7 +573,7 @@
   dt {
     margin: 0 0 0.28rem;
     color: var(--global-section-accent-color);
-    font-size: 0.72rem;
+    font-size: var(--meta-size);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -653,7 +663,7 @@ html[data-theme="dark"] .system-architecture-figure img {
 .system-page-sidebar-label {
   margin-bottom: 0.6rem;
   color: var(--global-section-accent-color);
-  font-size: 0.72rem;
+  font-size: var(--meta-size);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -806,7 +816,7 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
   margin-left: 0.48rem;
   vertical-align: 0.06em;
   font-style: normal;
-  font-size: 0.72rem;
+  font-size: var(--meta-size);
   font-weight: 600;
   line-height: 1.45;
   padding: 0.05rem 0.44rem;

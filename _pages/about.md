@@ -16,6 +16,8 @@ hero_intro: |
 
   **Context and Memory for Long-Horizon Agents.** I explore how agents accumulate, share, and reuse knowledge across tasks and over time.
 
+  **Agent Learning in Scalable Environments.** I plan to study how reinforcement learning across diverse environments can help agents generalize to new tasks.
+
 hero_background: |
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.
 

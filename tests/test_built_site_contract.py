@@ -223,13 +223,15 @@ class BuiltSiteContractTest(unittest.TestCase):
         paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
         self.assertNotIn("<li>", intro.group(1))
         self.assertEqual(visible_text(paragraphs[0]), "I study recursive self-improvement in multi-agent AI systems.")
-        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1] + paragraphs[2]), [
+        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', "".join(paragraphs[1:4])), [
             "Autonomous Research for Agent Harnesses and Data Systems.",
             "Context and Memory for Long-Horizon Agents.",
+            "Agent Learning in Scalable Environments.",
         ])
         for phrase in (
             "I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.",
             "I explore how agents accumulate, share, and reuse knowledge across tasks and over time.",
+            "I plan to study how reinforcement learning across diverse environments can help agents generalize to new tasks.",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

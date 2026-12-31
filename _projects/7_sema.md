@@ -55,7 +55,7 @@ SEMA makes semantic operators **first-class citizens** across parsing, logical o
 
 ## My role
 
-As **one of the project leads**, I helped define the research problem and design SEMA’s architecture, the `SemaSQL` language, the LLM-assisted logical optimizer, and the adaptive execution engine.
+As **project co-lead**, I was responsible for SEMA’s system architecture. I also helped define the research problem and design the `SemaSQL` language, the LLM-assisted logical optimizer, and the adaptive execution engine.
 
 ## Impact
 

@@ -96,7 +96,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/sema/">SEMA</a> <span class="about-item-subtitle">LLM-Powered Semantic Query Engine</span></h3>
-    <p>SEMA lets SQL queries combine structured data with natural-language text. Its optimizer and adaptive execution engine delivered <strong>2–10× speedups</strong> over three baselines across 26 semantic queries.</p>
+    <p>I co-led SEMA and designed its architecture for querying structured data and natural-language text together in SQL. SEMA achieved <strong>2–10× speedups</strong> over three baselines across 26 semantic queries.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/2_tqex/">TQEX @ Huawei</a> <span class="about-item-subtitle">Hardware-Portable Query Processing</span></h3>

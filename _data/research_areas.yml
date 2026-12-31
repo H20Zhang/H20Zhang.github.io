@@ -58,6 +58,24 @@
     - VLDB-25
     - ICDE-24-1
     - VLDB-18
+- id: hardware-acceleration
+  title: Hardware-Accelerated Data Systems
+  question: How can one query engine run across different accelerators?
+  highlights:
+    - key: SIGMOD-26-2
+      label: TQEX
+    - key: ICDE-27-2
+      label: Vora
+    - key: SIGMOD-25-2
+      label: TGraph
+    - key: VLDB-24
+      label: TenGraph
+  papers:
+    - ICDE-27-2
+    - SIGMOD-26-2
+    - SIGMOD-26-1
+    - SIGMOD-25-2
+    - VLDB-24
 - id: ai-data-systems
   title: AI-Powered Data Systems
   question: How can SQL queries reason over text and tables together?
@@ -97,21 +115,3 @@
     - DASFAA-17
     - Distributed-And-Parallel-Database-17
     - BigData-16
-- id: hardware-acceleration
-  title: Hardware-Accelerated Data Systems
-  question: How can one query engine run across different accelerators?
-  highlights:
-    - key: SIGMOD-26-2
-      label: TQEX
-    - key: ICDE-27-2
-      label: Vora
-    - key: SIGMOD-25-2
-      label: TGraph
-    - key: VLDB-24
-      label: TenGraph
-  papers:
-    - ICDE-27-2
-    - SIGMOD-26-2
-    - SIGMOD-26-1
-    - SIGMOD-25-2
-    - VLDB-24

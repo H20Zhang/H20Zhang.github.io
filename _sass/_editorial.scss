@@ -827,10 +827,11 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
   white-space: nowrap;
 }
 
-// The compact top bar uses the same links without their desktop icons.
+// Keep the mobile menu text-only and the theme switch icon-only.
 #navbar {
   .nav-icon,
-  .nav-initials {
+  .nav-initials,
+  #light-toggle .nav-label {
     display: none;
   }
 
@@ -875,33 +876,24 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
     }
   }
 
-  // Reserve only the icon strip. Showing labels must not reflow the article.
+  // The 69rem content container already supplies some margin on large
+  // screens. Reserve the rest of the 7rem gutter, down to a 4rem offset.
   :root {
-    --nav-rail: 4rem;
-    --nav-expanded: 12.25rem;
-    --nav-labels: 0;
+    --nav-rail: clamp(4rem, 83rem - 100vw, 7rem);
   }
 
   #navbar.navbar {
     position: fixed;
-    inset: 0 auto 0 0;
-    width: var(--nav-rail);
+    inset: 0 auto 0 max(0px, 50% - 43rem);
+    width: 8.75rem;
     height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 2.35rem 0.5rem 1.4rem;
-    border-bottom: 0;
-    border-right: 1px solid var(--global-divider-color);
-    background-color: var(--global-section-alt-color);
-    opacity: 1;
+    padding: 2.35rem 0 1.4rem 0.5rem;
+    border: 0;
+    background-color: transparent;
     z-index: 1030;
     align-items: stretch;
-
-    &:hover,
-    &:focus-within {
-      --nav-labels: 1;
-      width: var(--nav-expanded);
-    }
 
     > .container {
       display: flex;
@@ -913,39 +905,6 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
       min-height: 100%;
       padding: 0;
       margin: 0;
-    }
-
-    .nav-label {
-      white-space: nowrap;
-      opacity: var(--nav-labels);
-      min-width: 0;
-    }
-
-    .navbar-brand {
-      display: grid;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-      min-height: 2rem;
-      font-size: 1.06rem;
-      line-height: 1.25;
-      color: var(--global-text-color);
-
-      .nav-label,
-      .nav-initials {
-        grid-area: 1 / 1;
-      }
-
-      .nav-label {
-        padding-left: 0.85rem;
-      }
-
-      .nav-initials {
-        display: block;
-        text-align: center;
-        width: 3rem;
-        opacity: calc(1 - var(--nav-labels));
-      }
     }
 
     .navbar-collapse {
@@ -962,53 +921,89 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
     .navbar-nav {
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: flex-start;
       flex: 0 0 auto;
       width: 100%;
       margin: 0 !important;
-      gap: 0.3rem;
+      gap: 0.15rem;
     }
 
     .nav-icon {
       display: block;
-      flex: 0 0 1.25rem;
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.15rem;
+      height: 1.15rem;
     }
 
+    .navbar-brand,
     .nav-item .nav-link,
     #light-toggle {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      padding: 0 0 0 0.875rem;
-      gap: 0.875rem;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      width: 2.75rem;
       min-height: 2.75rem;
-      border-radius: 0.55rem;
       background-color: transparent;
       color: var(--global-text-color-light);
-      font-size: 0.92rem;
-      font-weight: 400;
+      font-size: 0.88rem;
       line-height: 1.4;
 
       &:hover,
       &:focus-visible {
         color: var(--global-text-color);
-        background-color: color-mix(in srgb, currentColor 6%, transparent);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--global-section-accent-color);
+        outline-offset: 2px;
+      }
+
+      // Keep the accessible name in the link. Only its own label appears.
+      .nav-label {
+        display: block;
+        position: absolute;
+        left: 100%;
+        padding: 0.28rem 0.42rem;
+        border-radius: 0.3rem;
+        background-color: var(--global-text-color);
+        color: var(--global-bg-color);
+        font: 400 0.75rem/1.4 var(--global-body-font);
+        letter-spacing: normal;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      &:hover .nav-label,
+      &:focus-visible .nav-label {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .navbar-brand {
+      font-size: 1.06rem;
+      color: var(--global-text-color);
+
+      .nav-initials {
+        display: block;
       }
     }
 
     .nav-item.active > .nav-link {
-      color: var(--global-theme-color);
-      background-color: color-mix(in srgb, currentColor 10%, transparent);
-      font-weight: 600;
-      box-shadow: none;
-    }
+      color: var(--global-section-accent-color);
+      font-weight: 500;
 
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--global-section-accent-color);
-      outline-offset: -2px;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 2px;
+        height: 1rem;
+        background-color: currentColor;
+      }
     }
 
     .sidebar-footer-item {
@@ -1017,36 +1012,54 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
     }
 
     #light-toggle {
-      width: 100%;
       transform: none;
       font-size: 1.05rem;
-
-      i {
-        width: 1.25rem;
-        text-align: center;
-      }
-
-      .nav-label {
-        font-size: 0.92rem;
-      }
-    }
-  }
-
-  // Touch-only tablets cannot hover to reveal link names.
-  @media (hover: none) and (pointer: coarse) {
-    :root {
-      --nav-rail: var(--nav-expanded);
-      --nav-labels: 1;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #navbar.navbar {
-      transition: width 160ms ease;
+    #navbar.navbar .nav-label {
+      transition: opacity 120ms ease;
+    }
+  }
 
-      .nav-label,
-      .nav-initials {
-        transition: opacity 120ms ease;
+  // Use the page margin as a text index on wide or touch-only screens.
+  @media (min-width: 1320px), (hover: none) and (pointer: coarse) {
+    #navbar.navbar {
+      padding-left: 2rem;
+
+      .nav-icon,
+      .navbar-brand .nav-initials,
+      #light-toggle .nav-label {
+        display: none;
+      }
+
+      .navbar-brand,
+      .nav-item .nav-link {
+        width: max-content;
+        min-width: 2.75rem;
+        justify-content: flex-start;
+
+        .nav-label {
+          position: static;
+          padding: 0;
+          background-color: transparent;
+          color: inherit;
+          font: inherit;
+          letter-spacing: inherit;
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      .nav-item.active > .nav-link::before {
+        left: -1.45rem;
+        width: 0.9rem;
+        height: 2px;
+      }
+
+      #light-toggle {
+        margin-left: -0.85rem;
       }
     }
   }

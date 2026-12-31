@@ -1108,8 +1108,10 @@ class BuiltSiteContractTest(unittest.TestCase):
         home_html = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertIn("is-home", home_html)
         self.assertEqual(compiled_css_rule(self.css, ".site-shell-main")["margin-left"], "var(--nav-rail)")
-        self.assertIn("#navbar.navbar:hover", self.css)
-        self.assertIn("#navbar.navbar:focus-within", self.css)
+        self.assertNotIn("#navbar.navbar:hover", self.css)
+        self.assertNotIn("#navbar.navbar:focus-within", self.css)
+        self.assertIn(".nav-link:hover .nav-label", self.css)
+        self.assertIn(".nav-link:focus-visible .nav-label", self.css)
         progress_js = (SITE / "assets" / "js" / "progress-bar.js").read_text(encoding="utf-8")
         self.assertIn("(min-width: 992px)", progress_js)
 

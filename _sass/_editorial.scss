@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Site-wide editorial system shared with the homepage: one canvas width
- * (`max_width` in _config.yml), serif display headings, unified component
+ * (`max_width` in _config.yml), system typography, unified component
  * surfaces, and a comfortable reading measure on wide screens.
  ******************************************************************************/
 
@@ -26,25 +26,25 @@
 .blog-index .blog-header-bar h1 {
   font-size: var(--page-title-size);
   color: var(--global-text-color);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
 .post article > h2,
 .post .system-research > h2 {
   font-size: var(--article-section-size);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .essay-page .essay-title {
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
 
 .essay-page .essay-article h2 {
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 

@@ -12,8 +12,9 @@
   --article-title-size: clamp(2rem, 4vw, 2.824rem);
   --article-section-size: clamp(1.295rem, 2.7vw, 1.647rem);
   --meta-size: 0.825rem;
-  --global-body-font: "Inter", Roboto, system-ui, sans-serif;
-  --global-display-font: "Source Serif 4", Georgia, "Times New Roman", serif;
+  // Prefer locally available UI faces so the first paint uses the final metrics.
+  --global-body-font: "OpenAI Sans", -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --global-display-font: var(--global-body-font);
   --global-bg-color: #{v.$paper-cream-light};
   --global-surface-color: #{v.$paper-cream-light};
   --global-section-alt-color: #{v.$paper-sand-light};

@@ -3,10 +3,8 @@
  ******************************************************************************/
 
 .about-page {
-  --about-display: "Source Serif 4", var(--global-display-font);
-  --about-body: "Inter", Roboto, system-ui, sans-serif;
   --about-meta: 0.825rem;
-  font-family: var(--about-body);
+  font-family: var(--global-body-font);
   --about-tint: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-bg-color));
   max-width: 61rem;
   margin: -0.25rem auto 0;
@@ -63,11 +61,11 @@
 
 .about-page .post-header .about-name {
   margin: 0;
-  font-family: var(--about-display);
-  font-size: clamp(56px, 5vw, 60px);
-  font-weight: 500;
+  font-family: var(--global-display-font);
+  font-size: clamp(52px, 4.75vw, 58px);
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   word-spacing: normal;
 }
 
@@ -76,10 +74,10 @@
   // The space in the markup supplies the rest of the gap between scripts.
   margin-inline-start: 0.12em;
   color: var(--global-text-color-light);
-  font-family: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", var(--global-body-font);
   font-size: 0.535em;
-  font-weight: inherit;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   vertical-align: 0.045em;
 }
 
@@ -87,7 +85,7 @@
   margin: 0.7rem 0 0;
   text-align: center;
   color: var(--global-text-color-light);
-  font-family: var(--about-display);
+  font-family: var(--global-display-font);
   font-size: clamp(0.98rem, 1.75vw, 1.12rem);
   font-weight: 400;
   line-height: 1.22;
@@ -277,7 +275,7 @@
 .about-section-label {
   margin: 0 0 1.15rem;
   color: var(--global-text-color);
-  font: 600 1.35rem / 1.2 var(--about-display);
+  font: 600 1.35rem / 1.2 var(--global-display-font);
   letter-spacing: -0.025em;
   text-wrap: balance;
 
@@ -396,7 +394,7 @@
 .about-section-content .about-research-area h3,
 .about-section-content .about-item-title {
   margin: 0 0 0.45rem;
-  font-family: var(--about-display);
+  font-family: var(--global-display-font);
   font-size: 1.12rem;
   font-weight: 550;
   letter-spacing: -0.015em;
@@ -409,8 +407,7 @@
   letter-spacing: -0.025em;
 }
 
-// Item titles share the direction-card heading; the trailing subtitle and role
-// stay in the body face so the system name carries the emphasis.
+// A smaller, lighter subtitle keeps the emphasis on the system name.
 .post article .about-systems-list .about-item-title a {
   color: var(--global-theme-color);
   text-decoration: none;
@@ -423,7 +420,7 @@
 }
 
 .about-section-content .about-item-title .about-item-subtitle {
-  font-family: var(--about-body);
+  font-family: var(--global-body-font);
   font-size: var(--about-meta);
   letter-spacing: 0;
 }
@@ -634,7 +631,7 @@
 
 .featured-paper-venue {
   display: inline-block;
-  font-family: var(--about-body);
+  font-family: var(--global-body-font);
   margin-right: 0.4rem;
   padding: 0.05rem 0.45rem;
   border-radius: 0.3rem;
@@ -779,11 +776,7 @@
   }
 
   .about-page .post-header .about-name {
-    font-size: clamp(28px, 8.6vw, 38px);
-  }
-
-  .about-chinese-name {
-    font-size: 0.56em;
+    font-size: clamp(25px, 8vw, 38px);
   }
 
   .about-intro,

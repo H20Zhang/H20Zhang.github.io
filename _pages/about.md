@@ -94,7 +94,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <ul class="about-systems-list">
   <li>
     <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Autonomous Research Platform</span></h3>
-    <p>Teams of agents run controlled experiments to measure how changes to memory, tools, or skills affect accuracy, latency, and cost.</p>
+    <p>I founded and lead AutoIA, which enables teams of AI agents to improve their own harnesses. <strong>Volcano Engine ContextSearch</strong> uses AutoIA to test and refine retrieval strategies through controlled experiments.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database</span></h3>

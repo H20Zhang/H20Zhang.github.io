@@ -64,7 +64,7 @@ class ProjectAttributionContractTest(unittest.TestCase):
         self.assertNotIn("Harness evolution (longer term)", detail)
         self.assertNotIn("not a claim", detail)
         self.assertIn("manage context, build tools, and develop reusable skills", catalog)
-        self.assertIn("changes to memory, tools, or skills", homepage)
+        self.assertIn("teams of AI agents to improve their own harnesses", homepage)
         for page in (homepage, catalog):
             self.assertIn("controlled experiments", page)
 

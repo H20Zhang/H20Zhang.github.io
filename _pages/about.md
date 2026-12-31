@@ -3,7 +3,7 @@ layout: about
 title: About
 seo_title: Hao Zhang — RSI for Agent Harnesses and Data Systems | Context & Memory for Long-Horizon Agents
 permalink: /
-subtitle: Senior Research Scientist at ByteDance
+subtitle: Senior&nbsp;Research&nbsp;Scientist at&nbsp;ByteDance
 chinese_name: 张颢
 description: Hao Zhang is a Senior Research Scientist at ByteDance studying how AI agents improve agent harnesses and data systems through experiments and reuse knowledge across tasks.
 keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
@@ -64,7 +64,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <h2 class="about-section-label" id="highlights">Highlights &amp; Honors</h2>
 <div class="about-section-content" markdown="1">
 
-- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count }} research papers** in AI, Databases, and Systems, including work at ICLR, COLM, EMNLP, SIGMOD, VLDB, ICDE, and ATC.
+- **{% assign paper_count = 0 %}{% for area in site.data.research_areas %}{% assign paper_count = paper_count | plus: area.papers.size %}{% endfor %}{{ paper_count | divided_by: 10 | times: 10 }}+ research papers** in AI, Databases, and Systems, including work at ICLR, COLM, EMNLP, SIGMOD, VLDB, ICDE, and ATC.
 - **2× World Records** on [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) — [Declarative, 2024](https://ldbcouncil.org/benchmarks/snb/interactive/2024-09-16-graph-engine-service-sf300/) and [Imperative, 2025](https://ldbcouncil.org/benchmarks/snb/interactive/2025-12-01-graph-engine-service-sf300/).
 - ByteDance Soaring Star Talent Program <span class="about-zh" lang="zh-Hans">筋斗云人才计划</span>
 - Huawei TopMinds Talent Program (First Class) <span class="about-zh" lang="zh-Hans">天才少年计划 · 最高档</span>

@@ -75,7 +75,7 @@ class HomepageWidths(unittest.TestCase):
                 if (!visible(link) || (!textMode && navLinks.some(other => other !== link && visible(other))))
                   errors.push('label isolation: ' + name);
                 if (hint.left < rail.left || hint.right > rail.right || hint.right >= hero.left)
-                  errors.push('clipped label: ' + name);
+                  errors.push('clipped label: ' + name + ' (' + hint.right + ' > ' + Math.min(rail.right, hero.left) + ')');
                 const after = rect('.about-hero');
                 if (Math.abs(after.left - hero.left) > 1 || Math.abs(after.width - hero.width) > 1 ||
                     Math.abs(rect('#navbar').width - rail.width) > 1)

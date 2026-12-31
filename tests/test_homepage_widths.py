@@ -51,18 +51,29 @@ class HomepageWidths(unittest.TestCase):
             const style = el => doc.defaultView.getComputedStyle(el);
             const label = link => link.querySelector('.nav-label');
             const visible = link => style(label(link)).opacity === '1';
-            if (Number(frame.width) >= 992) {
+            const desktop = Number(frame.width) >= 992;
+            const menu = doc.getElementById('navbarNav');
+            if (!desktop) menu.classList.add('show');
+            const active = doc.querySelector('#navbar .nav-item.active > .nav-link');
+            const marker = doc.defaultView.getComputedStyle(active, '::before');
+            const box = active.getBoundingClientRect();
+            const markLeft = box.left + parseFloat(marker.left);
+            const activeIcon = active.querySelector('.nav-icon').getBoundingClientRect();
+            const content = activeIcon.width ? activeIcon : label(active).getBoundingClientRect();
+            if (marker.width !== '2px' || marker.height !== style(doc.documentElement).fontSize ||
+                marker.backgroundColor !== style(active).color || style(active).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+                markLeft < 0 || markLeft + 2 >= content.left ||
+                Math.abs(parseFloat(marker.top) + parseFloat(marker.height) / 2 - box.height / 2) > 1)
+              errors.push('active navigation marker');
+            if (!desktop) menu.classList.remove('show');
+            if (desktop) {
               const main = rect('.site-shell-main');
               const touch = doc.defaultView.matchMedia('(hover: none) and (pointer: coarse)').matches;
               const textMode = Number(frame.width) >= 1320 || touch;
-              const active = doc.querySelector('#navbar .nav-item.active > .nav-link');
-              const marker = doc.defaultView.getComputedStyle(active, '::before');
               if (Math.abs(rect('#progress').left - main.left) > 1 || rail.right > hero.left)
                 errors.push('sidebar offset');
-              if (style(doc.querySelector('#navbar')).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
-                  style(active).backgroundColor !== 'rgba(0, 0, 0, 0)' ||
-                  (textMode ? marker.height : marker.width) !== '2px')
-                errors.push('sidebar accent');
+              if (style(doc.querySelector('#navbar')).backgroundColor !== 'rgba(0, 0, 0, 0)')
+                errors.push('sidebar background');
               if (textMode ? icon.width !== 0 : icon.width < 16 || icon.right > rail.right)
                 errors.push('sidebar icon');
               for (const link of navLinks) {

@@ -847,6 +847,10 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
 
     .navbar-nav {
       gap: 0.15rem;
+
+      .nav-link {
+        padding-left: 0.8rem;
+      }
     }
 
     .sidebar-footer-item {
@@ -993,20 +997,6 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
       }
     }
 
-    .nav-item.active > .nav-link {
-      color: var(--global-section-accent-color);
-      font-weight: 500;
-
-      &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        width: 2px;
-        height: 1rem;
-        background-color: currentColor;
-      }
-    }
-
     .sidebar-footer-item {
       margin-top: auto;
       padding-top: 0.75rem;
@@ -1027,6 +1017,7 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
   // Use the page margin as a text index on wide or touch-only screens.
   @media (min-width: 1320px), (hover: none) and (pointer: coarse) {
     #navbar.navbar {
+      --nav-marker-left: -0.8rem;
       padding-left: 2rem;
 
       .nav-icon,
@@ -1051,12 +1042,6 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
           opacity: 1;
           pointer-events: auto;
         }
-      }
-
-      .nav-item.active > .nav-link::before {
-        left: -1.45rem;
-        width: 0.9rem;
-        height: 2px;
       }
 
       #light-toggle {
@@ -1097,6 +1082,24 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
 
   .system-page-sidebar {
     top: 2rem;
+  }
+}
+
+// The current page has the same marker in the menu, icon rail and text index.
+#navbar.navbar .nav-item.active > .nav-link {
+  position: relative;
+  color: var(--global-section-accent-color);
+  background-color: transparent;
+  font-weight: 500;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: var(--nav-marker-left, 0);
+    top: calc(50% - 0.5rem);
+    width: 2px;
+    height: 1rem;
+    background-color: currentColor;
   }
 }
 

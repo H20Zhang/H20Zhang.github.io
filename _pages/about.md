@@ -87,20 +87,20 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 
 <ul class="about-systems-list">
   <li>
-    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Autonomous Research on Agent Harnesses · Project founder &amp; lead</span></h3>
-    <p>AutoIA enables teams of agents to conduct autonomous research on agent harnesses. They propose changes to memory, tools, or skills, design and run controlled experiments, and use the results to decide what to test next.</p>
+    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Self-Evolving Agent Harnesses</span></h3>
+    <p>I founded and lead AutoIA. Teams of agents propose changes to their memory, tools, and skills, run controlled experiments, and use the results to decide what to try next.</p>
   </li>
   <li>
-    <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database · Architecture &amp; query engine</span></h3>
-    <p>A production graph database supporting hundreds of billions of edges and high-performance, real-time graph queries. Achieved audited <strong>#1 LDBC SNB Interactive results on both tracks</strong>.</p>
+    <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database</span></h3>
+    <p>I designed the architecture of GES and built its factorized query engine from scratch. GES supports graphs with hundreds of billions of edges and earned audited <strong>#1 rankings on both LDBC SNB Interactive tracks</strong> (Declarative in 2024 and Imperative in 2025).</p>
   </li>
   <li>
-    <h3 class="about-item-title"><a href="/projects/sema/">SEMA</a> <span class="about-item-subtitle">LLM-Powered Databases</span></h3>
-    <p>Brings LLM reasoning into databases, enabling SQL to analyze structured data alongside natural-language content. Achieves <strong>2–10× speedups</strong> on evaluated semantic-query workloads.</p>
+    <h3 class="about-item-title"><a href="/projects/sema/">SEMA</a> <span class="about-item-subtitle">LLM-Powered Semantic Query Engine</span></h3>
+    <p>SEMA lets SQL queries combine structured data with natural-language text. Its optimizer and adaptive execution engine delivered <strong>2–10× speedups</strong> over three baselines across 26 semantic queries.</p>
   </li>
   <li>
-    <h3 class="about-item-title"><a href="/projects/2_tqex/">TQEX @ Huawei</a> <span class="about-item-subtitle">Hardware-Portable Database Acceleration · Led research line</span></h3>
-    <p>Accelerates SQL analytics across NVIDIA and AMD GPUs and Apple chips through portable tensor execution. Achieves <strong>12.2× speedup over DuckDB and 22.7× over HeavyDB</strong> on supported TPC-H SF100 queries.</p>
+    <h3 class="about-item-title"><a href="/projects/2_tqex/">TQEX @ Huawei</a> <span class="about-item-subtitle">Hardware-Portable Query Processing</span></h3>
+    <p>I led the research behind TQEX, which runs SQL analytics on NVIDIA GPUs, AMD GPUs, and Apple silicon using tensor operations. On supported TPC-H SF100 queries, TQEX achieved a <strong>12.2× speedup over DuckDB and 22.7× over HeavyDB</strong>.</p>
   </li>
 </ul>
 

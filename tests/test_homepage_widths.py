@@ -51,6 +51,13 @@ class HomepageWidths(unittest.TestCase):
               const expectedLeft = el.closest('.about-publications') ? hero.left : left;
               if (Math.abs(r.left - expectedLeft)>1 || Math.abs(r.right - hero.right)>1) errors.push(el.className);
             }
+            const areas = doc.querySelectorAll('.about-research-area');
+            const question = rect('.about-research-area--question');
+            const grid = rect('.about-research-grid');
+            if (Math.abs(question.left - grid.left) > 1 || Math.abs(question.right - grid.right) > 1 ||
+                question.top < areas[1].getBoundingClientRect().bottom ||
+                question.bottom > areas[3].getBoundingClientRect().top)
+              errors.push('standalone research question');
             for (const el of doc.querySelectorAll('.about-section-label')) {
               if (Math.abs(el.getBoundingClientRect().left - hero.left)>1) errors.push('heading');
             }

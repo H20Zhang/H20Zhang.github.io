@@ -185,7 +185,7 @@ class BuiltSiteContractTest(unittest.TestCase):
     def test_homepage_schema_identifies_hao_zhang(self):
         self.assertEqual(
             self.homepage.title,
-            "Hao Zhang — Autonomous Research | Context & Memory for Long-Horizon Agents",
+            "Hao Zhang — Recursive Self-Improvement in Multi-Agent AI Systems",
         )
         self.assertEqual(len(self.homepage.json_ld), 1)
 
@@ -200,7 +200,9 @@ class BuiltSiteContractTest(unittest.TestCase):
         person = nodes_by_type["Person"]
         self.assertEqual(person["@id"], PERSON_ID)
         self.assertEqual(set(person["alternateName"]), {"张颢", "H20Zhang"})
-        self.assertIn("Recursive self-improvement for agent harnesses and data systems", person["knowsAbout"])
+        self.assertIn("Recursive self-improvement in multi-agent AI systems", person["knowsAbout"])
+        self.assertIn("Autonomous research for agent harnesses and data systems", person["knowsAbout"])
+        self.assertIn("Agent learning in scalable environments", person["knowsAbout"])
         self.assertIn("Context and memory for long-horizon agents", person["knowsAbout"])
         self.assertEqual(person["worksFor"]["name"], "ByteDance")
         self.assertEqual(set(person["sameAs"]), IDENTITY_URLS)
@@ -235,13 +237,16 @@ class BuiltSiteContractTest(unittest.TestCase):
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)
-        self.assertIn("GES", intro_text)
+        self.assertIn("Previously at Huawei, I led multiple teams in data infrastructure research and engineering.", intro_text)
+        self.assertNotIn("GES", intro_text)
         self.assertNotIn("AutoIA", intro_text)
 
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
             "I founded and lead AutoIA (Automated Intelligence Architecture Platform)",
-            "enabling AI agents to evolve their own harnesses through autonomous experimentation",
+            "autonomously research and improve the very systems that underpin their own intelligence",
+            "alternative designs for context management, memory, tools, and skills",
+            "whether the systems agents develop can, in turn, make them better researchers",
             "extensible semantic data infrastructure",
             "Volcano Engine ContextSearch",
         ):
@@ -255,21 +260,28 @@ class BuiltSiteContractTest(unittest.TestCase):
         directions = homepage_section(html, "research-directions")
         headings = [visible_text(h) for h in re.findall(r"<h3[^>]*>(.*?)</h3>", directions, re.DOTALL)]
 
-        # The homepage and /publications/ share _data/research_areas.yml, so
-        # direction titles, order, and paper counts agree on both pages.
+        # Only topics with papers belong to the shared publications index.
         data = (ROOT / "_data" / "research_areas.yml").read_text(encoding="utf-8")
         blocks = re.split(r"(?m)^- id: ", data)[1:]
         expected_headings = [re.search(r"(?m)^  title: (.+)$", b).group(1) for b in blocks]
         self.assertEqual(len(expected_headings), 6)
         paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
         self.assertIn(f"{paper_count // 10 * 10}+ research papers", visible_text(homepage_section(html, "highlights")))
-        self.assertEqual(headings, ["Autonomous Research", *expected_headings[1:]])
-        self.assertEqual(headings[:2], [
+        current_topics = [
             "Autonomous Research",
             "Context & Memory for Long-Horizon Agents",
-        ])
+            "Agent Learning in Scalable Environments",
+        ]
+        self.assertEqual(headings, [*current_topics, *expected_headings[2:]])
         self.assertNotIn("about-research-keywords", directions)
-        self.assertIn("How can teams of AI agents use experiments to improve agent harnesses and data systems?", visible_text(directions))
+        self.assertIn("How can agents improve the systems that enable their own research?", visible_text(directions))
+        self.assertIn("How can agents accumulate and reuse knowledge across tasks and over time?", visible_text(directions))
+        questions = re.findall(r'<div class="about-research-area about-research-area--question">(.*?)</div>', directions, re.DOTALL)
+        self.assertEqual(len(questions), 1)
+        self.assertIn(current_topics[2], visible_text(questions[0]))
+        self.assertIn("How can agents acquire generalizable capabilities through large-scale interaction and feedback?", visible_text(questions[0]))
+        self.assertNotIn("<a ", questions[0])
+        self.assertNotIn("<ul", questions[0])
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()
@@ -752,11 +764,11 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertNotIn("Huawei-era systems", highlights)
         self.assertNotIn("UBASE", highlights)
         for claim in (
-            "Self-Evolving Agent Harnesses",
+            "Autonomous Research Platform",
             "Large-Scale Graph Database",
             "LLM-Powered Semantic Query Engine",
             "Hardware-Portable Query Processing",
-            "I founded and lead AutoIA",
+            "controlled experiments to measure how changes to memory, tools, or skills affect accuracy, latency, and cost",
             "built its factorized query engine from scratch",
             "hundreds of billions of edges",
             "#1 rankings on both LDBC SNB Interactive tracks",

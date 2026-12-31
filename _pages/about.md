@@ -1,12 +1,12 @@
 ---
 layout: about
 title: About
-seo_title: Hao Zhang — Autonomous Research | Context & Memory for Long-Horizon Agents
+seo_title: Hao Zhang — Recursive Self-Improvement in Multi-Agent AI Systems
 permalink: /
 subtitle: Senior&nbsp;Research&nbsp;Scientist at&nbsp;ByteDance
 chinese_name: 张颢
-description: Hao Zhang is a Senior Research Scientist at ByteDance working on autonomous research, agent harnesses, data systems, and memory for long-horizon agents.
-keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, autonomous research, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
+description: Hao Zhang studies recursive self-improvement in multi-agent AI systems at ByteDance, focusing on autonomous research, agent memory, and reinforcement learning.
+keywords: Hao Zhang, ByteDance, recursive self-improvement, multi-agent AI systems, agent harnesses, autonomous research, reinforcement learning, scalable environments, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
 last_modified_at: 2026-12-31
 hero_title: Chasing *recursive self-improvement.*
 hero_intro: |
@@ -19,12 +19,18 @@ hero_intro: |
   **Agent Learning in Scalable Environments.** I study how reinforcement learning across diverse environments can help agents generalize to new tasks.
 
 hero_background: |
-  Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.
+  Previously at Huawei, I led multiple teams in data infrastructure research and engineering.
 
   I received my Ph.D. from The Chinese University of Hong Kong (CUHK), advised by [Prof. Jeffrey Xu Yu](https://www.se.cuhk.edu.hk/people/academic-staff/prof-yu-xu-jeffrey/) and [Prof. Hong Cheng](https://www.se.cuhk.edu.hk/people/academic-staff/prof-cheng-hong/).
 
 hero_connect: |
   **Connect & Internships** I welcome collaborations and am recruiting research interns at ByteDance in Shenzhen. Email zhanghaowuda12 [at] gmail [dot] com. For internships, include `[Intern]` in the subject line.
+
+# Questions without papers appear on the homepage only.
+research_questions:
+  - after: agentic-systems
+    title: Agent Learning in Scalable Environments
+    question: How can agents acquire generalizable capabilities through large-scale interaction and feedback?
 
 profile:
   align: right
@@ -52,9 +58,11 @@ latest_posts:
 
 <h3 class="about-item-title">AutoIA @ ByteDance — A Platform for Autonomous Research</h3>
 
-I founded and lead **AutoIA** (Automated Intelligence Architecture Platform) at ByteDance. Our current focus is enabling AI agents to evolve their own harnesses through autonomous experimentation.
+I founded and lead **AutoIA** (Automated Intelligence Architecture Platform) at ByteDance. Our goal is to enable teams of AI agents to autonomously research and improve the very systems that underpin their own intelligence.
 
-At the core of AutoIA is an **extensible semantic data infrastructure** that makes agent harnesses programmable, observable, and amenable to systematic optimization. AutoIA also provides integrated support for profiling, verification, and autonomous experimentation.
+At its core is an **extensible semantic data infrastructure** that enables agents to systematically explore alternative designs for context management, memory, tools, and skills.
+
+A central research question is whether the systems agents develop can, in turn, make them better researchers.
 
 AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
@@ -89,8 +97,8 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 
 <ul class="about-systems-list">
   <li>
-    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Self-Evolving Agent Harnesses</span></h3>
-    <p>I founded and lead AutoIA, a platform where teams of agents run controlled experiments to test changes to memory, tools, or skills.</p>
+    <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Autonomous Research Platform</span></h3>
+    <p>Teams of agents run controlled experiments to measure how changes to memory, tools, or skills affect accuracy, latency, and cost.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database</span></h3>

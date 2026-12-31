@@ -13,5 +13,12 @@
         <li class="about-research-all"><a href="/publications/#{{ area.id }}">{{ area.papers.size }} {% if area.papers.size == 1 %}paper{% else %}papers{% endif %} →</a></li>
       </ul>
     </div>
+    {% assign questions = page.research_questions | where: "after", area.id %}
+    {% for topic in questions %}
+      <div class="about-research-area about-research-area--question">
+        <h3>{{ topic.title | escape }}</h3>
+        <p>{{ topic.question | escape }}</p>
+      </div>
+    {% endfor %}
   {% endfor %}
 </div>

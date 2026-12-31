@@ -348,10 +348,14 @@
   }
 }
 
+.about-research-area--question {
+  grid-column: 1 / -1;
+}
+
 // Align each pair of cards by title, question and links.
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 768px) {
-    .about-research-area {
+    .about-research-area:not(.about-research-area--question) {
       display: grid;
       grid-row: span 3;
       grid-template-rows: subgrid;

@@ -53,6 +53,10 @@ SEMA makes semantic operators **first-class citizens** across parsing, logical o
 - **LLM-assisted logical optimization:** Compresses redundant natural-language expressions and deduces cheap relational filter constraints (such as non-null or domain predicates) to prune rows before invoking LLMs.
 - **Adaptive Query Execution (AQE):** Uses runtime statistics during execution to dynamically reorder predicates, fuse compatible semantic operators into single prompts, and batch requests—seeking a Pareto-efficient balance among latency, token cost, and accuracy.
 
+## My role
+
+As **one of the project leads**, I helped define the research problem and design SEMA’s architecture, the `SemaSQL` language, the LLM-assisted logical optimizer, and the adaptive execution engine.
+
 ## Impact
 
 Across 26 semantic queries spanning classification, summarization, text extraction, and ranking workloads, SEMA achieves **2–10× end-to-end speedups** over three evaluated baseline systems while maintaining competitive result quality.

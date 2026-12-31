@@ -239,8 +239,8 @@ class BuiltSiteContractTest(unittest.TestCase):
 
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
-            "AutoIA",
-            "acquire and manage context, use and build tools, and develop reusable skills",
+            "I founded and lead AutoIA (Automated Intelligence Architecture Platform)",
+            "autonomously design, evaluate, and improve their own harnesses",
             "programmable data engine",
             "Volcano Engine ContextSearch",
         ):

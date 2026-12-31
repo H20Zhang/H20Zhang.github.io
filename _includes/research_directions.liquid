@@ -1,24 +1,25 @@
 <div class="about-research-grid">
-  {% for area in site.data.research_areas %}
+  {% for group in page.research_groups %}
+    {% assign primary = site.data.research_areas | where: "id", group.topics.first | first %}
     <div class="about-research-area">
-      <h3>{{ area.short_title | default: area.title | escape }}</h3>
-      <p>{{ area.question }}</p>
-      <ul class="about-research-papers" aria-label="Selected work in {{ area.title | escape }}">
-        {% if area.project %}
-          <li><a href="{{ area.project.url }}">{{ area.project.label | escape }}</a></li>
-        {% endif %}
-        {% for paper in area.highlights limit: 3 %}
-          <li><a href="/publications/#{{ paper.key }}">{{ paper.label }}</a></li>
-        {% endfor %}
-        <li class="about-research-all"><a href="/publications/#{{ area.id }}">{{ area.papers.size }} {% if area.papers.size == 1 %}paper{% else %}papers{% endif %} →</a></li>
-      </ul>
+      <h3>{{ group.title | default: primary.short_title | default: primary.title | escape }}</h3>
+      <p>{{ group.question | default: primary.question | escape }}</p>
+      {% if group.topics %}
+        <div class="about-research-links">
+          {% for topic_id in group.topics %}
+            {% assign area = site.data.research_areas | where: "id", topic_id | first %}
+            <ul class="about-research-papers" aria-label="Selected work in {{ area.title | escape }}">
+              {% if area.project %}
+                <li><a href="{{ area.project.url }}">{{ area.project.label | escape }}</a></li>
+              {% endif %}
+              {% for paper in area.highlights limit: 3 %}
+                <li><a href="/publications/#{{ paper.key }}">{{ paper.label }}</a></li>
+              {% endfor %}
+              <li class="about-research-all"><a href="/publications/#{{ area.id }}">{{ area.papers.size }} {% if area.papers.size == 1 %}paper{% else %}papers{% endif %} →</a></li>
+            </ul>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
-    {% assign questions = page.research_questions | where: "after", area.id %}
-    {% for topic in questions %}
-      <div class="about-research-area about-research-area--question">
-        <h3>{{ topic.title | escape }}</h3>
-        <p>{{ topic.question | escape }}</p>
-      </div>
-    {% endfor %}
   {% endfor %}
 </div>

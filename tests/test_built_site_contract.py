@@ -256,25 +256,30 @@ class BuiltSiteContractTest(unittest.TestCase):
         # Only topics with papers belong to the shared publications index.
         data = (ROOT / "_data" / "research_areas.yml").read_text(encoding="utf-8")
         blocks = re.split(r"(?m)^- id: ", data)[1:]
-        expected_headings = [re.search(r"(?m)^  title: (.+)$", b).group(1) for b in blocks]
-        self.assertEqual(len(expected_headings), 6)
+        self.assertEqual(len(blocks), 6)
         paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
         self.assertIn(f"{paper_count // 10 * 10}+ research papers", visible_text(homepage_section(html, "highlights")))
-        current_topics = [
+        self.assertEqual(headings, [
             "Autonomous Research",
             "Context & Memory for Long-Horizon Agents",
             "Agent Learning in Scalable Environments",
-        ]
-        self.assertEqual(headings, [*current_topics, *expected_headings[2:]])
+            "AI-Powered Data Systems",
+            "Scalable Retrieval Systems",
+            "Distributed & Hardware-Accelerated Data Systems",
+        ])
         self.assertNotIn("about-research-keywords", directions)
-        self.assertIn("How can agents improve the systems that enable their own research?", visible_text(directions))
-        self.assertIn("How can agents accumulate and reuse knowledge across tasks and over time?", visible_text(directions))
-        questions = re.findall(r'<div class="about-research-area about-research-area--question">(.*?)</div>', directions, re.DOTALL)
-        self.assertEqual(len(questions), 1)
-        self.assertIn(current_topics[2], visible_text(questions[0]))
-        self.assertIn("How can agents acquire generalizable capabilities through large-scale interaction and feedback?", visible_text(questions[0]))
-        self.assertNotIn("<a ", questions[0])
-        self.assertNotIn("<ul", questions[0])
+        areas = directions.split('<div class="about-research-area">')[1:]
+        self.assertEqual(len(areas), 6)
+        self.assertIn("How can agents improve the systems that enable their own research?", visible_text(areas[0]))
+        self.assertIn("How can agents accumulate and reuse knowledge across tasks and over time?", visible_text(areas[1]))
+        self.assertIn("How can agents acquire generalizable capabilities through large-scale interaction and feedback?", visible_text(areas[2]))
+        self.assertNotIn("<a ", areas[2])
+        self.assertNotIn("<ul", areas[2])
+        self.assertIn("How can query engines reduce data movement across machines and accelerators?", visible_text(areas[5]))
+        self.assertIn('href="/publications/#scalable-systems"', areas[5])
+        self.assertIn('href="/publications/#hardware-acceleration"', areas[5])
+        self.assertIn('href="/publications/#SIGMOD-22-1">SeccoSQL</a>', areas[5])
+        self.assertIn('href="/publications/#SIGMOD-26-2">TQEX</a>', areas[5])
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()
@@ -288,14 +293,15 @@ class BuiltSiteContractTest(unittest.TestCase):
                     rf'data-research-area="{area_id}">[^<]*<span class="research-area-count">{count}</span>',
                 )
 
-        areas = re.findall(r'<div class="about-research-area">(.*?)</div>', directions, re.DOTALL)
-        self.assertEqual(len(areas), 6)
-        for area in areas:
+        for area, count in zip(areas, [1, 1, 0, 1, 1, 2]):
             with self.subTest(area=visible_text(area)[:40]):
                 self.assertEqual(area.count("<p>"), 1)
-                self.assertLessEqual(area.count("<li>"), 3)
-                self.assertIn('<li class="about-research-all">', area)
-        rsi = areas[expected_headings.index("Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems")]
+                groups = re.findall(r'<ul class="about-research-papers"[^>]*>(.*?)</ul>', area, re.DOTALL)
+                self.assertEqual(len(groups), count)
+                for links in groups:
+                    self.assertLessEqual(links.count("<li>"), 3)
+                    self.assertIn('<li class="about-research-all">', links)
+        rsi = areas[0]
         self.assertIn('href="/projects/1_autoia/">AutoIA</a>', rsi)
         self.assertIn('href="/publications/#Arxiv-26-3">AdaMM</a>', rsi)
 

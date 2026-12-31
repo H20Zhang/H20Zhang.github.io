@@ -24,11 +24,17 @@ hero_background: |
 hero_connect: |
   **Connect & Internships** I welcome collaborations and am recruiting research interns at ByteDance in Shenzhen. Email zhanghaowuda12 [at] gmail [dot] com. For internships, include `[Intern]` in the subject line.
 
-# Questions without papers appear on the homepage only.
-research_questions:
-  - after: agentic-systems
-    title: Agent Learning in Scalable Environments
+# Each homepage area may point to zero or more publication topics.
+research_groups:
+  - topics: [data-systems-rsi]
+  - topics: [agentic-systems]
+  - title: Agent Learning in Scalable Environments
     question: How can agents acquire generalizable capabilities through large-scale interaction and feedback?
+  - topics: [ai-data-systems]
+  - topics: [scalable-retrieval]
+  - title: Distributed & Hardware-Accelerated Data Systems
+    question: How can query engines reduce data movement across machines and accelerators?
+    topics: [scalable-systems, hardware-acceleration]
 
 profile:
   align: right

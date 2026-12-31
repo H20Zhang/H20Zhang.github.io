@@ -51,13 +51,19 @@ class HomepageWidths(unittest.TestCase):
               const expectedLeft = el.closest('.about-publications') ? hero.left : left;
               if (Math.abs(r.left - expectedLeft)>1 || Math.abs(r.right - hero.right)>1) errors.push(el.className);
             }
-            const areas = doc.querySelectorAll('.about-research-area');
-            const question = rect('.about-research-area--question');
+            const areas = Array.from(doc.querySelectorAll('.about-research-area'), el => el.getBoundingClientRect());
             const grid = rect('.about-research-grid');
-            if (Math.abs(question.left - grid.left) > 1 || Math.abs(question.right - grid.right) > 1 ||
-                question.top < areas[1].getBoundingClientRect().bottom ||
-                question.bottom > areas[3].getBoundingClientRect().top)
-              errors.push('standalone research question');
+            const cols = mobile ? 1 : 2;
+            if (areas.length !== 6) errors.push('research area count');
+            areas.forEach((area, i) => {
+              const start = areas[i - i % cols];
+              if (Math.abs(area.top - start.top) > 1 ||
+                  (i % cols === 0 && Math.abs(area.left - grid.left) > 1) ||
+                  (i % cols === cols - 1 && Math.abs(area.right - grid.right) > 1) ||
+                  (i % cols === 1 && area.left <= start.right) ||
+                  (i >= cols && area.top < areas[i - cols].bottom))
+                errors.push('research grid ' + i);
+            });
             for (const el of doc.querySelectorAll('.about-section-label')) {
               if (Math.abs(el.getBoundingClientRect().left - hero.left)>1) errors.push('heading');
             }

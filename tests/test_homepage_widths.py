@@ -1,4 +1,4 @@
-"""Check the built homepage at phone, tablet and desktop widths in Chrome."""
+"""Check the built homepage and Publications navigation at phone, tablet and desktop widths in Chrome."""
 import html
 import json
 from pathlib import Path
@@ -14,37 +14,39 @@ CHROME = shutil.which("google-chrome") or shutil.which("chromium")
 
 @unittest.skipUnless(CHROME, "Chrome is needed to measure layout")
 class HomepageWidths(unittest.TestCase):
-    def test_alignment(self):
-        source = (SITE / "index.html").read_text()
+    def local_page(self, path):
+        source = (SITE / path).read_text()
         # Use the compiled local styles, without running site scripts or fetching remote assets.
         css = "\n".join((SITE / path).read_text() for path in
                         re.findall(r'href="/(assets/[^"?]+\.css)', source) if (SITE / path).is_file())
         body = re.search(r'<body\b.*?</body>', source, re.S).group()
         body = re.sub(r'<script\b.*?</script>', '', body, flags=re.S)
-        page = """<!doctype html><meta charset="utf-8">
+        return """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>""" + css + "</style>" + body
+
+    def test_alignment(self):
         widths = (320, 360, 375, 390, 393, 414, 430, 600, 768, 991, 992, 1024, 1160,
                   1280, 1319, 1320, 1366, 1440, 1600, 1920)
-        frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
-                         for w in widths)
+        pages = (
+            ("/", "index.html", widths),
+            ("/publications/", "publications/index.html", (390, 1024, 1319, 1320, 1440)),
+        )
+        frames = []
+        for route, path, sizes in pages:
+            page = html.escape(self.local_page(path))
+            frames.extend(f'<iframe data-route="{route}" width="{w}" height="950" srcdoc="{page}"></iframe>'
+                          for w in sizes)
         check = """
         <script>
         window.onload = () => {
           const results = Array.from(document.querySelectorAll('iframe'), frame => {
             const doc = frame.contentDocument;
             const rect = s => doc.querySelector(s).getBoundingClientRect();
-            const hero = rect('.about-hero');
-            const photo = rect('.about-hero-profile img');
-            const name = rect('.about-name');
-            const chinese = rect('.about-chinese-name');
-            const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
-                                     a => Math.round(a.getBoundingClientRect().top));
+            const route = frame.dataset.route;
+            const heading = route === '/' ? '.about-hero' : '.post-title';
+            const hero = rect(heading);
             const errors = [];
-            // Measure the final CSS states without waiting for motion in each frame.
-            const instant = doc.createElement('style');
-            instant.textContent = '#navbar, #navbar * { transition: none !important; }';
-            doc.head.appendChild(instant);
             const rail = rect('#navbar');
             const navLinks = Array.from(doc.querySelectorAll('#navbar .nav-link'));
             const icon = rect('#navbar .nav-icon');
@@ -55,7 +57,12 @@ class HomepageWidths(unittest.TestCase):
             const menu = doc.getElementById('navbarNav');
             if (!desktop) menu.classList.add('show');
             const active = doc.querySelector('#navbar .nav-item.active > .nav-link');
+            if (active.getAttribute('href') !== route || doc.querySelectorAll('#navbar .nav-item.active').length !== 1)
+              errors.push('wrong active page');
             const marker = doc.defaultView.getComputedStyle(active, '::before');
+            for (const el of [doc.body, menu, active, label(active), doc.querySelector(heading)]) {
+              if (style(el).transitionDuration !== '0s') errors.push('unexpected transition: ' + el.className);
+            }
             const box = active.getBoundingClientRect();
             const markLeft = box.left + parseFloat(marker.left);
             const activeIcon = active.querySelector('.nav-icon').getBoundingClientRect();
@@ -87,7 +94,7 @@ class HomepageWidths(unittest.TestCase):
                   errors.push('label isolation: ' + name);
                 if (hint.left < rail.left || hint.right > rail.right || hint.right >= hero.left)
                   errors.push('clipped label: ' + name + ' (' + hint.right + ' > ' + Math.min(rail.right, hero.left) + ')');
-                const after = rect('.about-hero');
+                const after = rect(heading);
                 if (Math.abs(after.left - hero.left) > 1 || Math.abs(after.width - hero.width) > 1 ||
                     Math.abs(rect('#navbar').width - rail.width) > 1)
                   errors.push('navigation reflow: ' + name);
@@ -97,6 +104,12 @@ class HomepageWidths(unittest.TestCase):
             } else if (rect('#navbar .navbar-toggler').width === 0 || icon.width > 0 || !visible(navLinks[0])) {
               errors.push('compact navigation');
             }
+            if (route !== '/') return [route, frame.width, marker.width, marker.height, errors];
+            const photo = rect('.about-hero-profile img');
+            const name = rect('.about-name');
+            const chinese = rect('.about-chinese-name');
+            const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
+                                     a => Math.round(a.getBoundingClientRect().top));
             if (chinese.right > photo.left || chinese.bottom > name.bottom + 1 ||
                 name.height > 1.5 * parseFloat(doc.defaultView.getComputedStyle(doc.querySelector('.about-name')).fontSize))
               errors.push('name alignment');
@@ -162,19 +175,19 @@ class HomepageWidths(unittest.TestCase):
                  Math.abs(tagline.left - photo.left) > 1 || Math.abs(tagline.right - photo.right) > 1))
               errors.push('tagline');
             if (doc.documentElement.scrollWidth > doc.documentElement.clientWidth) errors.push('overflow');
-            return [frame.width, Math.round(hero.left), Math.round(hero.right), links, errors];
+            return [route, frame.width, Math.round(hero.left), Math.round(hero.right), errors];
           });
           document.body.textContent = JSON.stringify(results);
         };
         </script>"""
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "layout.html"
-            path.write_text("<!doctype html><body>" + frames + check)
+            path.write_text("<!doctype html><body>" + ''.join(frames) + check)
             dom = subprocess.check_output([CHROME, "--headless", "--disable-gpu", "--dump-dom",
                                            f"--user-data-dir={tmp}/profile", path.as_uri()],
                                           text=True, timeout=45, stderr=subprocess.PIPE)
         rows = json.loads(re.search(r'<body>(\[.*?\])</body>', dom, re.S).group(1))
-        print("Homepage viewport checks:", rows)
-        self.assertEqual(len(rows), len(widths))
-        for width, left, right, links, errors in rows:
-            self.assertFalse(errors, (width, errors))
+        print("Viewport checks:", rows)
+        self.assertEqual(len(rows), len(frames))
+        for route, width, _, _, errors in rows:
+            self.assertFalse(errors, (route, width, errors))

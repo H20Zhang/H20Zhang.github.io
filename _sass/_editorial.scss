@@ -827,8 +827,21 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
   white-space: nowrap;
 }
 
-// Keep the mobile menu text-only and the theme switch icon-only.
+// Limit the theme's default link transitions to paint, never layout.
+a {
+  transition-property: color, background-color, border-color;
+}
+
+// Apply the final navigation geometry immediately, even across breakpoints.
 #navbar {
+  &,
+  .navbar-brand,
+  .nav-link,
+  .navbar-collapse,
+  .navbar-toggler .icon-bar {
+    transition: none;
+  }
+
   .nav-icon,
   .nav-initials,
   #light-toggle .nav-label {
@@ -1005,12 +1018,6 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
     #light-toggle {
       transform: none;
       font-size: 1.05rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    #navbar.navbar .nav-label {
-      transition: opacity 120ms ease;
     }
   }
 

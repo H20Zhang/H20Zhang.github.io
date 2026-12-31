@@ -60,8 +60,6 @@ I founded and lead **AutoIA** (Automated Intelligence Architecture Platform) at 
 
 At its core is an **extensible semantic data infrastructure** that enables agents to systematically explore alternative designs for context management, memory, tools, and skills.
 
-A central research question is whether the systems agents develop can, in turn, make them better researchers.
-
 AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volcengine.com/product/context-search). In early internal evaluations, it matches or exceeds the best published results on more than ten benchmarks in agent memory, RAG, and data agents.
 
 [Explore AutoIA →](/projects/1_autoia/) · [Essay: Making Intelligence Cumulative →](/blog/2026/cumulative-intelligence-codec/)

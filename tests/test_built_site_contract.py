@@ -240,7 +240,6 @@ class BuiltSiteContractTest(unittest.TestCase):
             "I founded and lead AutoIA (Automated Intelligence Architecture Platform)",
             "autonomously research and improve the very systems that underpin their own intelligence",
             "alternative designs for context management, memory, tools, and skills",
-            "whether the systems agents develop can, in turn, make them better researchers",
             "extensible semantic data infrastructure",
             "Volcano Engine ContextSearch",
         ):

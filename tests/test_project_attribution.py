@@ -56,7 +56,6 @@ class ProjectAttributionContractTest(unittest.TestCase):
             self.assertIn("A Platform for Autonomous Research", page)
             self.assertIn("**extensible semantic data infrastructure**", page)
         self.assertIn("Autonomous Research for Agent Harnesses and Data Systems", homepage)
-        self.assertIn("whether the systems agents develop can, in turn, make them better researchers", homepage)
         self.assertIn("evolve their own harnesses", detail)
         for section in ("Semantic data infrastructure", "Profiling and verification", "Autonomous experimentation"):
             with self.subTest(section=section):

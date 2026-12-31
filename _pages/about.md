@@ -10,7 +10,7 @@ keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, aut
 last_modified_at: 2026-12-31
 hero_title: Chasing *recursive self-improvement.*
 hero_intro: |
-  I study recursive self-improvement in multi-agent AI systems.
+  I study recursive self-improvement in multi-agent AI systems. My research spans three complementary directions.
 
   **Autonomous Research for Agent Harnesses and Data Systems.** I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.
 

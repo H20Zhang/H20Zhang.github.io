@@ -114,6 +114,21 @@
   p + p {
     margin-top: 0.8rem;
   }
+
+  > ul {
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.2rem;
+    line-height: 1.45;
+
+    li {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+  }
 }
 
 .about-background {

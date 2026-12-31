@@ -12,11 +12,9 @@ hero_title: Chasing *recursive self-improvement.*
 hero_intro: |
   I study recursive self-improvement in multi-agent AI systems. My research spans three complementary directions.
 
-  **Autonomous Research for Agent Harnesses and Data Systems.** I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.
-
-  **Context and Memory for Long-Horizon Agents.** I explore how agents accumulate, share, and reuse knowledge across tasks and over time.
-
-  **Agent Learning in Scalable Environments.** I study how reinforcement learning across diverse environments can help agents generalize to new tasks.
+  - **Autonomous Research for Agent Harnesses and Data Systems**
+  - **Context and Memory for Long-Horizon Agents**
+  - **Agent Learning in Scalable Environments**
 
 hero_background: |
   Previously at Huawei, I led multiple teams in data infrastructure research and engineering.

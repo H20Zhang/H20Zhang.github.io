@@ -222,21 +222,15 @@ class BuiltSiteContractTest(unittest.TestCase):
         subtitle = re.search(r'<p class="desc">(.*?)</p>', html, re.DOTALL)
         self.assertIsNotNone(subtitle)
         self.assertEqual(visible_text(subtitle.group(1)), "Senior Research Scientist at ByteDance")
-        paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
-        self.assertNotIn("<li>", intro.group(1))
-        self.assertEqual(visible_text(paragraphs[0]), "I study recursive self-improvement in multi-agent AI systems. My research spans three complementary directions.")
-        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', "".join(paragraphs[1:4])), [
-            "Autonomous Research for Agent Harnesses and Data Systems.",
-            "Context and Memory for Long-Horizon Agents.",
-            "Agent Learning in Scalable Environments.",
+        lead = intro.group(1).split('<div class="about-background">', 1)[0]
+        self.assertEqual([visible_text(p) for p in re.findall(r"<p>(.*?)</p>", lead, re.DOTALL)], [
+            "I study recursive self-improvement in multi-agent AI systems. My research spans three complementary directions.",
         ])
-        for phrase in (
-            "I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.",
-            "I explore how agents accumulate, share, and reuse knowledge across tasks and over time.",
-            "I study how reinforcement learning across diverse environments can help agents generalize to new tasks.",
-        ):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase, intro_text)
+        self.assertEqual([visible_text(item) for item in re.findall(r"<li>(.*?)</li>", lead, re.DOTALL)], [
+            "Autonomous Research for Agent Harnesses and Data Systems",
+            "Context and Memory for Long-Horizon Agents",
+            "Agent Learning in Scalable Environments",
+        ])
         self.assertIn("Previously at Huawei, I led multiple teams in data infrastructure research and engineering.", intro_text)
         self.assertNotIn("GES", intro_text)
         self.assertNotIn("AutoIA", intro_text)

@@ -51,7 +51,7 @@ class ProjectAttributionContractTest(unittest.TestCase):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
-        self.assertIn("**Context and Memory for Long-Horizon Agents.**", homepage)
+        self.assertIn("**Context and Memory for Long-Horizon Agents**", homepage)
         for page in (homepage, detail):
             self.assertIn("A Platform for Autonomous Research", page)
             self.assertIn("**extensible semantic data infrastructure**", page)

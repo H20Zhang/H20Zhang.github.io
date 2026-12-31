@@ -88,7 +88,7 @@ AutoIA drives self-evolution in [Volcano Engine ContextSearch](https://www.volce
 <ul class="about-systems-list">
   <li>
     <h3 class="about-item-title"><a href="/projects/1_autoia/">AutoIA @ ByteDance</a> <span class="about-item-subtitle">Self-Evolving Agent Harnesses</span></h3>
-    <p>I founded and lead AutoIA. Teams of agents propose changes to their memory, tools, and skills, run controlled experiments, and use the results to decide what to try next.</p>
+    <p>I founded and lead AutoIA. Teams of agents propose changes to memory, tools, or skills, run controlled experiments, and use the results to decide what to try next.</p>
   </li>
   <li>
     <h3 class="about-item-title"><a href="/projects/3_ges/">GES @ Huawei</a> <span class="about-item-subtitle">Large-Scale Graph Database</span></h3>

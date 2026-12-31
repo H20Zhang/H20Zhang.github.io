@@ -231,7 +231,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         for phrase in (
             "I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.",
             "I explore how agents accumulate, share, and reuse knowledge across tasks and over time.",
-            "I plan to study how reinforcement learning across diverse environments can help agents generalize to new tasks.",
+            "I study how reinforcement learning across diverse environments can help agents generalize to new tasks.",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

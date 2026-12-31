@@ -5,7 +5,7 @@
 - id: data-systems-rsi
   title: Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems
   short_title: Autonomous Research
-  question: How can agents improve the systems that enable their own research?
+  question: How can teams of AI agents use experiments to improve agent harnesses and data systems?
   project:
     label: AutoIA
     url: /projects/1_autoia/

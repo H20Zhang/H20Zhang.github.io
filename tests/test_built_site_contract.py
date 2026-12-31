@@ -270,7 +270,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertNotIn("about-research-keywords", directions)
         areas = directions.split('<div class="about-research-area">')[1:]
         self.assertEqual(len(areas), 6)
-        self.assertIn("How can agents improve the systems that enable their own research?", visible_text(areas[0]))
+        self.assertIn("How can teams of AI agents use experiments to improve agent harnesses and data systems?", visible_text(areas[0]))
         self.assertIn("How can agents accumulate and reuse knowledge across tasks and over time?", visible_text(areas[1]))
         self.assertIn("How can agents acquire generalizable capabilities through large-scale interaction and feedback?", visible_text(areas[2]))
         self.assertNotIn("<a ", areas[2])

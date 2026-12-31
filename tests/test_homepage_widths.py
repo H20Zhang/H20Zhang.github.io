@@ -17,13 +17,18 @@ class HomepageWidths(unittest.TestCase):
     def local_page(self, path):
         source = (SITE / path).read_text()
         # Use the compiled local styles, without running site scripts or fetching remote assets.
-        css = "\n".join((SITE / path).read_text() for path in
-                        re.findall(r'href="/(assets/[^"?]+\.css)', source) if (SITE / path).is_file())
+        # Decode each file like a separate stylesheet. A UTF-8 BOM retained before
+        # :root in a concatenated style block makes the entire token rule miss.
+        styles = []
+        for href in re.findall(r'href="/(assets/[^"?]+\.css)', source):
+            stylesheet = SITE / href
+            if stylesheet.is_file():
+                styles.append("<style>" + stylesheet.read_text(encoding="utf-8-sig") + "</style>")
         body = re.search(r'<body\b.*?</body>', source, re.S).group()
         body = re.sub(r'<script\b.*?</script>', '', body, flags=re.S)
         return """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-        <style>""" + css + "</style>" + body
+        """ + "".join(styles) + body
 
     def test_alignment(self):
         widths = (320, 360, 375, 390, 393, 414, 430, 600, 768, 991, 992, 1024, 1160,

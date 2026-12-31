@@ -34,7 +34,7 @@
   systems:
     - id: sema
       name: SEMA
-      badge: PVLDB 2026 · Project lead
+      badge: PVLDB 2026
       url: /projects/sema/
       description: "SEMA adds semantic operators to DuckDB so a single SQL query can combine LLM reasoning with relational operations. On the evaluated workloads, it ran 2–10× faster than three baselines."
       links:

@@ -752,7 +752,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertNotIn("UBASE", highlights)
         for claim in (
             "Architecture",
-            "Project lead",
+            "LLM-Powered Databases",
             "LLM reasoning into databases",
             "2–10× speedups",
             "evaluated semantic-query workloads",

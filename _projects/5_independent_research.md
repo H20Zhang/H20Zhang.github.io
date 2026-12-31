@@ -35,7 +35,7 @@ My independent research and academic collaborations span **data systems and AI**
 
 ## Research directions
 
-**Semantic query processing.** How can database systems combine relational operations with semantic reasoning while controlling execution cost? In SEMA (project lead), we explore first-class semantic operators, query optimization, and adaptive execution.
+**Semantic query processing.** How can database systems combine relational operations with semantic reasoning while controlling execution cost? In SEMA, we explore first-class semantic operators, query optimization, and adaptive execution.
 
 **Document retrieval.** How can agents navigate large document collections and accumulate the evidence needed for complex questions? DocNavRAG explores document-structured graphs and stateful evidence construction.
 

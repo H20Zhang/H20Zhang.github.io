@@ -1,7 +1,7 @@
 ---
 layout: page
 title: AutoIA @ ByteDance
-description: Autonomous Research on Agent Harnesses
+description: A Platform for Autonomous Research
 importance: 1
 category: systems
 project_group: bytedance
@@ -39,23 +39,19 @@ research_support:
 
 **How can AI agents improve their own harnesses through experimentation?**
 
-I founded and lead **AutoIA** (Automated Intelligence Architecture Platform) at ByteDance to investigate this question. Research agents use AutoIA to improve how they acquire and manage context, use and build tools, and develop reusable skills.
+I founded and lead **AutoIA** (Automated Intelligence Architecture Platform) at ByteDance. Our current focus is enabling AI agents to evolve their own harnesses through autonomous experimentation.
 
-Consider an agent asked to compare expenses across months. It might retrieve several relevant receipts and still miss one. Would a different retrieval strategy help, or should the system extract dates and amounts into a table and compute the totals directly? An agent could also develop a reusable skill for checking that every receipt is accounted for. AutoIA lets research agents compare these approaches on the same tasks.
+## Semantic data infrastructure
 
-## A programmable design space
-
-AutoIA’s **programmable data engine** lets agents redesign how information is represented, processed, and accessed. Its **Context IR** combines relational operations such as joins and aggregation with retrieval, fusion, and reranking. Builder agents can change how a system represents data, which indexes it builds, and which tools it exposes. Each version of the context layer can be evaluated against a fixed data snapshot.
+AutoIA’s **extensible semantic data infrastructure** lets research agents change how a harness manages context, uses tools, and applies reusable skills. They can compare alternative designs on the same tasks and inspect where each one succeeds or fails.
 
 ## Profiling and verification
 
-An aggregate score tells us how often an agent succeeds. To understand why it failed, researchers can trace a benchmark result down to a single attempt, inspect the tool calls, and see which records came back. In the receipt example, that evidence helps distinguish a missing record from an arithmetic error.
-
-AutoIA’s **profiler and verifier** run deterministic checks on execution traces without calling a language model. Agents can also replay workloads to measure latency and throughput, so they can compare a candidate with the baseline on both task quality and serving cost.
+Consider an agent that reports the wrong monthly expense total. Did it miss a receipt or add the amounts incorrectly? The answer determines whether to improve retrieval or calculation. AutoIA helps research agents diagnose the failure and verify whether a proposed change fixes it.
 
 ## Autonomous experimentation
 
-Research agents use the evidence to propose changes and run controlled experiments in parallel. AutoIA records the hypotheses, designs, and outcomes in a **research ledger**. It tracks the Pareto frontier so that agents can retain alternatives with different quality and performance tradeoffs. Later experiments can draw on failed attempts as well as successful ones.
+Research agents run controlled experiments to compare each candidate with a baseline. For example, a new retrieval strategy might find more receipts but slow down every request. Agents can weigh accuracy against latency and cost, then use the results to plan the next experiment.
 
 ## Deployment and early results
 

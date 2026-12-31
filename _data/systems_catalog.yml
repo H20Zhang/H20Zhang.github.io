@@ -10,7 +10,7 @@
       affiliation: ByteDance
       badge: Project founder & lead
       url: /projects/1_autoia/
-      description: "AutoIA lets agents run controlled experiments to improve how they manage context, build tools, and develop reusable skills. Volcano Engine ContextSearch uses AutoIA to test and refine its retrieval strategies."
+      description: "AutoIA is a platform for autonomous research. Agents run controlled experiments to improve how they manage context, build tools, and develop reusable skills. Volcano Engine ContextSearch uses AutoIA to test and refine its retrieval strategies."
       links:
         - label: AdaMM
           url: /publications/#Arxiv-26-3

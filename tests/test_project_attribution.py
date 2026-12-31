@@ -51,14 +51,14 @@ class ProjectAttributionContractTest(unittest.TestCase):
         homepage = read("_pages/about.md")
         detail = read("_projects/1_autoia.md")
         catalog = read("_data/systems_catalog.yml")
-        self.assertIn("**context and memory for long-horizon agents**", homepage)
+        self.assertIn("**Context and Memory for Long-Horizon Agents.**", homepage)
         for page in (homepage, detail):
-            self.assertIn("Autonomous Research on Agent Harnesses", page)
-        for mechanism in (
-            "**Context IR**", "**profiler and verifier**", "**research ledger**",
-        ):
-            with self.subTest(mechanism=mechanism):
-                self.assertIn(mechanism, detail)
+            self.assertIn("A Platform for Autonomous Research", page)
+            self.assertIn("**extensible semantic data infrastructure**", page)
+            self.assertIn("evolve their own harnesses", page)
+        for section in ("Semantic data infrastructure", "Profiling and verification", "Autonomous experimentation"):
+            with self.subTest(section=section):
+                self.assertIn(f"## {section}", detail)
         self.assertIn("## Roadmap", detail)
         self.assertNotIn("Harness evolution (longer term)", detail)
         self.assertNotIn("not a claim", detail)

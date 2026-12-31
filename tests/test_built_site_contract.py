@@ -185,7 +185,7 @@ class BuiltSiteContractTest(unittest.TestCase):
     def test_homepage_schema_identifies_hao_zhang(self):
         self.assertEqual(
             self.homepage.title,
-            "Hao Zhang — RSI for Agent Harnesses and Data Systems | Context & Memory for Long-Horizon Agents",
+            "Hao Zhang — Autonomous Research | Context & Memory for Long-Horizon Agents",
         )
         self.assertEqual(len(self.homepage.json_ld), 1)
 
@@ -222,15 +222,15 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(visible_text(subtitle.group(1)), "Senior Research Scientist at ByteDance")
         paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
         self.assertNotIn("<li>", intro.group(1))
-        self.assertIn("My current research interests span two complementary directions.", visible_text(paragraphs[0]))
+        self.assertIn("My research spans two complementary directions.", visible_text(paragraphs[0]))
         self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1] + paragraphs[2]), [
-            "recursive self-improvement for agent harnesses and data systems",
-            "context and memory for long-horizon agents",
+            "Autonomous Research.",
+            "Context and Memory for Long-Horizon Agents.",
         ])
         for phrase in (
-            "I study how AI agents accumulate knowledge and improve their own capabilities over time.",
-            "multi-agent teams to autonomously design, evaluate, and improve agent harnesses and data systems",
-            "accumulate and reuse knowledge across tasks and over time",
+            "I study how AI agents can continuously improve their capabilities through experimentation and accumulated experience.",
+            "teams of AI agents formulate hypotheses, run experiments, and learn from the results",
+            "organize, accumulate, and reuse knowledge across tasks and over time",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)
@@ -240,8 +240,8 @@ class BuiltSiteContractTest(unittest.TestCase):
         focus = visible_text(homepage_section(html, "current-focus"))
         for phrase in (
             "I founded and lead AutoIA (Automated Intelligence Architecture Platform)",
-            "autonomously design, evaluate, and improve their own harnesses",
-            "programmable data engine",
+            "enabling AI agents to evolve their own harnesses through autonomous experimentation",
+            "extensible semantic data infrastructure",
             "Volcano Engine ContextSearch",
         ):
             with self.subTest(phrase=phrase):
@@ -262,13 +262,13 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(len(expected_headings), 6)
         paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
         self.assertIn(f"{paper_count // 10 * 10}+ research papers", visible_text(homepage_section(html, "highlights")))
-        self.assertEqual(headings, ["Recursive Self-Improvement", *expected_headings[1:]])
+        self.assertEqual(headings, ["Autonomous Research", *expected_headings[1:]])
         self.assertEqual(headings[:2], [
-            "Recursive Self-Improvement",
+            "Autonomous Research",
             "Context & Memory for Long-Horizon Agents",
         ])
         self.assertNotIn("about-research-keywords", directions)
-        self.assertIn("How can agents test and improve their own harnesses and data systems?", visible_text(directions))
+        self.assertIn("How can teams of AI agents use experiments to improve agent harnesses and data systems?", visible_text(directions))
         publications = (SITE / "publications" / "index.html").read_text(encoding="utf-8")
         for block in blocks:
             area_id = block.split("\n", 1)[0].strip()

@@ -261,7 +261,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         expected_headings = [re.search(r"(?m)^  title: (.+)$", b).group(1) for b in blocks]
         self.assertEqual(len(expected_headings), 6)
         paper_count = len(re.findall(r"(?m)^    - (\S+)$", data))
-        self.assertIn(f"{paper_count} research papers", visible_text(homepage_section(html, "highlights")))
+        self.assertIn(f"{paper_count // 10 * 10}+ research papers", visible_text(homepage_section(html, "highlights")))
         self.assertEqual(headings, ["Recursive Self-Improvement", *expected_headings[1:]])
         self.assertEqual(headings[:2], [
             "Recursive Self-Improvement",

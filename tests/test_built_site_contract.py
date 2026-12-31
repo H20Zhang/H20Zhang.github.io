@@ -270,12 +270,18 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertNotIn("about-research-keywords", directions)
         areas = directions.split('<div class="about-research-area">')[1:]
         self.assertEqual(len(areas), 6)
-        self.assertIn("How can teams of AI agents use experiments to improve agent harnesses and data systems?", visible_text(areas[0]))
-        self.assertIn("How can agents accumulate and reuse knowledge across tasks and over time?", visible_text(areas[1]))
-        self.assertIn("How can agents acquire generalizable capabilities through large-scale interaction and feedback?", visible_text(areas[2]))
+        questions = [
+            "How can AI agents autonomously design, evaluate, and improve their own harnesses and data systems?",
+            "What should agents remember from one task, and how can they retrieve and reuse it on the next?",
+            "How do the scale and diversity of training environments affect an agent’s ability to generalize to unseen tasks?",
+            "How can databases query unstructured data as reliably and efficiently as relational data?",
+            "How can we keep vector search and graph queries fast as data grows and changes?",
+            "How can we efficiently execute SQL and graph workloads across distributed machines and heterogeneous accelerators?",
+        ]
+        for area, question in zip(areas, questions):
+            self.assertIn(question, visible_text(area))
         self.assertNotIn("<a ", areas[2])
         self.assertNotIn("<ul", areas[2])
-        self.assertIn("How can query engines reduce data movement across machines and accelerators?", visible_text(areas[5]))
         self.assertIn('href="/publications/#scalable-systems"', areas[5])
         self.assertIn('href="/publications/#hardware-acceleration"', areas[5])
         self.assertIn('href="/publications/#SIGMOD-22-1">SeccoSQL</a>', areas[5])

@@ -29,11 +29,11 @@ research_groups:
   - topics: [data-systems-rsi]
   - topics: [agentic-systems]
   - title: Agent Learning in Scalable Environments
-    question: How can agents acquire generalizable capabilities through large-scale interaction and feedback?
+    question: How do the scale and diversity of training environments affect an agent’s ability to generalize to unseen tasks?
   - topics: [ai-data-systems]
   - topics: [scalable-retrieval]
   - title: Distributed & Hardware-Accelerated Data Systems
-    question: How can query engines reduce data movement across machines and accelerators?
+    question: How can we efficiently execute SQL and graph workloads across distributed machines and heterogeneous accelerators?
     topics: [scalable-systems, hardware-acceleration]
 
 profile:

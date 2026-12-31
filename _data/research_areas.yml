@@ -5,7 +5,7 @@
 - id: data-systems-rsi
   title: Recursive Self-Improvement (RSI) for Agent Harnesses and Data Systems
   short_title: Autonomous Research
-  question: How can teams of AI agents use experiments to improve agent harnesses and data systems?
+  question: How can AI agents autonomously design, evaluate, and improve their own harnesses and data systems?
   project:
     label: AutoIA
     url: /projects/1_autoia/
@@ -16,7 +16,7 @@
     - Arxiv-26-3
 - id: agentic-systems
   title: Context & Memory for Long-Horizon Agents
-  question: How can agents accumulate and reuse knowledge across tasks and over time?
+  question: What should agents remember from one task, and how can they retrieve and reuse it on the next?
   highlights:
     - key: Submitted-26-IGMem
       label: IGMem
@@ -32,7 +32,7 @@
     - Arxiv-26-5
 - id: scalable-retrieval
   title: Scalable Retrieval Systems
-  question: How can vector and graph search keep up with frequent updates?
+  question: How can we keep vector search and graph queries fast as data grows and changes?
   highlights:
     - key: SIGMOD-27-1
       label: Graphtor
@@ -78,7 +78,7 @@
     - VLDB-24
 - id: ai-data-systems
   title: AI-Powered Data Systems
-  question: How can SQL queries reason over text and tables together?
+  question: How can databases query unstructured data as reliably and efficiently as relational data?
   highlights:
     - key: VLDB-26-2
       label: SEMA

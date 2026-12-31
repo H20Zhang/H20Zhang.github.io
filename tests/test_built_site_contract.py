@@ -222,15 +222,14 @@ class BuiltSiteContractTest(unittest.TestCase):
         self.assertEqual(visible_text(subtitle.group(1)), "Senior Research Scientist at ByteDance")
         paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
         self.assertNotIn("<li>", intro.group(1))
-        self.assertIn("My research spans two complementary directions.", visible_text(paragraphs[0]))
+        self.assertEqual(visible_text(paragraphs[0]), "I study recursive self-improvement in multi-agent AI systems.")
         self.assertEqual(re.findall(r'<strong>(.*?)</strong>', paragraphs[1] + paragraphs[2]), [
-            "Autonomous Research.",
+            "Autonomous Research for Agent Harnesses and Data Systems.",
             "Context and Memory for Long-Horizon Agents.",
         ])
         for phrase in (
-            "I study how AI agents can continuously improve their capabilities through experimentation and accumulated experience.",
-            "teams of AI agents formulate hypotheses, run experiments, and learn from the results",
-            "organize, accumulate, and reuse knowledge across tasks and over time",
+            "I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.",
+            "I explore how agents accumulate, share, and reuse knowledge across tasks and over time.",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, intro_text)

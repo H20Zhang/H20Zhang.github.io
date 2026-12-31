@@ -10,11 +10,11 @@ keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, aut
 last_modified_at: 2026-12-31
 hero_title: Chasing *recursive self-improvement.*
 hero_intro: |
-  I study how AI agents can continuously improve their capabilities through experimentation and accumulated experience. My research spans two complementary directions.
+  I study recursive self-improvement in multi-agent AI systems.
 
-  **Autonomous Research.** I build platforms where teams of AI agents formulate hypotheses, run experiments, and learn from the results. I use these platforms to evolve agent harnesses and optimize data systems.
+  **Autonomous Research for Agent Harnesses and Data Systems.** I develop methods and platforms that enable AI agents to design, evaluate, and improve the very infrastructure they rely on.
 
-  **Context and Memory for Long-Horizon Agents.** I study how agents organize, accumulate, and reuse knowledge across tasks and over time.
+  **Context and Memory for Long-Horizon Agents.** I explore how agents accumulate, share, and reuse knowledge across tasks and over time.
 
 hero_background: |
   Previously at Huawei, I led several research and engineering teams and architected [**GES**](/projects/3_ges/), a graph database that achieved **#1 on both [LDBC SNB Interactive](https://ldbcouncil.org/benchmarks/snb/interactive/) tracks**.

@@ -24,7 +24,7 @@ class HomepageWidths(unittest.TestCase):
         page = """<!doctype html><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
         <style>""" + css + "</style>" + body
-        widths = (320, 360, 375, 390, 393, 414, 430, 600, 768, 1024, 1160, 1366, 1600)
+        widths = (320, 360, 375, 390, 393, 414, 430, 600, 768, 991, 992, 1024, 1160, 1366, 1600)
         frames = ''.join(f'<iframe width="{w}" height="950" srcdoc="{html.escape(page)}"></iframe>'
                          for w in widths)
         check = """
@@ -40,6 +40,35 @@ class HomepageWidths(unittest.TestCase):
             const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
                                      a => Math.round(a.getBoundingClientRect().top));
             const errors = [];
+            // Measure the final CSS states without waiting for motion in each frame.
+            const instant = doc.createElement('style');
+            instant.textContent = '#navbar, #navbar * { transition: none !important; }';
+            doc.head.appendChild(instant);
+            const rail = rect('#navbar');
+            const link = doc.querySelector('#navbar .nav-link');
+            const icon = rect('#navbar .nav-icon');
+            const label = link.querySelector('.nav-label');
+            const opacity = () => doc.defaultView.getComputedStyle(label).opacity;
+            if (Number(frame.width) >= 992) {
+              const main = rect('.site-shell-main');
+              const touch = doc.defaultView.matchMedia('(hover: none) and (pointer: coarse)').matches;
+              if (Math.abs(rail.right - main.left) > 1 || Math.abs(rect('#progress').left - main.left) > 1)
+                errors.push('sidebar offset');
+              if (icon.width < 16 || icon.right > rail.right || link.getBoundingClientRect().height < 44)
+                errors.push('sidebar icon');
+              if (!touch && (rail.width > 80 || opacity() !== '0')) errors.push('sidebar did not collapse');
+              link.focus({preventScroll: true});
+              const expanded = rect('#navbar');
+              if (expanded.width < 175 || opacity() !== '1' || label.getBoundingClientRect().right > expanded.right)
+                errors.push('sidebar did not reveal labels on focus');
+              const after = rect('.about-hero');
+              if (Math.abs(after.left - hero.left) > 1 || Math.abs(after.width - hero.width) > 1)
+                errors.push('sidebar moved content');
+              link.blur();
+              if (Math.abs(rect('#navbar').width - rail.width) > 1) errors.push('sidebar remained open');
+            } else if (rect('#navbar .navbar-toggler').width === 0 || icon.width > 0 || opacity() === '0') {
+              errors.push('compact navigation');
+            }
             if (chinese.right > photo.left || chinese.bottom > name.bottom + 1 ||
                 name.height > 1.5 * parseFloat(doc.defaultView.getComputedStyle(doc.querySelector('.about-name')).fontSize))
               errors.push('name alignment');

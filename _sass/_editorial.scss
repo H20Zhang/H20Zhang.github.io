@@ -827,7 +827,18 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
   white-space: nowrap;
 }
 
-// Left navigation sidebar shell on desktop (>=992px); compact top bar below 992px.
+// The compact top bar uses the same links without their desktop icons.
+#navbar {
+  .nav-icon,
+  .nav-initials {
+    display: none;
+  }
+
+  .nav-label {
+    color: inherit;
+  }
+}
+
 @media (max-width: 991px) {
   #navbar .navbar-collapse {
     padding: 0.5rem 0 0.75rem;
@@ -864,21 +875,33 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
     }
   }
 
+  // Reserve only the icon strip. Showing labels must not reflow the article.
+  :root {
+    --nav-rail: 4rem;
+    --nav-expanded: 12.25rem;
+    --nav-labels: 0;
+  }
+
   #navbar.navbar {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: auto;
-    bottom: 0;
-    width: 12.25rem;
+    inset: 0 auto 0 0;
+    width: var(--nav-rail);
     height: 100dvh;
-    padding: 2.35rem 1.35rem 1.4rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2.35rem 0.5rem 1.4rem;
     border-bottom: 0;
     border-right: 1px solid var(--global-divider-color);
     background-color: var(--global-section-alt-color);
     opacity: 1;
     z-index: 1030;
     align-items: stretch;
+
+    &:hover,
+    &:focus-within {
+      --nav-labels: 1;
+      width: var(--nav-expanded);
+    }
 
     > .container {
       display: flex;
@@ -887,19 +910,42 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
       justify-content: flex-start;
       width: 100%;
       max-width: none;
-      height: 100%;
+      min-height: 100%;
       padding: 0;
       margin: 0;
     }
 
+    .nav-label {
+      white-space: nowrap;
+      opacity: var(--nav-labels);
+      min-width: 0;
+    }
+
     .navbar-brand {
-      display: inline-block;
+      display: grid;
+      align-items: center;
       margin: 0;
-      padding: 0.15rem 0 0;
+      padding: 0;
+      min-height: 2rem;
       font-size: 1.06rem;
       line-height: 1.25;
       color: var(--global-text-color);
-      white-space: nowrap;
+
+      .nav-label,
+      .nav-initials {
+        grid-area: 1 / 1;
+      }
+
+      .nav-label {
+        padding-left: 0.85rem;
+      }
+
+      .nav-initials {
+        display: block;
+        text-align: center;
+        width: 3rem;
+        opacity: calc(1 - var(--nav-labels));
+      }
     }
 
     .navbar-collapse {
@@ -907,7 +953,7 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
       flex-direction: column;
       align-items: stretch;
       justify-content: space-between;
-      flex: 1 1 auto;
+      flex: 1 0 auto;
       width: 100%;
       margin-top: 1.45rem;
       text-align: left !important;
@@ -920,92 +966,100 @@ html[data-theme="dark"] .publications ol.bibliography li div.figure-panel.hidden
       flex: 0 0 auto;
       width: 100%;
       margin: 0 !important;
-      border-left: 1px solid var(--global-divider-color);
-      gap: 0.12rem;
+      gap: 0.3rem;
     }
 
-    .nav-item {
-      width: 100%;
+    .nav-icon {
+      display: block;
+      flex: 0 0 1.25rem;
+      width: 1.25rem;
+      height: 1.25rem;
     }
 
-    .nav-item .nav-link {
-      position: relative;
+    .nav-item .nav-link,
+    #light-toggle {
       display: flex;
       align-items: center;
-      padding: 0.38rem 0 0.38rem 0.95rem;
-      border-radius: 0;
+      justify-content: flex-start;
+      padding: 0 0 0 0.875rem;
+      gap: 0.875rem;
+      min-height: 2.75rem;
+      border-radius: 0.55rem;
       background-color: transparent;
       color: var(--global-text-color-light);
       font-size: 0.92rem;
       font-weight: 400;
       line-height: 1.4;
-      transition: color 0.14s ease;
 
       &:hover,
       &:focus-visible {
-        background-color: transparent;
         color: var(--global-text-color);
-
-        &::before {
-          content: "";
-          position: absolute;
-          left: -1px;
-          top: 0.34rem;
-          bottom: 0.34rem;
-          width: 1.5px;
-          border-radius: 1px;
-          background-color: var(--global-text-color-light);
-          opacity: 0.5;
-        }
+        background-color: color-mix(in srgb, currentColor 6%, transparent);
       }
     }
 
     .nav-item.active > .nav-link {
-      background-color: transparent;
-      box-shadow: none;
       color: var(--global-theme-color);
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
       font-weight: 600;
+      box-shadow: none;
+    }
 
-      &::before {
-        content: "";
-        position: absolute;
-        left: -1px;
-        top: 0.32rem;
-        bottom: 0.32rem;
-        width: 2px;
-        border-radius: 1px;
-        background-color: var(--global-theme-color);
-        opacity: 1;
-      }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--global-section-accent-color);
+      outline-offset: -2px;
     }
 
     .sidebar-footer-item {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
       margin-top: auto;
-      padding: 0.75rem 0 0;
+      padding-top: 0.75rem;
     }
 
     #light-toggle {
+      width: 100%;
       transform: none;
-      color: var(--global-text-color-light);
+      font-size: 1.05rem;
 
-      &:hover {
-        color: var(--global-theme-color);
+      i {
+        width: 1.25rem;
+        text-align: center;
+      }
+
+      .nav-label {
+        font-size: 0.92rem;
+      }
+    }
+  }
+
+  // Touch-only tablets cannot hover to reveal link names.
+  @media (hover: none) and (pointer: coarse) {
+    :root {
+      --nav-rail: var(--nav-expanded);
+      --nav-labels: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #navbar.navbar {
+      transition: width 160ms ease;
+
+      .nav-label,
+      .nav-initials {
+        transition: opacity 120ms ease;
       }
     }
   }
 
   progress#progress {
     top: 0 !important;
-    left: 12.25rem;
-    width: calc(100% - 12.25rem);
+    left: var(--nav-rail);
+    width: calc(100% - var(--nav-rail));
     z-index: 1040;
   }
 
   .site-shell-main {
-    margin-left: 12.25rem;
+    margin-left: var(--nav-rail);
     overflow-x: clip;
 
     > .container {

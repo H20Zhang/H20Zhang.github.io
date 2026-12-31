@@ -1092,13 +1092,24 @@ class BuiltSiteContractTest(unittest.TestCase):
                 self.assertIn("navbar-expand-lg", html)
                 self.assertIn('class="site-shell-main"', html)
                 self.assertIn('class="toggle-container sidebar-footer-item"', html)
+                nav = re.search(r'<nav id="navbar".*?</nav>', html, re.DOTALL).group()
+                for route, label in (("/", "About"), ("/publications/", "Publications"),
+                                     ("/projects/", "Systems"), ("/experience/", "Experience"),
+                                     ("/blog/", "Writing")):
+                    link = re.search(rf'<a class="nav-link" href="{route}">(.*?)</a>', nav, re.DOTALL)
+                    self.assertIsNotNone(link, route)
+                    self.assertIn('<svg class="nav-icon"', link.group(1))
+                    self.assertIn('aria-hidden="true"', link.group(1))
+                    self.assertIn(f'<span class="nav-label">{label}</span>', link.group(1))
                 self.assertNotIn("sidebar-quick-links", html)
                 self.assertNotIn("sidebar-brand-role", html)
                 self.assertNotIn("sidebar-brand-cn", html)
                 self.assertNotIn("sidebar-tetris", html)
         home_html = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertIn("is-home", home_html)
-        self.assertIn(".site-shell-main{margin-left:12.25rem", self.css)
+        self.assertEqual(compiled_css_rule(self.css, ".site-shell-main")["margin-left"], "var(--nav-rail)")
+        self.assertIn("#navbar.navbar:hover", self.css)
+        self.assertIn("#navbar.navbar:focus-within", self.css)
         progress_js = (SITE / "assets" / "js" / "progress-bar.js").read_text(encoding="utf-8")
         self.assertIn("(min-width: 992px)", progress_js)
 

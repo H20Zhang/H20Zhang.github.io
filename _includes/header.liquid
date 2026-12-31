@@ -4,11 +4,14 @@
     <div class="container">
       {% if page.permalink != '/' or site.enable_navbar_social != true %}
         <a class="navbar-brand title" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {{ site.first_name }}{% if site.middle_name != blank %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
+          <span class="nav-initials" aria-hidden="true">{{ site.first_name | slice: 0 }}{{ site.last_name | slice: 0 }}</span>
+          <span class="nav-label">
+            {% if site.title == 'blank' %}
+              {{ site.first_name }}{% if site.middle_name != blank %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
+            {% else %}
+              {{- site.title -}}
+            {% endif %}
+          </span>
         </a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
@@ -39,7 +42,8 @@
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
             <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
+              {% include nav_icon.liquid path="/" %}
+              <span class="nav-label">{{ about_title }}</span>
               {% if page.permalink == '/' %}
                 <span class="sr-only">(current)</span>
               {% endif %}
@@ -67,7 +71,8 @@
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
-                    {{- p.title }}
+                    {% include nav_icon.liquid path=p.permalink %}
+                    <span class="nav-label">{{ p.title }}</span>
                     {% if page.title == p.title or has_active_child %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -98,7 +103,8 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
+                    {% include nav_icon.liquid path=url %}
+                    <span class="nav-label">{{ p.title }}</span>
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -115,6 +121,7 @@
               <i class="fa-half-sun-moon" id="light-toggle-system"></i>
               <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
               <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <span class="nav-label d-none d-lg-inline" aria-hidden="true">Theme</span>
             </button>
           </div>
         {% endif %}

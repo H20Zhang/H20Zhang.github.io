@@ -1,0 +1,18 @@
+<svg class="nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {% case include.path %}
+    {% when '/' %}
+      <circle cx="12" cy="7.5" r="4"/>
+      <path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/>
+    {% when '/publications/' %}
+      <path d="M12 6q-4-3-10-1.5V19q6-1.5 10 1 4-2.5 10-1V4.5Q16 3 12 6v14"/>
+    {% when '/projects/' %}
+      <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+    {% when '/experience/' %}
+      <rect x="2" y="7" width="20" height="14" rx="2.5"/>
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13.8V16"/>
+    {% when '/blog/' %}
+      <path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5M17 4l3 3M8 16l1-4 9-9a2.12 2.12 0 0 1 3 3l-9 9z"/>
+    {% else %}
+      <path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/>
+  {% endcase %}
+</svg>

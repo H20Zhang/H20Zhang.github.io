@@ -53,7 +53,8 @@ class HomepageWidths(unittest.TestCase):
             const style = el => doc.defaultView.getComputedStyle(el);
             const family = style(doc.body).fontFamily;
             if (!family.includes('-apple-system') || !family.includes('system-ui'))
-              errors.push('system font fallback');
+              errors.push('system font fallback: ' + family + ' (configured: ' +
+                          style(doc.documentElement).getPropertyValue('--global-body-font').trim() + ')');
             for (const el of doc.querySelectorAll('.post-title, .about-intro p, .about-section-label, #navbar .nav-link, .publications .title')) {
               if (style(el).fontFamily !== family) errors.push('unexpected font: ' + el.className);
             }
@@ -114,8 +115,8 @@ class HomepageWidths(unittest.TestCase):
             const photo = rect('.about-hero-profile img');
             const name = rect('.about-name');
             const chinese = rect('.about-chinese-name');
-            if (!style(doc.querySelector('.about-chinese-name')).fontFamily.includes('PingFang SC'))
-              errors.push('Chinese name font');
+            const chineseFont = style(doc.querySelector('.about-chinese-name')).fontFamily;
+            if (!chineseFont.includes('PingFang SC')) errors.push('Chinese name font: ' + chineseFont);
             const links = Array.from(doc.querySelectorAll('.about-hero-links a'),
                                      a => Math.round(a.getBoundingClientRect().top));
             if (chinese.right > photo.left || chinese.bottom > name.bottom + 1 ||

@@ -219,7 +219,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         intro_text = visible_text(intro.group(1))
         subtitle = re.search(r'<p class="desc">(.*?)</p>', html, re.DOTALL)
         self.assertIsNotNone(subtitle)
-        self.assertEqual(visible_text(subtitle.group(1)), "Research Scientist at ByteDance")
+        self.assertEqual(visible_text(subtitle.group(1)), "Senior Research Scientist at ByteDance")
         paragraphs = re.findall(r'<p>(.*?)</p>', intro.group(1), re.DOTALL)
         self.assertNotIn("<li>", intro.group(1))
         self.assertIn("My current research interests span two complementary directions.", visible_text(paragraphs[0]))

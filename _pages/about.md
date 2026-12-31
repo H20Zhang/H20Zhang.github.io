@@ -3,9 +3,9 @@ layout: about
 title: About
 seo_title: Hao Zhang — RSI for Agent Harnesses and Data Systems | Context & Memory for Long-Horizon Agents
 permalink: /
-subtitle: Research Scientist at ByteDance
+subtitle: Senior Research Scientist at ByteDance
 chinese_name: 张颢
-description: Hao Zhang is a Research Scientist at ByteDance studying how AI agents improve agent harnesses and data systems through experiments and reuse knowledge across tasks.
+description: Hao Zhang is a Senior Research Scientist at ByteDance studying how AI agents improve agent harnesses and data systems through experiments and reuse knowledge across tasks.
 keywords: Hao Zhang, ByteDance, recursive self-improvement, agent harnesses, RSI for data systems, autonomous experimentation, profiling, verification, long-horizon agents, agent context, agent memory, retrieval, AI-powered data systems, vector search, graph databases, semantic query processing, hardware-accelerated data systems
 last_modified_at: 2026-12-18
 hero_title: Chasing *recursive self-improvement.*

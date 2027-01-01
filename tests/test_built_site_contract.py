@@ -435,7 +435,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         tagline_rule = compiled_css_rule(self.css, ".about-tagline")
         self.assertEqual(
             re.sub(r"\s+", "", tagline_rule.get("font-size", "")),
-            "clamp(.98rem,1.75vw,1.12rem)",
+            ".9375rem",
         )
         self.assertEqual(tagline_rule.get("font-weight"), "400")
         self.assertEqual(tagline_rule.get("line-height"), "1.22")

@@ -151,7 +151,9 @@ class HomepageWidths(unittest.TestCase):
             for (const el of doc.querySelectorAll('.about-section-label')) {
               if (Math.abs(el.getBoundingClientRect().left - hero.left)>1) errors.push('heading');
             }
-            if (Math.abs(contact.left - (mobile ? hero.left : photo.left))>1 ||
+            if (Math.abs(contact.left - hero.left)>1 ||
+                Math.abs(rect('.about-hero-connect p:last-child').left - left)>1 ||
+                contact.top < rect('.about-hero-links').bottom ||
                 Math.abs(contact.right - hero.right)>1 || contact.top < photo.bottom) errors.push('contact');
             if (Math.abs(photo.right - hero.right)>1) errors.push('photo');
             if (mobile) {

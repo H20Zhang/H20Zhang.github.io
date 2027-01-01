@@ -893,16 +893,16 @@ a {
     }
   }
 
-  // The 69rem content container already supplies some margin on large
+  // The 1173px content container already supplies some margin on large
   // screens. Reserve the rest of the 7rem gutter, down to a 4rem offset.
   :root {
-    --nav-rail: clamp(4rem, 83rem - 100vw, 7rem);
+    --nav-rail: clamp(68px, 1411px - 100vw, 119px);
   }
 
   #navbar.navbar {
     position: fixed;
-    inset: 0 auto 0 max(0px, 50% - 43rem);
-    width: 8.75rem;
+    inset: 0 auto 0 max(0px, 50% - 731px);
+    width: 148.75px;
     height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
@@ -1069,10 +1069,10 @@ a {
     overflow-x: clip;
 
     > .container {
-      max-width: 69rem;
+      max-width: 1173px;
       margin-top: 2.35rem !important;
-      padding-left: clamp(1.5rem, 3.4vw, 3rem);
-      padding-right: clamp(1.5rem, 3.4vw, 3rem);
+      padding-left: clamp(25.5px, 3.4vw, 51px);
+      padding-right: clamp(25.5px, 3.4vw, 51px);
     }
   }
 

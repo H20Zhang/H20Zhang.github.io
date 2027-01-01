@@ -6,7 +6,7 @@
   --about-meta: 0.825rem;
   font-family: var(--global-body-font);
   --about-tint: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-bg-color));
-  max-width: 61rem;
+  max-width: 1037px;
   margin: -0.25rem auto 0;
 
   article {
@@ -31,8 +31,8 @@
 
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 32%);
-  column-gap: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(272px, 32%);
+  column-gap: clamp(34px, 4vw, 51px);
   row-gap: 1.2rem;
   align-items: start;
   padding: 0.35rem 0 2.4rem;
@@ -62,7 +62,7 @@
 .about-page .post-header .about-name {
   margin: 0;
   font-family: var(--global-display-font);
-  font-size: clamp(52px, 4.75vw, 58px);
+  font-size: clamp(44px, 4vw, 48px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -102,7 +102,7 @@
   width: 100%;
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.58;
 
   p {
     margin: 0;
@@ -289,7 +289,7 @@
   min-width: 0;
   font-size: 0.94rem;
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.58;
 
   > :first-child {
     margin-top: 0;

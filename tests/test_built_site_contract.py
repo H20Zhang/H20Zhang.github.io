@@ -813,7 +813,7 @@ class BuiltSiteContractTest(unittest.TestCase):
         hero = compiled_css_rule(self.css, ".about-hero")
         self.assertEqual(
             re.sub(r"\s+", "", hero.get("grid-template-columns", "")),
-            "minmax(0,1fr)minmax(16rem,32%)",
+            "minmax(0,1fr)minmax(272px,32%)",
         )
 
     def test_homepage_full_bleed_sections_do_not_use_scrollbar_width(self):
@@ -834,12 +834,12 @@ class BuiltSiteContractTest(unittest.TestCase):
             ".about-intro": {
                 "font-size": "1rem",
                 "font-weight": "400",
-                "line-height": "1.62",
+                "line-height": "1.58",
             },
             ".about-section-content": {
                 "font-size": ".94rem",
                 "font-weight": "400",
-                "line-height": "1.62",
+                "line-height": "1.58",
             },
             ".publications ol.bibliography li .author": {
                 "font-weight": "400",
@@ -900,7 +900,7 @@ class BuiltSiteContractTest(unittest.TestCase):
 
     def test_editorial_typography_uses_four_consistent_roles(self):
         expected = {
-            "html": {"font-size": "17px"},
+            "html": {"font-size": "16px"},
             ".post-description": {"font-size": ".94rem"},
             ".projects .systems-list .systems-group-label": {
                 "font-size": "var(--section-title-size)",

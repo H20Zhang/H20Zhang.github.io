@@ -2,6 +2,23 @@
  * Warm editorial About/homepage
  ******************************************************************************/
 
+// Keep terracotta for links and navigation. Use neutral ink for emphasis.
+body.is-home {
+  --global-theme-color: #ac421f;
+  --global-hover-color: #833012;
+  --global-text-color: #222326;
+  --global-text-color-light: #62636a;
+  --home-heading: #141518;
+}
+
+html[data-theme="dark"] body.is-home {
+  --global-theme-color: #f6a17c;
+  --global-hover-color: #ffc6a9;
+  --global-text-color: #e3e3e6;
+  --global-text-color-light: #acadb5;
+  --home-heading: #fafafa;
+}
+
 .about-page {
   --about-meta: 0.825rem;
   font-family: var(--global-body-font);
@@ -62,6 +79,7 @@
 .about-page .post-header .about-name {
   margin: 0;
   font-family: var(--global-display-font);
+  color: var(--home-heading);
   font-size: clamp(40px, 3.4vw, 44px);
   font-weight: 600;
   line-height: 1.1;
@@ -93,7 +111,7 @@
   text-wrap: balance;
 
   em {
-    color: var(--global-section-accent-color);
+    color: inherit;
     font-style: italic;
   }
 }
@@ -127,6 +145,13 @@
       margin-top: 0.35rem;
     }
   }
+}
+
+.about-intro a,
+.about-section-content p a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.16em;
 }
 
 .about-background {
@@ -189,7 +214,15 @@
     margin-bottom: 0.35rem;
   }
 
+  p:last-child {
+    color: color-mix(in srgb, var(--global-text-color) 65%, var(--global-text-color-light));
+  }
+
   code {
+    color: inherit;
+    background: transparent;
+    font-weight: 600;
+    padding: 0;
     margin: 0;
   }
 
@@ -276,7 +309,7 @@
 
 .about-section-label {
   margin: 0 0 1.15rem;
-  color: var(--global-text-color);
+  color: var(--home-heading);
   font: 600 1.25rem / 1.2 var(--global-display-font);
   letter-spacing: -0.025em;
   text-wrap: balance;
